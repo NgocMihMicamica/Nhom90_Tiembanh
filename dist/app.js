@@ -284,8 +284,7 @@
       return `${leadName} chờ hết giờ`;
     });
     const profit = game.revenue - SHOP_COST;
-    byId("result-view").innerHTML = `<div class="result-art"><img src="./assets/quay-banh-mi.webp" alt="" width="1680" height="622"></div>
-      <div class="result-body">
+    byId("result-view").innerHTML = `<div class="result-body">
         <div class="ending-seal tone-${ending.tone}" aria-hidden="true">${ending.icon}</div>
         <span class="result-kicker">ENDING · ${formatTime(game.duration)}</span>
         <h2 id="ending-name" tabindex="-1">${ending.name}</h2><p class="ending-story">${game.endingStory}</p>
@@ -293,8 +292,6 @@
         ${milestones.length ? `<ol class="milestones" aria-label="Các lần ${leadName} ghé">${milestones.map((line, index) => `<li><span>Ngày ${leadVisits[index].day}</span>${line}</li>`).join("")}</ol>` : ""}
         <div class="result-actions"><button type="button" class="button primary" data-replay>Chơi lại <span aria-hidden="true">↺</span></button><button type="button" class="button secondary" data-open-album>Xem album <span class="album-count">${unlocked.size}/3</span></button></div>
       </div>`;
-    byId("result-view").hidden = false;
-    byId("play-view").hidden = true;
     window.scrollTo(0, 0);
     byId("ending-name").focus({ preventScroll: true });
   }
@@ -310,19 +307,20 @@
     byId("hud-rating").textContent = ratingText(game.average);
     byId("mobile-dock").hidden = game.phase !== "order";
     document.body.classList.toggle("ordering", game.phase === "order");
-    select(".scene-card").dataset.day = game.day;
+    const ended = game.phase === "ended";
+    byId("play-view").classList.toggle("show-result", ended);
+    byId("result-view").hidden = !ended;
+    story.hidden = ended;
     byId("scene-route").textContent = game.lead ? `Tuyến ${game.lead.name}` : "Ca bán ngẫu nhiên";
     if (priceDialog.open && isPriceEditor && !game.canEditPrices) {
       priceDialog.close();
       showToast("Đã sang ngày mới. Quán dùng bảng giá đã lưu.");
     }
-    if (game.phase === "ended") {
+    if (ended) {
       document.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
       renderResult();
       return;
     }
-    byId("result-view").hidden = true;
-    byId("play-view").hidden = false;
     renderStory();
     renderBasket();
   }
@@ -353,7 +351,7 @@
   }
 
   function returnToStory() {
-    if (matchMedia("(max-width: 720px)").matches) select(".scene-card").scrollIntoView({ block: "start" });
+    if (matchMedia("(max-width: 720px)").matches) story.scrollIntoView({ block: "start" });
     select("#story .story-cta")?.focus({ preventScroll: true });
   }
 

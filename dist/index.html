@@ -43,12 +43,17 @@
 
     <div id="play-view" class="play-grid">
       <div class="station">
-      <section class="scene-card panel" aria-label="Khách tại quầy">
+      <section class="scene-card panel" aria-label="Hồ cá và ca bán">
         <div class="scene-art">
-          <img class="stall-image" src="./assets/quay-banh-mi.webp" alt="Minh họa Kim Shin ở quầy bánh mì xanh bạc hà dưới mái bạt hồng" fetchpriority="high" width="1680" height="622">
+          <iframe id="pond-frame" class="pond-frame" title="Hồ cá koi buổi trưa" src="https://miaai-lab.github.io/Claude-Fable-5.2-HTML-Files/009-koi-pond-noon.html" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <div class="pond-toolbar">
           <div class="scene-label"><span class="scene-dot" aria-hidden="true"></span><span id="scene-route">Ca bán ngẫu nhiên</span></div>
+          <span class="pond-tip">Nhấn giữ mặt nước để cho cá ăn.</span>
+          <a class="pond-link" href="https://miaai-lab.github.io/Claude-Fable-5.2-HTML-Files/009-koi-pond-noon.html" target="_blank" rel="noreferrer">Mở toàn cảnh <span aria-hidden="true">↗</span></a>
         </div>
         <div class="story" id="story" aria-live="polite"></div>
+        <section id="result-view" class="result" aria-label="Kết quả ca bán" hidden></section>
       </section>
 
       <section class="kitchen panel" aria-labelledby="kitchen-title">
@@ -86,7 +91,6 @@
       </aside>
     </div>
 
-    <section id="result-view" class="result panel" aria-label="Kết quả ca bán" hidden></section>
   </main>
 
   <div class="mobile-dock" id="mobile-dock" hidden>
@@ -135,10 +139,11 @@
         <li>Bấm <b>Từ chối bán</b> nếu muốn xem khách phản ứng thế nào. Lựa chọn đó có thể làm họ quay lại ngày sau.</li>
         <li>Lịch khách được xáo theo ca. Trong mỗi nhóm 10 ca, có 6 ca toàn khách cũ và 4 ca có một tuyển thủ.</li>
         <li>Chơi ba ngày trong tối đa 7 phút. Đồng hồ vẫn chạy khi mở bảng giá hoặc chuyển tab.</li>
+        <li>Chạm mặt hồ để tạo gợn nước. Nhấn giữ hoặc dùng phím cách khi đã chọn hồ để cho cá ăn.</li>
       </ol>
       <details class="credits">
         <summary>Nguồn ảnh</summary>
-        <p>Cảnh quầy lấy cảm hứng từ Kim Shin trong phim <a href="https://www.viki.com/tv/31706c-guardian-the-lonely-and-great-god-series" target="_blank" rel="noreferrer">Goblin</a>.</p>
+        <p>Hồ cá tương tác lấy từ mẫu <a href="https://miaai-lab.github.io/Claude-Fable-5.2-HTML-Files/009-koi-pond-noon.html" target="_blank" rel="noreferrer">Koi Pond, Noon</a> trong bộ sưu tập MiaAI Lab.</p>
         <p>Lời thoại và tình huống trong game là hư cấu. Ảnh khách khu phố là ảnh minh họa.</p>
         <ul id="photo-credits"></ul>
       </details>
