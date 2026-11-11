@@ -149,6 +149,10 @@ a { color: var(--green); text-underline-offset: 3px; }
 .guest-photo { border-width: 2px; border-color: #fff8e9; outline: 1px solid var(--deep-line); }
 .story-copy h2 { font-size: clamp(1.07rem, 1.65vw, 1.35rem); line-height: 1.2; font-weight: 750; }
 .story-copy p { margin-top: 5px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.guest-name { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
+.game-tag { border: 1px solid #ad927e55; border-radius: 5px; padding: 3px 6px; font: 800 .66rem/1 var(--body); letter-spacing: .01em; white-space: nowrap; }
+.game-tag-lol { color: #2c5337; background: #e8edd8; }
+.game-tag-aov { color: #734419; background: #f8edcf; }
 .story-cta { padding-inline: 16px; }
 .intro-row .story-cta { min-width: 126px; min-height: 46px; }
 .intro-row .story-cta span { font-size: .73em; }

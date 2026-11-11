@@ -26,14 +26,14 @@
       icon: "✦",
       tone: "green",
       hint: "Một lời từ chối có thể đổi thành một cuộc hẹn.",
-      story: "Chị Phiến ghi tên mình lên chiếc ghế nhựa trước quán. Từ mai chị có chỗ ngồi cố định, còn bạn có một khách ruột biết quay clip.",
+      story: "Faker ghi tên mình lên chiếc ghế nhựa trước quán. Từ mai, sau giờ tập, anh có chỗ ngồi quen và bạn có một khách ruột gọi đúng một combo.",
     },
     slippers: {
-      name: "Chị Để Dép Ở Đây",
+      name: "Mai Đấu Lại",
       icon: "↺",
       tone: "pink",
       hint: "Có một vị khách quyết tâm ghé đủ ba ngày.",
-      story: "Ba ngày chưa mua được bánh. Chị Phiến để đôi dép cạnh cửa rồi dặn: ‘Mai cứ mở bình thường. Chị có mặt.’",
+      story: "Ba ngày chưa mua được bánh. Faker để đôi dép cạnh cửa để giữ chỗ rồi hẹn: ‘Mai mình lại xếp hàng. Cho mình lượt đầu nhé.’",
     },
     sleep: {
       name: "Goblin Ngủ Bù",
@@ -45,35 +45,35 @@
   };
 
   const VISITORS = {
-    student: {
-      id: "student", name: "Khách sinh viên", avatar: "student", tone: "green", budget: 20,
+    deft: {
+      id: "deft", name: "Deft", game: "LoL", avatar: "deft", tone: "green", budget: 20,
       order: { egg: 1, ketchup: 1 }, main: ["egg"],
-      line: "Cho em ổ trứng với tương cà nha. Em còn phải chừa tiền đi xe.",
-      praise: "Đúng vị em đặt, vẫn còn tiền đi xe. Mai ghé nữa!",
+      line: "Cho mình ổ trứng với tương cà nhé. Mình ăn nhanh trước giờ tập.",
+      praise: "Đúng đơn, bánh vẫn nóng. Mình kịp giờ tập rồi!",
     },
-    phien: {
-      id: "phien", name: "Chị Phiến", avatar: "phien", tone: "pink", budget: 35, extraBudget: 5,
+    faker: {
+      id: "faker", name: "Faker", game: "LoL", avatar: "faker", tone: "pink", budget: 35, extraBudget: 5,
       order: { pate: 2, pearls: 3, mayo: 1 }, main: ["pate"],
-      line: "Chị quay review nha. Pâté gấp đôi, ba phần trân châu và một phần mayo.",
-      praise: "Chị đếm đủ ba phần trân châu rồi. Tiếng giòn này giữ nguyên trong clip!",
+      line: "Pâté gấp đôi, ba phần trân châu và một phần mayo. Để xem combo này hợp không.",
+      praise: "Đủ ba phần trân châu mà vị vẫn cân. Combo này mình lưu!",
     },
-    neighbor: {
-      id: "neighbor", name: "Cô hàng xóm", avatar: "neighbor", tone: "peach", budget: 27,
+    laiBang: {
+      id: "lai-bang", name: "Lai Bâng", game: "Liên Quân", avatar: "lai-bang", tone: "peach", budget: 27,
       order: { cha: 2, herbs: 1 }, main: ["cha"], forbidden: ["chili"],
-      line: "Cho cô hai phần chả, một phần rau mùi. Không tương ớt, cô mua hộ người nhà.",
-      praise: "Bánh đúng lời cô dặn. Về tới nhà vẫn còn nóng!",
+      line: "Hai phần chả, một phần rau mùi, bỏ tương ớt nha. Mình còn vào trận.",
+      praise: "Đúng món mình gọi. Lấy bánh xong là kịp vào trận!",
     },
-    viewer: {
-      id: "viewer", name: "Bạn xem clip", avatar: "viewer", tone: "yellow", budget: 31,
+    adc: {
+      id: "adc", name: "ADC", game: "Liên Quân", avatar: "adc", tone: "yellow", budget: 31,
       order: { lapxuong: 1, pearls: 2, chili: 1 }, main: ["lapxuong"],
-      line: "Cho mình lạp xưởng, hai phần trân châu, thêm tương ớt. Nghe lạ nên phải thử.",
-      praise: "Tưởng gọi cho vui mà hợp thật. Mai gửi clip cho cả nhóm!",
+      line: "Cho mình lạp xưởng, hai phần trân châu và tương ớt. Hôm nay thử kèo lạ.",
+      praise: "Trân châu với lạp xưởng hợp hơn mình tưởng!",
     },
-    studentReturn: {
-      id: "student", name: "Khách sinh viên", avatar: "student", tone: "green", budget: 24,
+    deftReturn: {
+      id: "deft", name: "Deft", game: "LoL", avatar: "deft", tone: "green", budget: 24,
       order: { sausage: 1, egg: 1, ketchup: 1 }, main: ["sausage", "egg"],
-      line: "Em ghé trước giờ xe chạy. Hôm nay thêm xúc xích vào ổ trứng tương cà nha.",
-      praise: "Vừa kịp xe, vừa có bánh nóng. Ca này được!",
+      line: "Mình lấy ổ trứng tương cà, hôm nay thêm một phần xúc xích nhé.",
+      praise: "Thêm đúng một phần. Lần sau mình gọi lại ổ này!",
     },
   };
 
@@ -120,9 +120,9 @@
       this.feed = [];
       this.reviews = [];
       this.history = [];
-      this.phienRefusals = 0;
-      this.phienReview = null;
-      this.phienUpdatePosted = false;
+      this.fakerRefusals = 0;
+      this.fakerReview = null;
+      this.fakerUpdatePosted = false;
     }
 
     get canEditPrices() {
@@ -164,32 +164,31 @@
     openDay(day, now) {
       this.day = day;
       this.position = 0;
-      if (day > 1 && this.phienReview && !this.phienUpdatePosted) {
+      if (day > 1 && this.fakerReview && !this.fakerUpdatePosted) {
         this.feed.push({
-          kind: "update", visitor: VISITORS.phien, day,
-          text: this.phienRefusals && this.phienReview.stars >= 4
-            ? "Update: Chị tìm được chỗ ngồi quen rồi. Ai hỏi địa chỉ thì ghim clip này nha."
-            : "Update: Chị đăng clip ăn bánh hôm qua rồi. Nghe đoạn cắn đầu tiên giòn ghê!",
+          kind: "update", visitor: VISITORS.faker, day,
+          text: this.fakerRefusals && this.fakerReview.stars >= 4
+            ? "Cập nhật: Mình tìm được chỗ ngồi quen rồi. Rảnh thì ghé thử combo trân châu nhé."
+            : "Cập nhật: Mình vừa gửi clip ổ trân châu cho mấy người bạn.",
         });
-        this.phienUpdatePosted = true;
+        this.fakerUpdatePosted = true;
       }
 
-      if (day === 1) this.visitors = [VISITORS.student, VISITORS.phien];
-      if (day === 2) this.visitors = this.phienReview
-        ? [VISITORS.neighbor, VISITORS.viewer]
-        : [this.returningPhien(), VISITORS.neighbor];
-      if (day === 3) this.visitors = [
-        this.phienReview ? { ...VISITORS.viewer, line: "Mình thấy clip của Chị Phiến! Cho mình lạp xưởng, hai phần trân châu và tương ớt." } : this.returningPhien(),
-        VISITORS.studentReturn,
-      ];
+      if (day === 1) this.visitors = [VISITORS.deft, VISITORS.faker];
+      if (day === 2) this.visitors = this.fakerReview
+        ? [VISITORS.laiBang, VISITORS.adc]
+        : [this.returningFaker(), VISITORS.laiBang];
+      if (day === 3) this.visitors = this.fakerReview
+        ? [{ ...VISITORS.adc, line: "Faker gửi clip ổ trân châu. Cho mình lạp xưởng, hai phần trân châu và tương ớt nhé." }, VISITORS.deftReturn]
+        : [this.returningFaker(), VISITORS.adc];
       this.openOrder(now);
     }
 
-    returningPhien() {
-      let line = "Chị ghé lại nè. Vẫn pâté ×2, trân châu ×3, mayo ×1 như hôm qua nha.";
-      if (this.phienRefusals === 1) line = "Hôm qua chưa bán thì hôm nay chị tới với tripod. Cho chị ổ cũ nha!";
-      if (this.phienRefusals === 2) line = "Chị đem sẵn ghế nhựa rồi. Hôm nay tới lượt ổ pâté trân châu của chị chưa?";
-      return { ...VISITORS.phien, line };
+    returningFaker() {
+      let line = "Mình ghé lại. Vẫn pâté ×2, trân châu ×3, mayo ×1 nhé.";
+      if (this.fakerRefusals === 1) line = "Hôm trước mình chưa mua được. Hôm nay thử lại đúng combo cũ nhé.";
+      if (this.fakerRefusals === 2) line = "Mình mang ghế nhựa tới xếp hàng rồi. Lần này đến lượt mình chưa?";
+      return { ...VISITORS.faker, line };
     }
 
     openOrder(now) {
@@ -229,7 +228,7 @@
       this.revenue += total;
       this.reviews.push(review);
       this.feed.push(review);
-      if (visitor.id === "phien") this.phienReview = review;
+      if (visitor.id === "faker") this.fakerReview = review;
       this.completeVisit(review, now);
       return review;
     }
@@ -238,9 +237,9 @@
       this.tick(now);
       if (this.phase !== "order" || this.visit !== visit) return;
       let text = "Khách gật đầu rồi đi tìm quán khác.";
-      if (this.visitor.id === "phien") {
-        this.phienRefusals++;
-        text = this.day === 3 ? "‘Thôi chị để dép ở đây. Mai ghé tiếp.’" : "‘Chưa bán thì thôi. Mai chị quay lại!’";
+      if (this.visitor.id === "faker") {
+        this.fakerRefusals++;
+        text = this.day === 3 ? "‘Mình để dép giữ chỗ. Mai đấu lại.’" : "‘Chưa mua được thì mai mình thử lại!’";
         this.feed.push({ kind: "post", day: this.day, visitor: this.visitor, text });
       }
       this.completeVisit({ kind: "refused", visitor: this.visitor, day: this.day, text }, now);
@@ -292,8 +291,8 @@
     }
 
     finish(now) {
-      const vip = this.phienRefusals > 0 && this.phienReview?.stars >= 4;
-      this.ending = vip ? "vip" : this.phienRefusals === 3 ? "slippers" : "sleep";
+      const vip = this.fakerRefusals > 0 && this.fakerReview?.stars >= 4;
+      this.ending = vip ? "vip" : this.fakerRefusals === 3 ? "slippers" : "sleep";
       this.duration = Math.max(0, Math.min(now - this.startedAt, RUN_TIME));
       this.phase = "ended";
     }

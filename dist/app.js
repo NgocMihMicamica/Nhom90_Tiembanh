@@ -2,11 +2,12 @@
   "use strict";
 
   const { Game, INGREDIENTS, DEFAULT_PRICES, ENDINGS, BASE_PRICE, SHOP_COST, RUN_TIME } = Goblin;
+  const CC_BY_3 = "https://creativecommons.org/licenses/by/3.0/";
   const PHOTO_SOURCES = [
-    ["Chị Phiến", "Hoa Học Trò · Báo Tiền Phong", "https://hoahoctro.tienphong.vn/du-khong-phai-vai-chinh-chi-phien-van-gay-chu-y-o-cinetour-bau-vat-troi-cho-post1821844.tpo"],
-    ["Khách sinh viên", "Pexels", "https://www.pexels.com/photo/portrait-of-a-young-man-in-hue-vietnam-35136574/"],
-    ["Cô hàng xóm", "Pexels", "https://www.pexels.com/photo/portrait-photo-of-an-old-woman-3024605/"],
-    ["Bạn xem clip", "Pexels", "https://www.pexels.com/photo/casual-portrait-of-smiling-woman-outdoors-28942228/"],
+    ["Faker", "Fomos Esports", "https://commons.wikimedia.org/wiki/File:Faker_2020_interview.jpg", CC_BY_3],
+    ["Deft", "iGangseo TV", "https://commons.wikimedia.org/wiki/File:Deft_at_Worlds_2023_Swiss_(cropped).jpg", CC_BY_3],
+    ["Lai Bâng", "Znews", "https://znews.vn/lai-bang-va-adc-ai-moi-la-than-rung-so-1-lien-quan-mobile-post1086718.html"],
+    ["ADC", "Webthethao", "https://webthethao.vn/esports/nguoi-di-rung-so-1-lien-quan-adc-team-flash-la-ai-123028.htm"],
   ];
   const PHASE_LABELS = ["Mở bán", "Khách quay lại", "Ngày chốt"];
   const STORAGE = "tiem-goblin-v1";
@@ -134,8 +135,8 @@
   function renderStory() {
     if (game.phase === "idle") {
       story.innerHTML = `<div class="story-row intro-row">
-        ${avatar("phien", "pink", "guest-photo")}
-        <div class="story-copy"><h2>Mở ca bán đầu tiên</h2><p>Ba ngày trong 7 phút. Chị Phiến sẽ ghé hôm nay.</p></div>
+        ${avatar("faker", "pink", "guest-photo")}
+        <div class="story-copy"><h2>Mở ca bán đầu tiên</h2><p>Faker, Deft, Lai Bâng và ADC ghé quán trong ba ngày. Bạn có 7 phút.</p></div>
         <button type="button" class="button primary story-cta" data-story-action="start"><span aria-hidden="true">▶</span> Mở quán</button>
       </div>`;
       return;
@@ -145,7 +146,7 @@
       const visitor = game.visitor;
       story.innerHTML = `<div class="story-row order-row">
         ${avatar(visitor.avatar, visitor.tone, "guest-photo")}
-        <div class="story-copy"><h2>${visitor.name}</h2><p>“${visitor.line}”</p>
+        <div class="story-copy"><h2 class="guest-name">${visitor.name}<span class="game-tag ${visitor.game === "LoL" ? "game-tag-lol" : "game-tag-aov"}">${visitor.game}</span></h2><p>“${visitor.line}”</p>
         <div class="order-chips" aria-label="Đơn khách gọi">${orderChips(visitor)}</div></div>
         <div class="guest-clock"><span>KHÁCH ${game.position + 1}/2</span><strong id="guest-time"></strong><span class="guest-track"><i id="guest-bar"></i></span></div>
       </div>`;
@@ -248,11 +249,11 @@
     persist();
     updateAlbumCount();
     const ending = ENDINGS[game.ending];
-    const phienVisits = game.history.filter(entry => entry.visitor.id === "phien");
-    const milestones = phienVisits.map(entry => {
-      if (entry.kind === "review") return `Chị Phiến ăn và chấm ${entry.stars} sao`;
-      if (entry.kind === "refused") return "Bạn từ chối bán cho Chị Phiến";
-      return "Chị Phiến chờ hết giờ";
+    const fakerVisits = game.history.filter(entry => entry.visitor.id === "faker");
+    const milestones = fakerVisits.map(entry => {
+      if (entry.kind === "review") return `Faker ăn và chấm ${entry.stars} sao`;
+      if (entry.kind === "refused") return "Bạn từ chối bán cho Faker";
+      return "Faker chờ hết giờ";
     });
     const profit = game.revenue - SHOP_COST;
     byId("result-view").innerHTML = `<div class="result-art"><img src="./assets/quay-banh-mi.webp" alt="" width="1680" height="622"></div>
@@ -261,7 +262,7 @@
         <span class="result-kicker">ENDING · ${formatTime(game.duration)}</span>
         <h2 id="ending-name" tabindex="-1">${ending.name}</h2><p class="ending-story">${ending.story}</p>
         <div class="result-metrics"><div><span>ĐÃ BÁN</span><strong>${game.reviews.length} ổ</strong></div><div><span>TIỀN LỜI</span><strong>${money(profit)}</strong></div><div><span>ĐIỂM QUÁN</span><strong>★ ${ratingText(game.average)}</strong></div></div>
-        ${milestones.length ? `<ol class="milestones" aria-label="Các lần Chị Phiến ghé">${milestones.map((line, index) => `<li><span>Ngày ${phienVisits[index].day}</span>${line}</li>`).join("")}</ol>` : ""}
+        ${milestones.length ? `<ol class="milestones" aria-label="Các lần Faker ghé">${milestones.map((line, index) => `<li><span>Ngày ${fakerVisits[index].day}</span>${line}</li>`).join("")}</ol>` : ""}
         <div class="result-actions"><button type="button" class="button primary" data-replay>Chơi lại <span aria-hidden="true">↺</span></button><button type="button" class="button secondary" data-open-album>Xem album <span class="album-count">${unlocked.size}/3</span></button></div>
       </div>`;
     byId("result-view").hidden = false;
@@ -385,7 +386,10 @@
     }
   });
 
-  byId("photo-credits").innerHTML = PHOTO_SOURCES.map(([role, source, url]) => `<li>${role} · <a href="${url}" target="_blank" rel="noreferrer">${source}</a></li>`).join("");
+  byId("photo-credits").innerHTML = PHOTO_SOURCES.map(([role, source, url, license]) => {
+    const licenseLink = license ? ` · <a href="${license}" target="_blank" rel="noreferrer">CC BY 3.0</a> · Ảnh cắt khung` : "";
+    return `<li>${role} · <a href="${url}" target="_blank" rel="noreferrer">${source}</a>${licenseLink}</li>`;
+  }).join("");
   document.addEventListener("visibilitychange", refresh);
   window.addEventListener("pageshow", refresh);
   updateAlbumCount();
