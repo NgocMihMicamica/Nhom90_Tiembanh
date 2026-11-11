@@ -48,56 +48,86 @@
     student: {
       id: "student", name: "Khách sinh viên", avatar: "student", tone: "green", budget: 20,
       order: { egg: 1, ketchup: 1 }, main: ["egg"],
-      line: "Cho em ổ trứng với tương cà nha. Em còn phải chừa tiền đi xe.",
-      praise: "Đúng vị em đặt, vẫn còn tiền đi xe. Mai ghé nữa!",
+      line: "Cho em ổ trứng với tương cà nha. Em phải chừa mấy nghìn đi xe về.",
+      praise: "Đúng đơn rồi, em vẫn còn tiền xe. Cảm ơn ạ!",
+      critique: "Em ăn được ạ. Lần sau quán để ý giúp em phần em ghi bên dưới nhé.",
+      refusal: "Dạ, em chạy ra đầu hẻm mua tạm. Sắp tới giờ xe rồi.",
+      timeout: "Xe em tới rồi. Em đi trước ạ!",
+      expensive: "Nếu lấy ổ này thì em hết tiền xe mất. Quán tính lại giúp em được không?",
     },
     studentReturn: {
-      id: "student", name: "Khách sinh viên", avatar: "student", tone: "green", budget: 24,
+      budget: 24,
       order: { sausage: 1, egg: 1, ketchup: 1 }, main: ["sausage", "egg"],
-      line: "Em lấy ổ hôm trước, thêm xúc xích vào ổ trứng tương cà nha.",
-      praise: "Vừa kịp xe, vừa có bánh nóng. Ca này được!",
+      line: "Hôm nay em lấy ổ cũ, thêm xúc xích nhé. Vẫn tương cà ạ.",
+      praise: "Có thêm xúc xích mà vẫn kịp xe. May quá, em chưa ăn gì từ sáng!",
     },
     neighbor: {
       id: "neighbor", name: "Cô hàng xóm", avatar: "neighbor", tone: "peach", budget: 27,
       order: { cha: 2, herbs: 1 }, main: ["cha"], forbidden: ["chili"],
-      line: "Cho cô hai phần chả, một phần rau mùi. Không tương ớt, cô mua hộ người nhà.",
-      praise: "Bánh đúng lời cô dặn. Về tới nhà vẫn còn nóng!",
+      line: "Cháu cho cô hai phần chả, một phần rau mùi. Đừng cho tương ớt nhé, cô mua hộ người nhà.",
+      praise: "Mở ra đúng hai phần chả, không có tương ớt. Cảm ơn cháu nhớ lời cô dặn.",
+      critique: "Cô ghi lại chỗ chưa vừa ý rồi. Bữa sau cháu xem kỹ đơn giùm cô nhé.",
+      refusal: "Ừ, vậy để cô ghé hàng khác. Cô còn phải mang bánh về nhà.",
+      timeout: "Cô phải về trước. Bữa khác cô ghé nhé, cháu.",
+      expensive: "Ổ này cao hơn tiền cô đem theo. Cháu bớt một món được không?",
     },
     viewer: {
       id: "viewer", name: "Bạn xem clip", avatar: "viewer", tone: "yellow", budget: 31,
       order: { lapxuong: 1, pearls: 2, chili: 1 }, main: ["lapxuong"],
-      line: "Nghe quán có trân châu. Cho mình lạp xưởng, hai phần trân châu và tương ớt nhé.",
-      praise: "Tưởng gọi cho vui mà hợp thật. Mai gửi clip cho cả nhóm!",
+      line: "Lướt clip thấy bánh mì trân châu. Cho mình lạp xưởng, hai phần trân châu với tương ớt, thử coi!",
+      praise: "Ủa, trân châu với lạp xưởng hợp thiệt. Phải gửi vô nhóm cho tụi nó thử!",
+      critique: "Lên clip nhìn ngon ghê, tới lượt mình thì hơi hụt hẫng. Mình ghi lý do bên dưới nha.",
+      refusal: "Vậy hôm nay chỉ coi clip thôi. Mình đi kiếm món khác thử vậy.",
+      timeout: "Sắp hết giờ nghỉ rồi. Mình chạy trước nha!",
+      expensive: "Ủa, giá này quá ngân sách của mình rồi. Bớt topping được không?",
     },
     phien: {
       id: "phien", name: "Chị Phiến", avatar: "phien", tone: "pink", budget: 35, extraBudget: 5,
       order: { pate: 2, pearls: 3, mayo: 1 }, main: ["pate"],
-      line: "Chị quay review nha. Pâté gấp đôi, ba phần trân châu và một phần mayo.",
-      praise: "Chị đếm đủ ba phần trân châu rồi. Tiếng giòn này giữ nguyên trong clip!",
+      line: "Khoan, để chị bật máy! Hai phần pâté, ba phần trân châu, một phần mayo nha em.",
+      praise: "Ba phần trân châu đủ hết. Cắn nghe giòn vậy là chị giữ nguyên đoạn này!",
+      critique: "Chị quay thật ăn thật nha em. Có chỗ chị muốn em chỉnh, chị ghi ở dưới nè.",
+      timeout: "Ủa, chị quay xong cả clip đứng đợi rồi. Bữa sau chị ghé nha!",
+      expensive: "Khoan em, ổ này vượt tiền chị tính rồi. Bớt phần nào cho chị dễ chốt coi.",
     },
     deft: {
       id: "deft", name: "Deft", game: "LoL", avatar: "deft", tone: "green", budget: 20,
       order: { egg: 1, ketchup: 1 }, main: ["egg"],
-      line: "Cho mình ổ trứng với tương cà nhé. Mình ăn nhanh trước giờ tập.",
-      praise: "Đúng đơn, bánh vẫn nóng. Mình kịp giờ tập rồi!",
+      line: "Một ổ trứng với tương cà cho mình nhé. Trước giờ tập mình hay gọi món quen.",
+      praise: "Đúng món mình gọi rồi. Bánh vẫn ấm, cảm ơn bạn nhé.",
+      critique: "Mình mong ổ bánh giống món quen hơn một chút. Mình có ghi phần cần chỉnh ở dưới.",
+      refusal: "Ừ, mình tìm chỗ khác ăn tạm. Cảm ơn bạn nhé.",
+      timeout: "Mình phải vào tập rồi. Mình đi trước nhé.",
+      expensive: "Mình tính chi ít hơn một chút. Bạn bớt giúp mình một phần được không?",
     },
     faker: {
       id: "faker", name: "Faker", game: "LoL", avatar: "faker", tone: "pink", budget: 35, extraBudget: 5,
       order: { pate: 2, pearls: 3, mayo: 1 }, main: ["pate"],
-      line: "Pâté gấp đôi, ba phần trân châu và một phần mayo. Để xem combo này hợp không.",
-      praise: "Đủ ba phần trân châu mà vị vẫn cân. Combo này mình lưu!",
+      line: "Pâté hai phần, trân châu ba phần, mayo một phần. Mình muốn thử đúng tỉ lệ này.",
+      praise: "Ba phần trân châu mà vẫn rõ vị pâté. Tỉ lệ này ổn.",
+      critique: "Mình ghi lại điểm cần chỉnh. Lần sau có thể thử lại với đúng điều kiện ban đầu.",
+      timeout: "Hết thời gian rồi. Lần sau mình đến sớm hơn.",
+      expensive: "Giá này vượt mức mình dự tính. Mình xem lại số phần nhé.",
     },
     "lai-bang": {
       id: "lai-bang", name: "Lai Bâng", game: "Liên Quân", avatar: "lai-bang", tone: "peach", budget: 27,
       order: { cha: 2, herbs: 1 }, main: ["cha"], forbidden: ["chili"],
-      line: "Hai phần chả, một phần rau mùi, bỏ tương ớt nha. Mình còn vào trận.",
-      praise: "Đúng món mình gọi. Lấy bánh xong là kịp vào trận!",
+      line: "Hai phần chả, một rau mùi, bỏ tương ớt nha. Anh em đang giục vào trận rồi!",
+      praise: "Đủ chả, không lẫn cay. Chuẩn bài, kịp vào trận với anh em luôn!",
+      critique: "Nhịp này hơi lệch rồi. Mình ghi chỗ cần sửa, pha sau làm chuẩn nha!",
+      refusal: "Rồi, quán chưa nhận đơn thì mình đổi đường nha. Hẹn bữa khác!",
+      timeout: "Anh em vào trận rồi. Mình chạy trước nha!",
+      expensive: "Kèo này cao hơn tiền mình đem. Bớt topping rồi chốt nhanh nha?",
     },
     adc: {
       id: "adc", name: "ADC", game: "Liên Quân", avatar: "adc", tone: "yellow", budget: 31,
       order: { lapxuong: 1, pearls: 2, chili: 1 }, main: ["lapxuong"],
-      line: "Cho mình lạp xưởng, hai phần trân châu và tương ớt. Hôm nay thử kèo lạ.",
-      praise: "Trân châu với lạp xưởng hợp hơn mình tưởng!",
+      line: "Cho mình lạp xưởng, hai phần trân châu và một tương ớt. Kèo này nghe khó, cứ thử xem.",
+      praise: "Tưởng trân châu sẽ lấn vị lạp xưởng. Ai dè hai món đi chung được. Kèo này có lời.",
+      critique: "Kèo lạ thì được. Mình ghi chỗ bị lệch, lần sau cứ chốt đúng đơn ban đầu là ổn.",
+      refusal: "Kèo này chưa chốt được rồi. Mình sang hàng khác xem sao.",
+      timeout: "Chờ thêm thì trễ mất. Mình rút nhé.",
+      expensive: "Tổng này vượt tiền mình tính. Đổi bớt một phần rồi tính lại kèo nhé.",
     },
   };
 
@@ -107,14 +137,18 @@
   const LEAD_STORIES = {
     phien: {
       returns: [
-        "Chị ghé lại nè. Vẫn pâté ×2, trân châu ×3, mayo ×1 nhé.",
-        "Hôm trước chưa mua được, hôm nay chị mang tripod. Cho chị ổ cũ nha!",
-        "Chị đem sẵn ghế nhựa rồi. Hôm nay tới lượt ổ pâté trân châu của chị chưa?",
+        "Hôm qua chị chờ hụt. Hôm nay chị nói nhanh nè, đúng ổ hôm qua cho chị nha!",
+        "Ủa, em tưởng chị quên hả? Chị mang tripod luôn rồi. Cho chị đúng ổ cũ!",
+        "Hôm nay chị mang cả ghế. Tới lượt ổ trân châu thì hú chị nha em!",
       ],
-      refusal: "‘Chưa bán thì thôi. Mai chị quay lại!’",
-      lastRefusal: "‘Thôi chị để dép ở đây. Mai ghé tiếp.’",
-      update: "Cập nhật: Chị đăng clip hôm qua rồi. Nghe đoạn cắn đầu tiên giòn ghê!",
-      vipUpdate: "Cập nhật: Chị tìm được chỗ ngồi quen rồi. Ai hỏi địa chỉ thì ghim clip này nha.",
+      refusals: [
+        "Ủa, mới bật máy đã hết lượt chị hả? Được, mai chị ghé!",
+        "Hai bữa rồi nha em. Mai chị tự mang ghế, khỏi sợ hết chỗ.",
+        "Chị để dép ở đây nha. Mai chị tới, khỏi hỏi chị có quay lại không!",
+      ],
+      update: "Chị lên clip rồi nha. Nhớ nghe đoạn cắn bánh, đừng chỉ ngó trân châu.",
+      vipUpdate: "Mai chừa cho chị ghế đó nha. Giờ chỗ đặt tripod chị thuộc lòng rồi.",
+      criticalUpdate: "Chị ghim chỗ cần sửa trong review rồi nha. Bữa nào làm ổ khác cho chị coi!",
       endings: {
         vip: "Chị Phiến ghi tên mình lên chiếc ghế nhựa trước quán. Từ mai chị có chỗ ngồi cố định, còn bạn có một khách ruột biết quay clip.",
         slippers: "Ba ngày chưa mua được bánh, Chị Phiến để dép cạnh cửa rồi dặn: ‘Mai cứ mở bình thường. Chị có mặt.’",
@@ -122,14 +156,18 @@
     },
     faker: {
       returns: [
-        "Mình ghé lại. Vẫn pâté ×2, trân châu ×3, mayo ×1 nhé.",
-        "Hôm trước mình chưa mua được. Hôm nay thử lại đúng combo cũ nhé.",
-        "Mình mang ghế nhựa tới xếp hàng rồi. Lần này đến lượt mình chưa?",
+        "Hôm qua mình chưa kịp gọi. Hôm nay cho mình đúng tỉ lệ cũ nhé.",
+        "Mình thử lại đơn hôm qua nhé. Giữ nguyên số phần là được.",
+        "Hôm nay mình đến sớm hơn một chút. Vẫn ổ pâté trân châu hôm trước nhé.",
       ],
-      refusal: "‘Chưa mua được thì mai mình thử lại!’",
-      lastRefusal: "‘Mình để dép giữ chỗ. Mai đấu lại.’",
-      update: "Cập nhật: Mình vừa gửi clip ổ trân châu cho mấy người bạn.",
-      vipUpdate: "Cập nhật: Mình tìm được chỗ ngồi quen rồi. Rảnh thì ghé thử combo trân châu nhé.",
+      refusals: [
+        "Hiểu rồi. Mai mình ghé sớm hơn.",
+        "Vậy mình thử lại ngày mai. Mình sẽ gọi cùng một đơn.",
+        "Vậy hôm nay mình dừng ở đây. Mai mình lại xếp hàng.",
+      ],
+      update: "Lần sau mình muốn gọi lại đúng công thức đó.",
+      vipUpdate: "Mình giữ ghế này nhé. Lần sau cứ làm đúng tỉ lệ cũ là được.",
+      criticalUpdate: "Mình đã ghi phần cần chỉnh vào review. Lần sau muốn thử lại cùng công thức.",
       endings: {
         vip: "Faker ghi tên mình lên chiếc ghế nhựa trước quán. Từ mai, sau giờ tập, anh có chỗ ngồi quen và bạn có một khách ruột gọi đúng một combo.",
         slippers: "Ba ngày chưa mua được bánh, Faker để đôi dép cạnh cửa để giữ chỗ rồi hẹn: ‘Mai mình lại xếp hàng. Cho mình lượt đầu nhé.’",
@@ -250,9 +288,10 @@
       this.day = day;
       this.position = 0;
       if (day > 1 && this.leadReview && !this.leadUpdatePosted) {
+        const update = this.leadReview.stars < 4 ? this.story.criticalUpdate
+          : this.leadRefusals ? this.story.vipUpdate : this.story.update;
         this.feed.push({
-          kind: "update", visitor: this.lead, day,
-          text: this.leadRefusals && this.leadReview.stars >= 4 ? this.story.vipUpdate : this.story.update,
+          kind: "update", visitor: this.lead, day, text: update,
         });
         this.leadUpdatePosted = true;
       }
@@ -276,7 +315,7 @@
       const visitor = this.regularQueue.shift();
       this.lastRegularId = visitor.id;
       return visitor.id === "student" && this.reviews.some(review => review.visitor.id === "student")
-        ? VISITORS.studentReturn
+        ? { ...visitor, ...VISITORS.studentReturn }
         : visitor;
     }
 
@@ -310,13 +349,13 @@
       const visitor = this.visitor;
       const total = this.total;
       if (total > visitor.budget + (visitor.extraBudget || 0)) {
-        return { error: "Khách thấy giá quá cao. Bớt topping hoặc chọn Từ chối bán." };
+        return { error: `${visitor.name} · “${visitor.expensive}”` };
       }
 
       const { stars, reasons } = scoreOrder(visitor, this.basket, this.orderDeadline - now, total);
       const review = {
         kind: "review", day: this.day, visitor, stars, total, reasons,
-        text: stars === 5 ? visitor.praise : `${reasons.join(". ")}.`,
+        text: stars === 5 ? visitor.praise : visitor.critique,
       };
       this.revenue += total;
       this.reviews.push(review);
@@ -329,10 +368,10 @@
     refuse(visit, now) {
       this.tick(now);
       if (this.phase !== "order" || this.visit !== visit) return;
-      let text = "Khách gật đầu rồi đi tìm quán khác.";
+      let text = this.visitor.refusal;
       if (this.visitor.id === this.lead.id) {
         this.leadRefusals++;
-        text = this.day === 3 ? this.story.lastRefusal : this.story.refusal;
+        text = this.story.refusals[this.leadRefusals - 1];
         this.feed.push({ kind: "post", day: this.day, visitor: this.visitor, text });
       }
       this.completeVisit({ kind: "refused", visitor: this.visitor, day: this.day, text }, now);
@@ -371,7 +410,7 @@
       while (this.phase !== "idle" && this.phase !== "ended") {
         if (this.phase === "order" && now >= this.orderDeadline) {
           this.completeVisit({
-            kind: "timeout", visitor: this.visitor, day: this.day, text: "Khách chờ hết giờ rồi rời quầy.",
+            kind: "timeout", visitor: this.visitor, day: this.day, text: this.visitor.timeout,
           }, this.orderDeadline);
         } else if (this.phase === "feedback" && now >= this.feedbackDeadline) {
           this.advanceOrder(this.feedbackDeadline);

@@ -84,6 +84,10 @@
     return `<span class="stars" role="img" aria-label="${count} trên 5 sao">${"★".repeat(count)}<span>${"★".repeat(5 - count)}</span></span>`;
   }
 
+  function reviewReasons(entry) {
+    return entry.reasons?.length ? `<p class="review-reasons">${entry.reasons.join(" · ")}</p>` : "";
+  }
+
   function avatar(id, tone, extra = "") {
     return `<span class="avatar tone-${tone} ${extra}"><img src="./assets/${id}.webp" alt="" width="72" height="72"></span>`;
   }
@@ -182,7 +186,7 @@
       const label = last.kind === "review" ? "Đã giao bánh" : last.kind === "refused" ? "Đã từ chối bán" : "Khách đã rời quầy";
       story.innerHTML = `<div class="story-row feedback-row">
         ${avatar(last.visitor.avatar, last.visitor.tone, "guest-photo")}
-        <div class="story-copy"><div class="feedback-title"><h2>${label}</h2>${last.stars ? stars(last.stars) : ""}</div><p>${last.text}</p></div>
+        <div class="story-copy"><div class="feedback-title"><h2>${label}</h2>${last.stars ? stars(last.stars) : ""}</div><p>“${last.text}”</p>${reviewReasons(last)}</div>
         <button type="button" class="button secondary story-cta" data-story-action="next">${game.position === 0 ? "Mời khách tiếp" : "Kết ngày"} <span aria-hidden="true">→</span></button>
       </div>`;
       return;
@@ -262,7 +266,7 @@
     feed.innerHTML = [...game.feed].reverse().map(entry => `<article class="feed-entry">
       <div class="feed-top">${avatar(entry.visitor.avatar, entry.visitor.tone, "feed-avatar")}
       <div><h3>${entry.visitor.name}</h3><span>Ngày ${entry.day}${entry.kind !== "review" ? " · Cập nhật" : ""}</span></div>
-      ${entry.stars ? stars(entry.stars) : ""}</div><p>${entry.text}</p>
+      ${entry.stars ? stars(entry.stars) : ""}</div><p>“${entry.text}”</p>${reviewReasons(entry)}
     </article>`).join("");
     feed.scrollTop = 0;
   }
