@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f0df">
-  <meta name="description" content="Bán bánh mì cho Faker, Deft, Lai Bâng và ADC trong một ca tối đa 7 phút. Tự định giá topping và mở ba ending.">
+  <meta name="description" content="Bán bánh mì cho Chị Phiến, khách trong hẻm và tuyển thủ LoL, Liên Quân. Mỗi ca có lịch khách ngẫu nhiên và tối đa 7 phút.">
   <title>Tiệm Goblin</title>
   <link rel="icon" href="./assets/bread.webp" type="image/webp">
   <link rel="stylesheet" href="./fonts.css">
@@ -46,7 +46,7 @@
       <section class="scene-card panel" aria-label="Khách tại quầy">
         <div class="scene-art">
           <img class="stall-image" src="./assets/quay-banh-mi.webp" alt="Quầy bánh mì của Goblin dưới mái bạt đỏ trong một con hẻm" fetchpriority="high" width="1680" height="622">
-          <div class="scene-label"><span class="scene-dot" aria-hidden="true"></span>Tuyến Faker</div>
+          <div class="scene-label"><span class="scene-dot" aria-hidden="true"></span><span id="scene-route">Ca bán ngẫu nhiên</span></div>
         </div>
         <div class="story" id="story" aria-live="polite"></div>
       </section>
@@ -133,11 +133,12 @@
         <li>Chỉnh giá trước khi mở quán hoặc giữa hai ngày. Bảng giá và album được lưu trên thiết bị.</li>
         <li>Đọc đơn ở quầy. Bấm <b>+</b> cho từng phần topping, rồi <b>Giao bánh</b>. Khách đã ăn sẽ để lại review trên Banhmisiungon.</li>
         <li>Bấm <b>Từ chối bán</b> nếu muốn xem khách phản ứng thế nào. Lựa chọn đó có thể làm họ quay lại ngày sau.</li>
+        <li>Lịch khách được xáo theo ca. Trong mỗi nhóm 10 ca, có 6 ca toàn khách cũ và 4 ca có một tuyển thủ.</li>
         <li>Chơi ba ngày trong tối đa 7 phút. Đồng hồ vẫn chạy khi mở bảng giá hoặc chuyển tab.</li>
       </ol>
       <details class="credits">
         <summary>Nguồn ảnh</summary>
-        <p>Ảnh chân dung của các tuyển thủ. Lời thoại và tình huống trong game là hư cấu.</p>
+        <p>Lời thoại và tình huống trong game là hư cấu. Ảnh khách khu phố là ảnh minh họa.</p>
         <ul id="photo-credits"></ul>
       </details>
     </div>

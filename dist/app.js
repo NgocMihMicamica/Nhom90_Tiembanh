@@ -1,9 +1,13 @@
 (() => {
   "use strict";
 
-  const { Game, INGREDIENTS, DEFAULT_PRICES, ENDINGS, BASE_PRICE, SHOP_COST, RUN_TIME } = Goblin;
+  const { Game, INGREDIENTS, DEFAULT_PRICES, ENDINGS, BASE_PRICE, SHOP_COST, RUN_TIME, ESPORTS_IDS, DRAW_SIZE, makeGuestDraw } = Goblin;
   const CC_BY_3 = "https://creativecommons.org/licenses/by/3.0/";
   const PHOTO_SOURCES = [
+    ["Chị Phiến", "Hoa Học Trò · Báo Tiền Phong", "https://hoahoctro.tienphong.vn/du-khong-phai-vai-chinh-chi-phien-van-gay-chu-y-o-cinetour-bau-vat-troi-cho-post1821844.tpo"],
+    ["Khách sinh viên", "Pexels", "https://www.pexels.com/photo/portrait-of-a-young-man-in-hue-vietnam-35136574/"],
+    ["Cô hàng xóm", "Pexels", "https://www.pexels.com/photo/portrait-photo-of-an-old-woman-3024605/"],
+    ["Bạn xem clip", "Pexels", "https://www.pexels.com/photo/casual-portrait-of-smiling-woman-outdoors-28942228/"],
     ["Faker", "Fomos Esports", "https://commons.wikimedia.org/wiki/File:Faker_2020_interview.jpg", CC_BY_3],
     ["Deft", "iGangseo TV", "https://commons.wikimedia.org/wiki/File:Deft_at_Worlds_2023_Swiss_(cropped).jpg", CC_BY_3],
     ["Lai Bâng", "Znews", "https://znews.vn/lai-bang-va-adc-ai-moi-la-than-rung-so-1-lien-quan-mobile-post1086718.html"],
@@ -11,6 +15,7 @@
   ];
   const PHASE_LABELS = ["Mở bán", "Khách quay lại", "Ngày chốt"];
   const STORAGE = "tiem-goblin-v1";
+  const GUEST_DRAW_STORAGE = "tiem-goblin-guest-draw";
   const initialWallTime = Date.now();
   const initialMonotonicTime = performance.now();
   const clock = () => Math.max(Date.now(), initialWallTime + performance.now() - initialMonotonicTime);
@@ -29,6 +34,7 @@
   const save = readSave();
   const unlocked = new Set(Array.isArray(save.endings) ? save.endings.filter(id => Object.hasOwn(ENDINGS, id)) : []);
   let game = new Game(save.prices);
+  let guestDraw = [];
   let currentView = "";
   let feedLength = -1;
   let isPriceEditor = false;
@@ -46,6 +52,20 @@
   function persist() {
     try { localStorage.setItem(STORAGE, JSON.stringify({ prices: game.prices, endings: [...unlocked] })); }
     catch { /* The game can run without browser storage. */ }
+  }
+
+  function drawGuest() {
+    try {
+      const savedDraw = JSON.parse(localStorage.getItem(GUEST_DRAW_STORAGE));
+      if (Array.isArray(savedDraw) && savedDraw.length < DRAW_SIZE && savedDraw.every(id => id === null || ESPORTS_IDS.includes(id))) {
+        guestDraw = savedDraw;
+      }
+    } catch { /* The remaining draws stay available in this tab. */ }
+    if (!guestDraw.length) guestDraw = makeGuestDraw();
+    const guest = guestDraw.shift();
+    try { localStorage.setItem(GUEST_DRAW_STORAGE, JSON.stringify(guestDraw)); }
+    catch { /* The remaining draws stay available in this tab. */ }
+    return guest;
   }
 
   function formatTime(ms) {
@@ -135,8 +155,8 @@
   function renderStory() {
     if (game.phase === "idle") {
       story.innerHTML = `<div class="story-row intro-row">
-        ${avatar("faker", "pink", "guest-photo")}
-        <div class="story-copy"><h2>Mở ca bán đầu tiên</h2><p>Faker, Deft, Lai Bâng và ADC ghé quán trong ba ngày. Bạn có 7 phút.</p></div>
+        ${avatar("sandwich", "yellow")}
+        <div class="story-copy"><h2>Mở ca bán</h2><p>Ba ngày trong 7 phút. Khách trong hẻm và tuyển thủ luân phiên ghé quán.</p></div>
         <button type="button" class="button primary story-cta" data-story-action="start"><span aria-hidden="true">▶</span> Mở quán</button>
       </div>`;
       return;
@@ -144,9 +164,12 @@
 
     if (game.phase === "order") {
       const visitor = game.visitor;
+      const gameTag = visitor.game
+        ? `<span class="game-tag ${visitor.game === "LoL" ? "game-tag-lol" : "game-tag-aov"}">${visitor.game}</span>`
+        : "";
       story.innerHTML = `<div class="story-row order-row">
         ${avatar(visitor.avatar, visitor.tone, "guest-photo")}
-        <div class="story-copy"><h2 class="guest-name">${visitor.name}<span class="game-tag ${visitor.game === "LoL" ? "game-tag-lol" : "game-tag-aov"}">${visitor.game}</span></h2><p>“${visitor.line}”</p>
+        <div class="story-copy"><h2 class="guest-name">${visitor.name}${gameTag}</h2><p>“${visitor.line}”</p>
         <div class="order-chips" aria-label="Đơn khách gọi">${orderChips(visitor)}</div></div>
         <div class="guest-clock"><span>KHÁCH ${game.position + 1}/2</span><strong id="guest-time"></strong><span class="guest-track"><i id="guest-bar"></i></span></div>
       </div>`;
@@ -249,20 +272,21 @@
     persist();
     updateAlbumCount();
     const ending = ENDINGS[game.ending];
-    const fakerVisits = game.history.filter(entry => entry.visitor.id === "faker");
-    const milestones = fakerVisits.map(entry => {
-      if (entry.kind === "review") return `Faker ăn và chấm ${entry.stars} sao`;
-      if (entry.kind === "refused") return "Bạn từ chối bán cho Faker";
-      return "Faker chờ hết giờ";
+    const leadName = game.lead.name;
+    const leadVisits = game.history.filter(entry => entry.visitor.id === game.lead.id);
+    const milestones = leadVisits.map(entry => {
+      if (entry.kind === "review") return `${leadName} ăn và chấm ${entry.stars} sao`;
+      if (entry.kind === "refused") return `Bạn từ chối bán cho ${leadName}`;
+      return `${leadName} chờ hết giờ`;
     });
     const profit = game.revenue - SHOP_COST;
     byId("result-view").innerHTML = `<div class="result-art"><img src="./assets/quay-banh-mi.webp" alt="" width="1680" height="622"></div>
       <div class="result-body">
         <div class="ending-seal tone-${ending.tone}" aria-hidden="true">${ending.icon}</div>
         <span class="result-kicker">ENDING · ${formatTime(game.duration)}</span>
-        <h2 id="ending-name" tabindex="-1">${ending.name}</h2><p class="ending-story">${ending.story}</p>
+        <h2 id="ending-name" tabindex="-1">${ending.name}</h2><p class="ending-story">${game.endingStory}</p>
         <div class="result-metrics"><div><span>ĐÃ BÁN</span><strong>${game.reviews.length} ổ</strong></div><div><span>TIỀN LỜI</span><strong>${money(profit)}</strong></div><div><span>ĐIỂM QUÁN</span><strong>★ ${ratingText(game.average)}</strong></div></div>
-        ${milestones.length ? `<ol class="milestones" aria-label="Các lần Faker ghé">${milestones.map((line, index) => `<li><span>Ngày ${fakerVisits[index].day}</span>${line}</li>`).join("")}</ol>` : ""}
+        ${milestones.length ? `<ol class="milestones" aria-label="Các lần ${leadName} ghé">${milestones.map((line, index) => `<li><span>Ngày ${leadVisits[index].day}</span>${line}</li>`).join("")}</ol>` : ""}
         <div class="result-actions"><button type="button" class="button primary" data-replay>Chơi lại <span aria-hidden="true">↺</span></button><button type="button" class="button secondary" data-open-album>Xem album <span class="album-count">${unlocked.size}/3</span></button></div>
       </div>`;
     byId("result-view").hidden = false;
@@ -283,6 +307,7 @@
     byId("mobile-dock").hidden = game.phase !== "order";
     document.body.classList.toggle("ordering", game.phase === "order");
     select(".scene-card").dataset.day = game.day;
+    byId("scene-route").textContent = game.lead ? `Tuyến ${game.lead.name}` : "Ca bán ngẫu nhiên";
     if (priceDialog.open && isPriceEditor && !game.canEditPrices) {
       priceDialog.close();
       showToast("Đã sang ngày mới. Quán dùng bảng giá đã lưu.");
@@ -367,7 +392,10 @@
       openPrices();
       return;
     }
-    if (button.dataset.storyAction === "start") game.start(clock());
+    if (button.dataset.storyAction === "start" && game.phase === "idle") {
+      const guest = drawGuest();
+      game.start(clock(), guest);
+    }
     if (button.dataset.storyAction === "next") game.next(game.phase, game.visit, clock());
     refresh();
   });
