@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f0df">
+  <meta name="description" content="Mở quầy bánh mì trong 7 phút, tự định giá topping và khám phá ba ending của tuyến Chị Phiến.">
+  <title>Tiệm Goblin</title>
+  <link rel="icon" href="./assets/bread.webp" type="image/webp">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./game.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand">
+        <span class="brand-mark"><img src="./assets/sandwich.webp" alt="" width="38" height="38"></span>
+        <h1>Tiệm Goblin</h1>
+      </div>
+      <nav class="header-actions" aria-label="Tùy chọn trò chơi">
+        <button id="open-prices" type="button" class="button nav-button"><span class="menu-icon" aria-hidden="true"></span>Bảng giá</button>
+        <button type="button" class="button nav-button" data-open-album>Ending <span class="album-count">0/3</span></button>
+        <button id="open-help" type="button" class="button help-button" aria-label="Cách chơi">?</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell main-shell">
+    <section class="hud" aria-label="Thông tin ca bán">
+      <div class="shift">
+        <div class="day-steps" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div><span id="day-label" class="hud-label">NGÀY 1 / 3</span><strong id="phase-label">Chuẩn bị</strong></div>
+      </div>
+      <div class="hud-metrics">
+        <div class="hud-metric time-metric"><span class="clock-icon" aria-hidden="true"></span><div><span class="hud-label">CÒN LẠI</span><time id="run-time" datetime="PT7M">07:00</time></div></div>
+        <div class="hud-metric"><span class="coin-icon" aria-hidden="true">₫</span><div><span class="hud-label">DOANH THU</span><strong id="revenue">0 ₫</strong></div></div>
+        <div class="hud-metric rating-metric"><span class="star-icon" aria-hidden="true">★</span><div><span class="hud-label">ĐIỂM QUÁN</span><strong id="hud-rating">—</strong></div></div>
+      </div>
+      <div class="run-track" aria-hidden="true"><span id="run-bar"></span></div>
+    </section>
+
+    <div id="play-view" class="play-grid">
+      <div class="station">
+      <section class="scene-card panel" aria-label="Khách tại quầy">
+        <div class="scene-art">
+          <img class="stall-image" src="./assets/quay-banh-mi.webp" alt="Quầy bánh mì của Goblin dưới mái bạt đỏ trong một con hẻm" fetchpriority="high" width="1680" height="622">
+          <div class="scene-label"><span class="scene-dot" aria-hidden="true"></span>Tuyến Chị Phiến</div>
+        </div>
+        <div class="story" id="story" aria-live="polite"></div>
+      </section>
+
+      <section class="kitchen panel" aria-labelledby="kitchen-title">
+        <div class="section-head">
+          <div class="section-title"><img class="section-bread" src="./assets/bread.webp" alt="" width="38" height="38"><h2 id="kitchen-title">Làm bánh</h2></div>
+          <button id="clear-basket" class="button reset-button" type="button" hidden>Dọn ổ</button>
+          <span id="kitchen-hint" class="section-note">Bấm + để thêm một phần</span>
+        </div>
+        <div id="ingredient-grid" class="ingredients"></div>
+      </section>
+      </div>
+
+      <aside class="sidebar" aria-label="Hóa đơn và đánh giá">
+      <section class="receipt panel" aria-labelledby="receipt-title">
+        <div class="section-head receipt-head">
+          <h2 id="receipt-title">Ổ đang làm</h2>
+          <span class="ticket-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="receipt-rows" id="receipt-rows"></div>
+        <div class="receipt-total"><span>Tổng tiền</span><strong class="live-total" id="bill-total">8.000 ₫</strong></div>
+        <div class="budget-note" id="budget-note" hidden></div>
+        <div class="receipt-actions">
+          <button class="button primary serve-button" type="button" data-serve disabled>Giao bánh <span aria-hidden="true">→</span></button>
+          <button class="button refuse-button" type="button" data-refuse disabled>Từ chối bán</button>
+        </div>
+      </section>
+
+      <section class="reviews panel" aria-labelledby="review-title">
+        <div class="review-head">
+          <span class="review-mark" aria-hidden="true">★</span>
+          <div><h2 id="review-title">Banhmisiungon</h2><p>Review của khách</p></div>
+        </div>
+        <div id="review-feed" class="feed" aria-live="polite"></div>
+      </section>
+      </aside>
+    </div>
+
+    <section id="result-view" class="result panel" aria-label="Kết quả ca bán" hidden></section>
+  </main>
+
+  <div class="mobile-dock" id="mobile-dock" hidden>
+    <div class="dock-order" id="dock-order"></div>
+    <div class="dock-actions">
+      <button class="button refuse-button" type="button" data-refuse>Từ chối</button>
+      <button class="button primary" type="button" data-serve>Giao bánh <strong class="live-total">8.000 ₫</strong></button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="price-dialog" aria-labelledby="price-title">
+    <form id="price-form" class="dialog-inner">
+      <div class="dialog-head">
+        <div><h2 id="price-title">Bảng giá topping</h2><p id="price-help">Giá một phần tính bằng nghìn đồng. Ổ bánh có giá 8k.</p></div>
+        <button type="button" class="button close-button" data-close aria-label="Đóng bảng giá">×</button>
+      </div>
+      <div id="price-inputs" class="price-inputs"></div>
+      <div id="price-editor-actions" class="dialog-actions">
+        <button id="default-prices" type="button" class="button secondary">Về giá mặc định</button>
+        <button type="submit" class="button primary">Lưu giá</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="album-dialog" aria-labelledby="album-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div><h2 id="album-title">Album ending</h2><p id="album-progress"></p></div>
+        <button type="button" class="button close-button" data-close aria-label="Đóng album">×</button>
+      </div>
+      <div id="album-list" class="album-list"></div>
+    </div>
+  </dialog>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="help-title">Cách chơi</h2>
+        <button type="button" class="button close-button" data-close aria-label="Đóng hướng dẫn">×</button>
+      </div>
+      <ol class="help-list">
+        <li>Chỉnh giá trước khi mở quán hoặc giữa hai ngày. Bảng giá và album được lưu trên thiết bị.</li>
+        <li>Đọc đơn ở quầy. Bấm <b>+</b> cho từng phần topping, rồi <b>Giao bánh</b>. Khách đã ăn sẽ để lại review trên Banhmisiungon.</li>
+        <li>Bấm <b>Từ chối bán</b> nếu muốn xem khách phản ứng thế nào. Lựa chọn đó có thể làm họ quay lại ngày sau.</li>
+        <li>Chơi ba ngày trong tối đa 7 phút. Đồng hồ vẫn chạy khi mở bảng giá hoặc chuyển tab.</li>
+      </ol>
+      <details class="credits">
+        <summary>Nguồn ảnh</summary>
+        <p>Hội thoại và các tình huống trong game là hư cấu. Ảnh khách phụ là ảnh minh họa.</p>
+        <ul id="photo-credits"></ul>
+      </details>
+    </div>
+  </dialog>
+</body>
+</html>
