@@ -1,0 +1,6 @@
+{
+  "opening": {"day":1,"money":30,"totalEarnedMoney":0,"hearts":5,"ovenCount":1,"ovenLevel":1,"decor":false,"criticResults":{}},
+  "market": {"day":2,"money":180,"totalEarnedMoney":230,"hearts":4,"ovenCount":1,"ovenLevel":1,"decor":false,"criticResults":{}},
+  "critic": {"day":4,"money":240,"totalEarnedMoney":630,"hearts":4,"ovenCount":2,"ovenLevel":2,"decor":false,"criticResults":{}},
+  "festival": {"day":5,"money":380,"totalEarnedMoney":1000,"hearts":4,"ovenCount":2,"ovenLevel":3,"decor":true,"criticResults":{"4":true}}
+}
