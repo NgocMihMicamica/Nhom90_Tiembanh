@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { BakerySession } from "../dist/application/session.js";
 
-export const mornings = JSON.parse(readFileSync(new URL("./fixtures/mornings.json", import.meta.url)));
+export const mornings = JSON.parse(readFileSync(new URL("../dist/config/mornings.json", import.meta.url)));
 export function openDay(key, edits = {}) {
   const session = new BakerySession({ ...mornings[key], ...edits });
   session.open();

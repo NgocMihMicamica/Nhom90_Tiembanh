@@ -1,3 +1,4 @@
+import { MemoryStorage } from "../infrastructure/storage.js";
 import { ShiftJournal } from "../application/journal.js";
 import { BakerySession, freshProgress } from "../application/session.js";
 import { BakeryAudio, SaveSystem } from "../bakery-services.js";
@@ -18,7 +19,19 @@ const guestNames = { regular: "Bác Hùng", vip: "Khách VIP", critic: "Cô Mai"
 const guestImages = { regular: "hung", vip: "vip", critic: "mai", festival: "hung" };
 const guestKinds = { regular: "Khách quen", vip: "Tip gấp đôi", critic: "Đơn đặc biệt", festival: "Tip thêm 5 xu" };
 const ovenStates = { empty: "Lò trống", baking: "Đang nướng", baked: "Đã chín · Lấy ra", burnt: "Bánh cháy" };
-const store = new SaveSystem();
+const demoKey = new URLSearchParams(location.search).get("demo");
+let demoMorning = null;
+if (["critic", "festival"].includes(demoKey)) {
+  try {
+    const response = await fetch(new URL("../config/mornings.json", import.meta.url));
+    if (!response.ok) throw new Error("Ca mẫu chưa tải được");
+    const mornings = await response.json();
+    demoMorning = mornings[demoKey];
+  } catch {
+    document.querySelector(".intro").textContent = "Ca mẫu chưa tải được. Bạn có thể bắt đầu chiến dịch từ ngày 1.";
+  }
+}
+const store = demoMorning ? new SaveSystem(new MemoryStorage()) : new SaveSystem();
 const audio = new BakeryAudio(store.sound);
 
 let session = null;
@@ -56,7 +69,7 @@ function refreshMenu() {
   $("continue-day").textContent = saved ? `Ngày ${saved.day}` : "";
   $("new").classList.toggle("primary", !saved);
   $("new").classList.toggle("outline", Boolean(saved));
-  $("new-label").textContent = saved ? "Chơi từ đầu" : "Mở cửa tiệm";
+  $("new-label").textContent = demoMorning ? "Mở ca mẫu ngày " + demoMorning.day : saved ? "Chơi từ đầu" : "Mở cửa tiệm";
   $("gallery-count").textContent = `${store.album.unlocked.length}/4`;
   $("sound").setAttribute("aria-pressed", String(store.sound));
   $("sound-label").textContent = store.sound ? "Âm thanh" : "Tắt tiếng";
@@ -471,7 +484,7 @@ function showConfirm() {
 
 const actions = {
   sound: () => { store.sound = !store.sound; audio.enabled = store.sound; refreshMenu(); },
-  new: () => store.progress ? showConfirm() : startDay(freshProgress()),
+  new: () => demoMorning ? startDay(demoMorning) : store.progress ? showConfirm() : startDay(freshProgress()),
   continue: () => { const saved = store.progress; if (saved) startDay(saved); },
   restart: () => startDay(freshProgress()),
   retry: () => startDay(morning),
@@ -541,5 +554,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+if (demoMorning) document.querySelector(".intro").textContent =
+  "Ca mẫu ngày " + demoMorning.day + " dùng để trình diễn. Tiến trình của ca này chỉ lưu trong lần mở trang.";
 refreshMenu();
 requestAnimationFrame(frame);
