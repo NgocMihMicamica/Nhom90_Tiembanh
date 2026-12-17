@@ -1,4 +1,4 @@
-const REGULAR_PATIENCE = 34;
+import { RULES } from "../config/rules.js";
 
 export class Customer {
   #patience;
@@ -9,7 +9,7 @@ export class Customer {
     this.order = order;
     this.kind = kind;
     this.line = line;
-    this.limit = REGULAR_PATIENCE * multiplier * (decor ? 1.15 : 1);
+    this.limit = RULES.regularPatience * multiplier * (decor ? RULES.decorFactor : 1);
     this.#patience = this.limit;
   }
 
@@ -50,13 +50,23 @@ export class CriticCustomer extends Customer {
 
   evaluate(cake) {
     const differences = this.order.differences(cake);
-    if (differences === 0) return { grade: "perfect", sale: this.order.price, tip: 30, hearts: 1 };
+    if (differences === 0) return { grade: "perfect", sale: this.order.price, tip: RULES.criticBonus, hearts: 1 };
     if (Number.isFinite(differences) && !this.#usedRetry) {
       this.#usedRetry = true;
-      this.giveTime(10);
+      this.giveTime(RULES.retrySeconds);
       this.line = "Topping chưa đúng đơn. Tôi cho tiệm thêm một lần. Xem lại công thức nhé.";
       return { grade: "retry", sale: 0, tip: 0, hearts: 0 };
     }
     return { grade: "failed", sale: 0, tip: 0, hearts: -1 };
   }
+}
+
+
+// A regular visitor bringing an order from neighbours at the street festival.
+export class FestivalCustomer extends RegularCustomer {
+  constructor(data) {
+    super(data);
+    this.kind = "festival";
+  }
+  tip() { return super.tip() + 5; }
 }

@@ -1,12 +1,13 @@
+import { SessionEvents } from "../domain/events.js";
 import { CampaignProgress, DayLedger } from "../domain/campaign.js";
 import { CustomerQueue, DoughTray, ServingPlate, ServiceClock } from "../domain/stations.js";
 import { RULES } from "../config/rules.js";
 import { BASES, CRITIC_ORDERS, DAYS, GUEST_LINES, RECIPES, TOPPINGS, TUTORIAL_ORDER } from "../config/story.js";
 import { BaseCake, CakeDecorator, Order, Oven } from "../domain/kitchen.js";
-import { RegularCustomer, VIPCustomer, CriticCustomer } from "../domain/customers.js";
+import { RegularCustomer, VIPCustomer, CriticCustomer, FestivalCustomer } from "../domain/customers.js";
 import { DaySummary, EndingEvaluator } from "../domain/results.js";
 
-const CUSTOMER_TYPES = { regular: RegularCustomer, vip: VIPCustomer, critic: CriticCustomer };
+const CUSTOMER_TYPES = { regular: RegularCustomer, vip: VIPCustomer, critic: CriticCustomer, festival: FestivalCustomer };
 
 export const freshProgress = () => CampaignProgress.initial();
 
@@ -16,7 +17,7 @@ export class BakerySession {
   #queue = new CustomerQueue();
   #ovens;
   #ledger = new DayLedger();
-  #emit;
+  #events = new SessionEvents();
   #nextGuest = 0;
   #normalIndex = 0;
   #criticAppeared = false;
@@ -29,12 +30,15 @@ export class BakerySession {
   #summary = null;
   #ending = null;
 
-  constructor(progress, onEvent = () => {}) {
+  constructor(progress, onEvent) {
     this.#progress = new CampaignProgress(progress);
-    this.#emit = onEvent;
+    if (onEvent) this.subscribe(onEvent);
     this.#clock = new ServiceClock(this.rules.duration);
     this.#ovens = Array.from({ length: progress.ovenCount }, () => new Oven(progress.ovenLevel));
   }
+
+  subscribe(listener) { return this.#events.subscribe(listener); }
+  #emit(event, data) { this.#events.publish(event, data); }
 
   get day() { return this.#progress.day; }
   get rules() { return DAYS[this.day - 1]; }
@@ -96,7 +100,7 @@ export class BakerySession {
     if (this.#clock.elapsed < this.#nextGuest) return;
     const recipes = RECIPES[this.day - 1];
     const recipe = recipes[this.#normalIndex % recipes.length];
-    if (this.#spawn(recipe[2] ? "vip" : "regular", recipe)) {
+    if (this.#spawn(recipe[2] === true ? "vip" : recipe[2] || "regular", recipe)) {
       this.#normalIndex += 1;
       this.#nextGuest = this.#clock.elapsed + this.rules.interval;
     }

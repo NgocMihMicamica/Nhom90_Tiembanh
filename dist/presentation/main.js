@@ -13,9 +13,9 @@ const time = value => {
   const seconds = Math.ceil(value);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 };
-const guestNames = { regular: "Bác Hùng", vip: "Khách VIP", critic: "Cô Mai" };
-const guestImages = { regular: "hung", vip: "vip", critic: "mai" };
-const guestKinds = { regular: "Khách quen", vip: "Tip gấp đôi", critic: "Đơn đặc biệt" };
+const guestNames = { regular: "Bác Hùng", vip: "Khách VIP", critic: "Cô Mai", festival: "Khách lễ hội" };
+const guestImages = { regular: "hung", vip: "vip", critic: "mai", festival: "hung" };
+const guestKinds = { regular: "Khách quen", vip: "Tip gấp đôi", critic: "Đơn đặc biệt", festival: "Tip thêm 5 xu" };
 const ovenStates = { empty: "Lò trống", baking: "Đang nướng", baked: "Đã chín · Lấy ra", burnt: "Bánh cháy" };
 const store = new SaveSystem();
 const audio = new BakeryAudio(store.sound);
