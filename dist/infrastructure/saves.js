@@ -1,55 +1,64 @@
-import { ENDINGS } from "../config/story.js";
+import { CampaignProgress, EndingAlbum } from "../domain/campaign.js";
+import { browserStorage, MemoryStorage } from "./storage.js";
 
 const PREFIX = "goc-pho-bakery:v1:";
 
 export class SaveSystem {
-  #memory = new Map();
+  #storage;
+  #memory = new MemoryStorage();
+  #pending = new Set();
+
+  /** @param {import("./storage.js").StoragePort} storage */
+  constructor(storage = browserStorage()) { this.#storage = storage; }
 
   #read(key) {
+    const full = PREFIX + key;
     try {
-      const saved = localStorage.getItem(PREFIX + key);
-      if (saved !== null) return JSON.parse(saved);
-    } catch { /* The active tab still works when storage is unavailable. */ }
-    return this.#memory.get(key) ?? null;
+      const raw = this.#pending.has(key) ? this.#memory.getItem(full) : this.#storage.getItem(full);
+      if (raw === null) return null;
+      const value = JSON.parse(raw);
+      this.#memory.setItem(full, raw);
+      return value;
+    } catch {
+      const cached = this.#memory.getItem(full);
+      return cached === null ? null : JSON.parse(cached);
+    }
   }
 
   #write(key, value) {
-    this.#memory.set(key, value);
-    try { localStorage.setItem(PREFIX + key, JSON.stringify(value)); }
-    catch { /* Keep this tab's in-memory save. */ }
+    const raw = JSON.stringify(value);
+    const full = PREFIX + key;
+    this.#memory.setItem(full, raw);
+    try {
+      this.#storage.setItem(full, raw);
+      this.#pending.delete(key);
+    } catch {
+      this.#pending.add(key);
+    }
   }
 
   get progress() {
-    const saved = this.#read("progress");
-    if (!saved || !Number.isInteger(saved.day) || saved.day < 1 || saved.day > 5
-      || !Number.isInteger(saved.money) || saved.money < 0
-      || !Number.isInteger(saved.totalEarnedMoney) || saved.totalEarnedMoney < 0
-      || ![1, 2, 3, 4, 5].includes(saved.hearts)
-      || ![1, 2].includes(saved.ovenCount) || ![1, 2, 3].includes(saved.ovenLevel)) return null;
-    return {
-      ...saved,
-      decor: saved.decor === true,
-      criticResults: { 4: saved.criticResults?.[4] === true, 5: saved.criticResults?.[5] === true },
-    };
+    const data = this.#read("progress");
+    if (!CampaignProgress.valid(data)) return null;
+    return { ...data, decor: data.decor === true,
+      criticResults: { 4: data.criticResults?.[4] === true, 5: data.criticResults?.[5] === true } };
   }
 
-  saveMorning(progress) { this.#write("progress", progress); }
+  saveMorning(progress) {
+    if (!CampaignProgress.valid(progress)) return false;
+    this.#write("progress", progress);
+    return true;
+  }
   finishRun() { this.#write("progress", null); }
-
-  get album() {
-    const album = this.#read("album");
-    const unlocked = Array.isArray(album?.unlocked) ? album.unlocked.filter(id => Object.hasOwn(ENDINGS, id)) : [];
-    const highScore = Number.isInteger(album?.highScore) ? Math.max(0, album.highScore) : 0;
-    return { unlocked: [...new Set(unlocked)], highScore };
-  }
+  get album() { return new EndingAlbum(this.#read("album")).snapshot; }
 
   unlockEnding(id, score) {
-    const album = this.album;
-    if (!album.unlocked.includes(id)) album.unlocked.push(id);
-    album.highScore = Math.max(album.highScore, score);
-    this.#write("album", album);
+    const album = new EndingAlbum(this.#read("album"));
+    if (!album.unlock(id, score)) return false;
+    this.#write("album", album.snapshot);
+    return true;
   }
 
   get sound() { return this.#read("sound") !== false; }
-  set sound(value) { this.#write("sound", value); }
+  set sound(value) { this.#write("sound", value === true); }
 }
