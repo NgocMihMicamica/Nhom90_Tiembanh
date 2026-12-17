@@ -1,0 +1,60 @@
+# Tiệm Bánh Góc Phố
+
+Đồ án Lập trình hướng đối tượng MI4090 của Nhóm 90, Đại học Bách khoa Hà Nội. Người chơi tiếp quản tiệm của bà, nướng bánh theo đơn và giữ uy tín trong năm ngày trước khi chủ nhà quyết định cho SweetCorp thuê lại mặt bằng.
+
+## Chơi ngay
+
+Trên Windows 10/11 x64, tải **[TiemBanhGocPho.exe](../../raw/main/release/TiemBanhGocPho.exe)** rồi mở tệp. Game tự mở ở trình duyệt mặc định. Giữ cửa sổ chương trình trong lúc chơi, đóng cửa sổ để thoát. Toàn bộ hình, phông, hai bản game và mã chạy nằm trong tệp. Dùng Edge, Chrome hoặc Firefox có hỗ trợ JavaScript ES modules.
+
+Bản đóng gói dùng địa chỉ `http://127.0.0.1:18767/`. Điểm lưu phụ thuộc trình duyệt và cổng. Nếu cổng bận, đóng phiên cũ hoặc chạy `TiemBanhGocPho.exe -port 18768`. Tham số `-no-browser` chỉ in địa chỉ. Ở macOS/Linux, chạy bản web từ thư mục gốc bằng Python 3:
+
+```sh
+python -m http.server 8767 --bind 127.0.0.1 --directory dist
+```
+
+Mở `http://127.0.0.1:8767/`. Đuôi `/?demo=critic` mở ca mẫu ngày 4 và `/?demo=festival` mở ca mẫu ngày 5. Mỗi ca mẫu dùng bộ nhớ riêng, bắt đầu khi bấm **Mở ca mẫu**. Dữ liệu gồm ví, số lò, cấp lò, Tim và các lần phê bình trong [mornings.json](dist/config/mornings.json).
+
+## Luật tại quầy
+
+1. Ghim khách để xem cốt và topping. Chọn cốt, đưa vào lò, lấy ra khi báo chín. Lò cấp 1 chín ở giây 5 và cháy ở giây 9.
+2. Thêm topping đúng công thức và giao đúng khách. Đơn hướng dẫn của Bác Hùng thu 45 xu, lãi 40 xu. **Sổ ca** cho xem lượt bán, lượt xin sửa và khách rời quầy.
+3. Cô Mai ghé ở ngày 4 và 5. Bánh chín đúng cốt nhưng sai topping được làm lại một lần. Khách lễ hội ngày 5 trả thêm 5 xu tip cho đơn hoàn hảo.
+4. Các ngày có 60, 65, 70, 75 và 80 giây đón khách, tổng 350 giây. Hướng dẫn, menu, phần tạm dừng và thời gian phục vụ nốt khách tính riêng. Qua ngày khi đủ lãi và còn Tim. Có bốn kết cục và album lưu riêng.
+
+## Kiểm thử và biên dịch
+
+Node.js 22 trở lên chạy bộ kiểm thử thuần JavaScript. Thư viện kiểm thử có sẵn trong Node, game dùng API trình duyệt và bộ khởi chạy dùng thư viện chuẩn Go.
+
+```sh
+npm test
+```
+
+Hai tệp [quầy bánh](tests/quay-banh.test.mjs) và [chiến dịch](tests/chien-dich.test.mjs) có 10 ca mỗi tệp. G10 chơi đủ năm ngày bằng các thao tác của phiên. Để tạo lại EXE, cài Go 1.22 trở lên và chạy lệnh ở thư mục gốc:
+
+```powershell
+./scripts/build-windows.ps1
+```
+
+Go nhúng thư mục `dist/` khi biên dịch. Tệp phát hành là `release/TiemBanhGocPho.exe`.
+
+## Cấu trúc mã
+
+| Thư mục | Trách nhiệm |
+| --- | --- |
+| `dist/presentation` | Nhận thao tác, vẽ quầy, đối thoại và Sổ ca. |
+| `dist/application` | Điều khiển phiên và ghi các sự kiện của ca. |
+| `dist/domain` | Bánh, lò, khách, quầy, tiến trình, sổ tiền và kết cục. |
+| `dist/infrastructure` | Adapter lưu trữ, đọc/ghi JSON và âm thanh. |
+| `dist/config` | Kịch bản, thông số và dữ liệu mẫu dùng chung. |
+
+Giao diện gọi lớp điều khiển rồi lớp nghiệp vụ. Giao diện sử dụng dịch vụ lưu trữ. Dịch vụ xác thực dữ liệu bằng quy tắc miền. Mô-đun miền dùng cấu hình và JavaScript thuần. Các điểm vào cũ `bakery-*.js` vẫn nạp các mô-đun tương ứng.
+
+## Hồ sơ bảo vệ
+
+- [Báo cáo PDF](docs/Bao-cao-Nhom-90.pdf) và [nguồn LaTeX HUST](docs/rapport/main.tex).
+- [PowerPoint](docs/Thuyet-trinh-Nhom-90.pptx) và [kịch bản demo, câu hỏi vấn đáp](docs/Kich-ban-va-van-dap.docx).
+- [Checklist của Nhóm 90 và bảng minh chứng](docs/Checklist-Nhom-90.xlsx).
+
+Đặng Ngọc Minh (202418947) phụ trách quầy, chế biến, giao đơn và đặc tả UC02, UC03, UC04, UC07. Đặng Thị Hương Giang (202418889) phụ trách vòng đời chiến dịch, lưu trữ và đặc tả UC01, UC05, UC06, UC08. Các mã M01–M10 và G01–G10 phân công phần kiểm thử và giải thích khi bảo vệ.
+
+Lịch sử mã được giữ trên `main`, `feature/quay-banh` và `feature/chien-dich`. Xem tác giả thực tế bằng `git shortlog -sne --all` và quan hệ phân nhánh bằng `git log --graph --all --oneline`. Phân công nói trên mô tả trách nhiệm chuyên môn. Tiêu chí tác giả Git cá nhân được ghi riêng trong checklist.
