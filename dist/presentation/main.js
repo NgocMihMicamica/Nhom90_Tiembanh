@@ -1,3 +1,5 @@
+import { MemoryStorage } from "../infrastructure/storage.js";
+import { ShiftJournal } from "../application/journal.js";
 import { BakerySession, freshProgress } from "../application/session.js";
 import { BakeryAudio, SaveSystem } from "../bakery-services.js";
 import { BASES, DAYS, ENDINGS, TOPPINGS, UPGRADES } from "../config/story.js";
@@ -17,11 +19,24 @@ const guestNames = { regular: "Bác Hùng", vip: "Khách VIP", critic: "Cô Mai"
 const guestImages = { regular: "hung", vip: "vip", critic: "mai", festival: "hung" };
 const guestKinds = { regular: "Khách quen", vip: "Tip gấp đôi", critic: "Đơn đặc biệt", festival: "Tip thêm 5 xu" };
 const ovenStates = { empty: "Lò trống", baking: "Đang nướng", baked: "Đã chín · Lấy ra", burnt: "Bánh cháy" };
-const store = new SaveSystem();
+const demoKey = new URLSearchParams(location.search).get("demo");
+let demoMorning = null;
+if (["critic", "festival"].includes(demoKey)) {
+  try {
+    const response = await fetch(new URL("../config/mornings.json", import.meta.url));
+    if (!response.ok) throw new Error("Ca mẫu chưa tải được");
+    const mornings = await response.json();
+    demoMorning = mornings[demoKey];
+  } catch {
+    document.querySelector(".intro").textContent = "Ca mẫu chưa tải được. Bạn có thể bắt đầu chiến dịch từ ngày 1.";
+  }
+}
+const store = demoMorning ? new SaveSystem(new MemoryStorage()) : new SaveSystem();
 const audio = new BakeryAudio(store.sound);
 
 let session = null;
 let morning = null;
+let journal = null;
 let screen = null;
 let lineIndex = 0;
 let toastTimer;
@@ -54,7 +69,7 @@ function refreshMenu() {
   $("continue-day").textContent = saved ? `Ngày ${saved.day}` : "";
   $("new").classList.toggle("primary", !saved);
   $("new").classList.toggle("outline", Boolean(saved));
-  $("new-label").textContent = saved ? "Chơi từ đầu" : "Mở cửa tiệm";
+  $("new-label").textContent = demoMorning ? "Mở ca mẫu ngày " + demoMorning.day : saved ? "Chơi từ đầu" : "Mở cửa tiệm";
   $("gallery-count").textContent = `${store.album.unlocked.length}/4`;
   $("sound").setAttribute("aria-pressed", String(store.sound));
   $("sound-label").textContent = store.sound ? "Âm thanh" : "Tắt tiếng";
@@ -67,6 +82,7 @@ function showMenu() {
   $("menu").hidden = false;
   $("game").hidden = true;
   $("pause").hidden = true;
+  $("journal").hidden = true;
   $("toast").hidden = true;
   refreshMenu();
   (store.progress ? $("continue") : $("new")).focus({ preventScroll: true });
@@ -76,12 +92,16 @@ function showMenu() {
 function startDay(progress) {
   morning = progress;
   store.saveMorning(morning);
-  session = new BakerySession(morning, onEvent);
+  session = new BakerySession(morning);
+  journal = new ShiftJournal();
+  session.subscribe((event, data) => journal.record(event, data));
+  session.subscribe(onEvent);
   lineIndex = 0;
   $("menu").hidden = true;
   $("game").hidden = false;
   $("game").dataset.day = session.day;
   $("pause").hidden = false;
+  $("journal").hidden = false;
   $("toast").hidden = true;
   window.scrollTo(0, 0);
   renderGame();
@@ -146,7 +166,7 @@ function renderHUD() {
   }).join("");
   $("statusbar").innerHTML = `
     <section class="hud" aria-label="Tiến độ hôm nay">
-      <div class="hud-day"><span class="eyebrow">Ngày ${session.day}/5</span><h1>${session.rules.name}</h1><div class="day-dots">${segments}</div></div>
+      <div class="hud-day"><span class="eyebrow">Ngày ${session.day}/${DAYS.length}</span><h1>${session.rules.name}</h1><div class="day-dots">${segments}</div></div>
       <div class="hud-stat"><span class="hud-symbol clock-symbol" aria-hidden="true">◷</span><div><span class="eyebrow">Còn lại</span><strong id="day-time">${time(session.time)}</strong></div></div>
       <div class="hud-stat profit"><span class="hud-symbol" aria-hidden="true">↗</span><div><span class="eyebrow">Lợi nhuận ngày</span><strong class="${session.net >= session.rules.goal ? "met" : ""}">${number(session.net)} <small>/ ${coin(session.rules.goal)}</small></strong><div class="profit-track" aria-hidden="true"><i style="--ratio:${Math.max(0, Math.min(1, session.net / session.rules.goal))}"></i></div></div></div>
       <div class="hud-stat"><span class="hud-symbol gold-symbol" aria-hidden="true">●</span><div><span class="eyebrow">Trong ví</span><strong>${coin(session.money)}</strong></div></div>
@@ -335,7 +355,7 @@ function showStory() {
   showDialog("story", `
     <div class="story-art story-${who}">${img(who)}<span>${name}</span></div>
     <div class="dialog-body">
-      ${heading(session.rules.name, `Ngày ${session.day} / 5`)}
+      ${heading(session.rules.name, `Ngày ${session.day} / ${DAYS.length}`)}
       <p class="speech">“${speech}”</p>
       ${session.rules.unlock && isLast ? `<p class="unlock-note"><span aria-hidden="true">✦</span> Mở khóa: ${session.rules.unlock}.</p>` : ""}
       <div class="dialog-actions">${btn(isLast ? "Mở cửa ›" : "Tiếp ›", "story-next")}${btn("Về menu", "menu", "text")}</div>
@@ -370,6 +390,17 @@ function showGallery() {
       }).join("")}</div>
       <div class="dialog-actions">${btn("Về menu", "dismiss")}</div>
     </div>`);
+}
+
+function showJournal() {
+  if (!journal || !session?.playable) return;
+  const labels = { perfect: "Hoàn hảo", partial: "Lệch một topping", failed: "Khách từ chối", retry: "Chờ làm lại", timeout: "Hết kiên nhẫn" };
+  const rows = journal.entries.slice().reverse().map(entry =>
+    `<li><div><strong>${guestNames[entry.guest]}</strong><span>${labels[entry.grade]}</span></div><b>+${coin(entry.income)}</b></li>`
+  ).join("");
+  showDialog("journal", `<div class="dialog-body">${heading("Sổ ca", `Ngày ${session.day} · Lãi ${coin(session.net)}`)}
+    ${rows ? `<ol class="shift-log">${rows}</ol>` : "<p>Đơn đã giao và lượt khách rời quầy sẽ xuất hiện ở đây.</p>"}
+    <div class="dialog-actions">${btn("Trở lại quầy", "resume")}</div></div>`);
 }
 
 function showPause() {
@@ -453,7 +484,7 @@ function showConfirm() {
 
 const actions = {
   sound: () => { store.sound = !store.sound; audio.enabled = store.sound; refreshMenu(); },
-  new: () => store.progress ? showConfirm() : startDay(freshProgress()),
+  new: () => demoMorning ? startDay(demoMorning) : store.progress ? showConfirm() : startDay(freshProgress()),
   continue: () => { const saved = store.progress; if (saved) startDay(saved); },
   restart: () => startDay(freshProgress()),
   retry: () => startDay(morning),
@@ -463,6 +494,7 @@ const actions = {
   dismiss: closeDialog,
   resume: closeDialog,
   pause: showPause,
+  journal: showJournal,
   "story-next": () => {
     lineIndex++;
     if (lineIndex < session.rules.dialogue.length) return showStory();
@@ -498,7 +530,7 @@ document.addEventListener("click", event => {
 
 $("dialog").addEventListener("cancel", event => {
   event.preventDefault();
-  if (["help", "gallery", "confirm", "pause"].includes(screen)) closeDialog();
+  if (["help", "gallery", "confirm", "pause", "journal"].includes(screen)) closeDialog();
 });
 
 document.addEventListener("keydown", event => {
@@ -522,5 +554,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+if (demoMorning) document.querySelector(".intro").textContent =
+  "Ca mẫu ngày " + demoMorning.day + " dùng để trình diễn. Tiến trình của ca này chỉ lưu trong lần mở trang.";
 refreshMenu();
 requestAnimationFrame(frame);

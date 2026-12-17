@@ -384,3 +384,10 @@ dialog[data-screen="story"] { width: min(100% - 22px, 534px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+
+.shift-log { list-style: none; padding: 0; max-height: 48vh; overflow: auto; }
+.shift-log li { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: .65rem .2rem; border-bottom: 1px solid #ded5c7; }
+.shift-log li div { display: grid; gap: .15rem; }
+.shift-log li span { font-size: .9em; color: #625749; }
+.shift-log li b { color: #245947; white-space: nowrap; }
