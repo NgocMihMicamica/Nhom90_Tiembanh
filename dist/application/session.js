@@ -1,23 +1,21 @@
+import { CampaignProgress, DayLedger } from "../domain/campaign.js";
 import { CustomerQueue, DoughTray, ServingPlate, ServiceClock } from "../domain/stations.js";
 import { RULES } from "../config/rules.js";
-import { BASES, CRITIC_ORDERS, DAYS, GUEST_LINES, RECIPES, TOPPINGS, TUTORIAL_ORDER, UPGRADES } from "../config/story.js";
+import { BASES, CRITIC_ORDERS, DAYS, GUEST_LINES, RECIPES, TOPPINGS, TUTORIAL_ORDER } from "../config/story.js";
 import { BaseCake, CakeDecorator, Order, Oven } from "../domain/kitchen.js";
 import { RegularCustomer, VIPCustomer, CriticCustomer } from "../domain/customers.js";
 import { DaySummary, EndingEvaluator } from "../domain/results.js";
 
 const CUSTOMER_TYPES = { regular: RegularCustomer, vip: VIPCustomer, critic: CriticCustomer };
 
-export const freshProgress = () => ({
-  day: 1, money: 30, totalEarnedMoney: 0, hearts: 5, ovenCount: 1, ovenLevel: 1,
-  decor: false, criticResults: {},
-});
+export const freshProgress = () => CampaignProgress.initial();
 
 export class BakerySession {
   #progress;
   #phase = "intro";
   #queue = new CustomerQueue();
   #ovens;
-  #stats = { sales: 0, tips: 0, costs: 0, served: 0, perfect: 0, failed: 0 };
+  #ledger = new DayLedger();
   #emit;
   #nextGuest = 0;
   #normalIndex = 0;
@@ -32,7 +30,7 @@ export class BakerySession {
   #ending = null;
 
   constructor(progress, onEvent = () => {}) {
-    this.#progress = { ...progress, criticResults: { ...progress.criticResults } };
+    this.#progress = new CampaignProgress(progress);
     this.#emit = onEvent;
     this.#clock = new ServiceClock(this.rules.duration);
     this.#ovens = Array.from({ length: progress.ovenCount }, () => new Oven(progress.ovenLevel));
@@ -40,8 +38,8 @@ export class BakerySession {
 
   get day() { return this.#progress.day; }
   get rules() { return DAYS[this.day - 1]; }
-  get money() { return this.#progress.money; }
-  get hearts() { return this.#progress.hearts; }
+  get money() { return this.#progress.wallet.balance; }
+  get hearts() { return this.#progress.reputation.hearts; }
   get phase() { return this.#phase; }
   get time() { return this.#clock.left; }
   get guests() { return this.#queue.slots; }
@@ -50,10 +48,10 @@ export class BakerySession {
   get plate() { return this.#plate.cake; }
   get tutorial() { return this.#tutorial; }
   get pinned() { return this.#queue.find(this.#pin); }
-  get stats() { return { ...this.#stats }; }
-  get net() { return this.#stats.sales + this.#stats.tips - this.#stats.costs; }
-  get totalEarnedMoney() { return this.#progress.totalEarnedMoney; }
-  get criticResults() { return { ...this.#progress.criticResults }; }
+  get stats() { return this.#ledger.snapshot; }
+  get net() { return this.#ledger.net; }
+  get totalEarnedMoney() { return this.#progress.wallet.revenue; }
+  get criticResults() { return this.#progress.critics; }
   get summary() { return this.#summary; }
   get ending() { return this.#ending; }
   get playable() { return ["tutorial", "serving", "last"].includes(this.phase); }
@@ -80,7 +78,7 @@ export class BakerySession {
     const id = ++this.#guestId;
     const lines = GUEST_LINES[kind];
     const guest = new CUSTOMER_TYPES[kind]({
-      id, slot, order: new Order(...recipe), line: lines[(id - 1) % lines.length], decor: this.#progress.decor,
+      id, slot, order: new Order(...recipe), line: lines[(id - 1) % lines.length], decor: this.#progress.equipment.decor,
     });
     this.#queue.admit(guest);
     this.#emit("arrival", { guest });
@@ -122,9 +120,9 @@ export class BakerySession {
       if (!guest) continue;
       guest.tick(seconds);
       if (guest.patience === 0) {
-        this.#stats.failed += 1;
+        this.#ledger.timeout();
         this.#changeHearts(-1);
-        if (guest.kind === "critic") this.#progress.criticResults[this.day] = false;
+        if (guest.kind === "critic") this.#progress.recordCritic(false);
         this.#remove(guest);
         this.#emit("timeout", { guest });
         if (this.hearts === 0) break;
@@ -150,9 +148,7 @@ export class BakerySession {
     if (this.#tutorial && (this.#tutorial !== "base" || base !== TUTORIAL_ORDER[0])) return false;
     if (this.#tray.cake) return this.#blocked("Cốt đang chờ. Cho vào lò hoặc bỏ trước khi lấy cốt mới.");
     this.#tray.hold(new BaseCake(base));
-    const cost = this.money >= 5 ? 5 : 0;
-    this.#progress.money -= cost;
-    this.#stats.costs += cost;
+    const cost = this.#ledger.chargeDough(this.#progress.wallet);
     if (this.#tutorial) this.#tutorial = "oven";
     this.#emit("dough", { base, cost });
     return true;
@@ -223,15 +219,9 @@ export class BakerySession {
       return true;
     }
     this.#remove(guest);
-    this.#stats.sales += result.sale;
-    this.#stats.tips += result.tip;
-    const income = result.sale + result.tip;
-    this.#progress.money += income;
-    this.#progress.totalEarnedMoney += income;
-    if (result.grade === "failed") this.#stats.failed += 1;
-    else this.#stats.served += 1;
-    if (result.grade === "perfect") this.#stats.perfect += 1;
-    if (guest.kind === "critic") this.#progress.criticResults[this.day] = result.grade === "perfect";
+    this.#ledger.record(result);
+    this.#progress.wallet.earn(result.sale + result.tip);
+    if (guest.kind === "critic") this.#progress.recordCritic(result.grade === "perfect");
     this.#changeHearts(result.hearts);
     this.#emit("served", { guest, result });
     if (this.#tutorial) {
@@ -244,7 +234,7 @@ export class BakerySession {
     return true;
   }
 
-  #changeHearts(amount) { this.#progress.hearts = Math.max(0, Math.min(5, this.hearts + amount)); }
+  #changeHearts(amount) { this.#progress.reputation.change(amount); }
 
   #remove(guest) {
     this.#queue.release(guest);
@@ -253,7 +243,7 @@ export class BakerySession {
 
   #maybeFinish() {
     if (this.hearts > 0 && (this.phase !== "last" || !this.#queue.empty)) return false;
-    this.#summary = new DaySummary(this.#stats, this.rules.goal, this.hearts);
+    this.#summary = new DaySummary(this.#ledger.snapshot, this.rules.goal, this.hearts);
     this.#ending = EndingEvaluator.evaluate(this);
     this.#phase = "summary";
     this.#emit("summary");
@@ -266,39 +256,22 @@ export class BakerySession {
   }
 
   openShop() {
-    if (this.phase !== "summary" || !this.#summary.passed || this.day >= 5) return false;
+    if (this.phase !== "summary" || !this.#summary.passed || this.day >= DAYS.length) return false;
     this.#phase = "shop";
     return true;
   }
 
-  upgradeStatus(id) {
-    const state = this.#progress;
-    if (id === "level2" && state.ovenLevel >= 2 || id === "level3" && state.ovenLevel === 3
-      || id === "oven" && state.ovenCount === 2 || id === "decor" && state.decor) return "owned";
-    if (id === "level3" && state.ovenLevel < 2) return "locked";
-    const upgrade = UPGRADES.find(item => item.id === id);
-    return upgrade && this.money >= upgrade.price ? "available" : "expensive";
-  }
+  upgradeStatus(id) { return this.#progress.upgradeStatus(id); }
 
   buy(id) {
-    if (this.phase !== "shop" || this.upgradeStatus(id) !== "available") return false;
-    const upgrade = UPGRADES.find(item => item.id === id);
-    this.#progress.money -= upgrade.price;
-    if (id === "level2") this.#progress.ovenLevel = 2;
-    if (id === "level3") this.#progress.ovenLevel = 3;
-    if (id === "oven") this.#progress.ovenCount = 2;
-    if (id === "decor") this.#progress.decor = true;
+    if (this.phase !== "shop") return false;
+    const upgrade = this.#progress.buy(id);
+    if (!upgrade) return false;
     this.#emit("purchase", { upgrade });
     return true;
   }
 
   nextDay() {
-    if (this.phase !== "shop") return null;
-    return {
-      ...this.#progress,
-      day: this.day + 1,
-      hearts: Math.min(5, this.hearts + 1),
-      criticResults: this.criticResults,
-    };
+    return this.phase === "shop" ? this.#progress.nextMorning() : null;
   }
 }

@@ -1,3 +1,6 @@
+import { RULES } from "../config/rules.js";
+import { DAYS } from "../config/story.js";
+
 export class DaySummary {
   constructor(stats, goal, hearts) {
     Object.assign(this, stats);
@@ -13,8 +16,8 @@ export class DaySummary {
 export class EndingEvaluator {
   static evaluate({ summary, totalEarnedMoney, hearts, criticResults, day }) {
     if (!summary.passed) return "bad";
-    if (day !== 5) return null;
-    if (totalEarnedMoney >= 1150 && hearts >= 4 && criticResults[4] && criticResults[5]) return "true";
+    if (day !== DAYS.length) return null;
+    if (totalEarnedMoney >= RULES.legendRevenue && hearts >= RULES.legendHearts && criticResults[4] && criticResults[5]) return "true";
     return hearts === 1 ? "neutral" : "good";
   }
 }
