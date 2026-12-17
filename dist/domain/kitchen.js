@@ -1,9 +1,11 @@
+import { RULES } from "../config/rules.js";
 import { BASES, TOPPINGS } from "../config/story.js";
 
 export class BaseCake {
   #state = "raw";
 
   constructor(base) {
+    if (!Object.hasOwn(BASES, base)) throw new RangeError("Cốt bánh chưa có trong thực đơn");
     this.base = base;
   }
 
@@ -24,6 +26,7 @@ export class CakeDecorator {
   #topping;
 
   constructor(cake, topping) {
+    if (cake?.state !== "baked" || !Object.hasOwn(TOPPINGS, topping) || cake.toppings.includes(topping)) throw new RangeError("Lớp topping không hợp lệ");
     this.#cake = cake;
     this.#topping = topping;
   }
@@ -37,7 +40,9 @@ export class CakeDecorator {
 export class Order {
   constructor(base, toppings) {
     this.base = base;
+    if (!Object.hasOwn(BASES, base) || !Array.isArray(toppings) || toppings.some(id => !Object.hasOwn(TOPPINGS, id)) || new Set(toppings).size !== toppings.length) throw new RangeError("Công thức không hợp lệ");
     this.toppings = Object.freeze([...toppings]);
+    Object.freeze(this);
   }
 
   get price() {
@@ -58,8 +63,9 @@ export class Oven {
   #elapsed = 0;
 
   constructor(level) {
-    this.bakeTime = [5, 3.75, 2.75][level - 1];
-    this.readyWindow = level === 3 ? 5 : 4;
+    if (!Number.isInteger(level) || !RULES.ovenTimes[level - 1]) throw new RangeError("Cấp lò không hợp lệ");
+    this.bakeTime = RULES.ovenTimes[level - 1];
+    this.readyWindow = RULES.readyWindows[level - 1];
   }
 
   get cake() { return this.#cake; }
@@ -68,7 +74,7 @@ export class Oven {
   get readyMark() { return this.bakeTime / (this.bakeTime + this.readyWindow); }
 
   insert(cake) {
-    if (this.#cake || cake.state !== "raw") return false;
+    if (this.#cake || cake?.state !== "raw") return false;
     this.#cake = cake;
     this.#elapsed = 0;
     this.#cake.startBaking();
@@ -76,7 +82,7 @@ export class Oven {
   }
 
   tick(seconds) {
-    if (!this.#cake || this.#cake.state === "burnt") return null;
+    if (!Number.isFinite(seconds) || seconds <= 0 || !this.#cake || this.#cake.state === "burnt") return null;
     const previousState = this.#cake.state;
     this.#elapsed += seconds;
     if (this.#elapsed >= this.bakeTime + this.readyWindow) this.#cake.burn();

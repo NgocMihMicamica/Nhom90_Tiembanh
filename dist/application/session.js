@@ -1,3 +1,5 @@
+import { CustomerQueue, DoughTray, ServingPlate, ServiceClock } from "../domain/stations.js";
+import { RULES } from "../config/rules.js";
 import { BASES, CRITIC_ORDERS, DAYS, GUEST_LINES, RECIPES, TOPPINGS, TUTORIAL_ORDER, UPGRADES } from "../config/story.js";
 import { BaseCake, CakeDecorator, Order, Oven } from "../domain/kitchen.js";
 import { RegularCustomer, VIPCustomer, CriticCustomer } from "../domain/customers.js";
@@ -13,27 +15,26 @@ export const freshProgress = () => ({
 export class BakerySession {
   #progress;
   #phase = "intro";
-  #guests = [null, null, null];
+  #queue = new CustomerQueue();
   #ovens;
   #stats = { sales: 0, tips: 0, costs: 0, served: 0, perfect: 0, failed: 0 };
   #emit;
   #nextGuest = 0;
   #normalIndex = 0;
-  #elapsed = 0;
   #criticAppeared = false;
   #guestId = 0;
   #tutorial = null;
-  #left;
+  #clock;
   #pin = null;
-  #dough = null;
-  #plate = null;
+  #tray = new DoughTray();
+  #plate = new ServingPlate();
   #summary = null;
   #ending = null;
 
   constructor(progress, onEvent = () => {}) {
     this.#progress = { ...progress, criticResults: { ...progress.criticResults } };
     this.#emit = onEvent;
-    this.#left = this.rules.duration;
+    this.#clock = new ServiceClock(this.rules.duration);
     this.#ovens = Array.from({ length: progress.ovenCount }, () => new Oven(progress.ovenLevel));
   }
 
@@ -42,13 +43,13 @@ export class BakerySession {
   get money() { return this.#progress.money; }
   get hearts() { return this.#progress.hearts; }
   get phase() { return this.#phase; }
-  get time() { return this.#left; }
-  get guests() { return [...this.#guests]; }
+  get time() { return this.#clock.left; }
+  get guests() { return this.#queue.slots; }
   get ovens() { return [...this.#ovens]; }
-  get dough() { return this.#dough; }
-  get plate() { return this.#plate; }
+  get dough() { return this.#tray.cake; }
+  get plate() { return this.#plate.cake; }
   get tutorial() { return this.#tutorial; }
-  get pinned() { return this.#guests.find(guest => guest?.id === this.#pin) ?? null; }
+  get pinned() { return this.#queue.find(this.#pin); }
   get stats() { return { ...this.#stats }; }
   get net() { return this.#stats.sales + this.#stats.tips - this.#stats.costs; }
   get totalEarnedMoney() { return this.#progress.totalEarnedMoney; }
@@ -57,7 +58,7 @@ export class BakerySession {
   get ending() { return this.#ending; }
   get playable() { return ["tutorial", "serving", "last"].includes(this.phase); }
   get canDiscard() {
-    return Boolean(this.#plate || this.#dough || this.#ovens.some(oven => oven.cake?.state === "burnt"));
+    return Boolean(this.#plate.cake || this.#tray.cake || this.#ovens.some(oven => oven.cake?.state === "burnt"));
   }
 
   open() {
@@ -74,32 +75,32 @@ export class BakerySession {
   }
 
   #spawn(kind, recipe) {
-    const slot = this.#guests.indexOf(null);
+    const slot = this.#queue.vacancy;
     if (slot < 0) return false;
     const id = ++this.#guestId;
     const lines = GUEST_LINES[kind];
     const guest = new CUSTOMER_TYPES[kind]({
       id, slot, order: new Order(...recipe), line: lines[(id - 1) % lines.length], decor: this.#progress.decor,
     });
-    this.#guests[slot] = guest;
+    this.#queue.admit(guest);
     this.#emit("arrival", { guest });
     return true;
   }
 
   #arrivals() {
-    if (this.phase !== "serving" || !this.#guests.includes(null)) return;
+    if (this.phase !== "serving" || this.#queue.vacancy < 0) return;
     const criticOrder = CRITIC_ORDERS[this.day];
-    if (criticOrder && !this.#criticAppeared && this.#elapsed >= 16) {
+    if (criticOrder && !this.#criticAppeared && this.#clock.elapsed >= RULES.criticAt) {
       this.#criticAppeared = this.#spawn("critic", criticOrder);
-      this.#nextGuest = Math.max(this.#nextGuest, this.#elapsed + this.rules.interval);
+      this.#nextGuest = Math.max(this.#nextGuest, this.#clock.elapsed + this.rules.interval);
       return;
     }
-    if (this.#elapsed < this.#nextGuest) return;
+    if (this.#clock.elapsed < this.#nextGuest) return;
     const recipes = RECIPES[this.day - 1];
     const recipe = recipes[this.#normalIndex % recipes.length];
     if (this.#spawn(recipe[2] ? "vip" : "regular", recipe)) {
       this.#normalIndex += 1;
-      this.#nextGuest = this.#elapsed + this.rules.interval;
+      this.#nextGuest = this.#clock.elapsed + this.rules.interval;
     }
   }
 
@@ -111,14 +112,13 @@ export class BakerySession {
     });
     if (this.phase === "tutorial") return;
     if (this.phase === "serving") {
-      this.#left = Math.max(0, this.#left - seconds);
-      this.#elapsed += seconds;
-      if (this.#left === 0) {
+      this.#clock.advance(seconds);
+      if (this.#clock.left === 0) {
         this.#phase = "last";
         this.#emit("closing");
       }
     }
-    for (const guest of this.#guests) {
+    for (const guest of this.#queue.slots) {
       if (!guest) continue;
       guest.tick(seconds);
       if (guest.patience === 0) {
@@ -136,7 +136,7 @@ export class BakerySession {
 
   pin(id) {
     if (!this.playable) return false;
-    const guest = this.#guests.find(item => item?.id === id);
+    const guest = this.#queue.find(id);
     if (!guest) return false;
     this.#pin = guest.id;
     if (this.#tutorial === "guest") this.#tutorial = "base";
@@ -148,8 +148,8 @@ export class BakerySession {
     const item = Object.hasOwn(BASES, base) ? BASES[base] : null;
     if (!this.playable || !item || item.day > this.day) return false;
     if (this.#tutorial && (this.#tutorial !== "base" || base !== TUTORIAL_ORDER[0])) return false;
-    if (this.#dough) return this.#blocked("Cốt đang chờ. Cho vào lò hoặc bỏ trước khi lấy cốt mới.");
-    this.#dough = new BaseCake(base);
+    if (this.#tray.cake) return this.#blocked("Cốt đang chờ. Cho vào lò hoặc bỏ trước khi lấy cốt mới.");
+    this.#tray.hold(new BaseCake(base));
     const cost = this.money >= 5 ? 5 : 0;
     this.#progress.money -= cost;
     this.#stats.costs += cost;
@@ -162,19 +162,17 @@ export class BakerySession {
     const oven = this.#ovens[index];
     if (!this.playable || !oven) return false;
     if (oven.cake) {
-      if (this.#plate) return this.#blocked("Đĩa đang có bánh. Giao bánh hoặc vứt trước khi mở lò.");
+      if (this.#plate.cake) return this.#blocked("Đĩa đang có bánh. Giao bánh hoặc vứt trước khi mở lò.");
       if (this.#tutorial && oven.cake.state === "baking") return this.#blocked("Đợi vạch vào vùng xanh rồi mở lò nhé.");
-      this.#plate = oven.takeOut();
-      if (this.#tutorial && this.#plate.state === "baked") this.#tutorial = "topping";
-      this.#emit("unload", { index, state: this.#plate.state });
+      this.#plate.place(oven.takeOut());
+      if (this.#tutorial && this.#plate.cake.state === "baked") this.#tutorial = "topping";
+      this.#emit("unload", { index, state: this.#plate.cake.state });
       return true;
     }
-    if (this.#dough) {
-      oven.insert(this.#dough);
-      this.#dough = null;
-    } else if (this.#plate?.state === "raw") {
-      oven.insert(this.#plate);
-      this.#plate = null;
+    if (this.#tray.cake) {
+      oven.insert(this.#tray.take());
+    } else if (this.#plate.cake?.state === "raw") {
+      oven.insert(this.#plate.clear());
     } else {
       return this.#blocked("Chọn một cốt bánh ở khay bên trái trước.");
     }
@@ -187,10 +185,10 @@ export class BakerySession {
     const item = Object.hasOwn(TOPPINGS, topping) ? TOPPINGS[topping] : null;
     if (!this.playable || !item || item.day > this.day) return false;
     if (this.#tutorial && !["topping", "serve"].includes(this.#tutorial)) return false;
-    if (!this.#plate || this.#plate.state !== "baked") return this.#blocked("Lấy bánh chín ra đĩa để thêm topping.");
-    if (this.#plate.toppings.includes(topping)) return this.#blocked("Topping này đã có trên bánh.");
+    if (!this.#plate.cake || this.#plate.cake.state !== "baked") return this.#blocked("Lấy bánh chín ra đĩa để thêm topping.");
+    if (this.#plate.cake.toppings.includes(topping)) return this.#blocked("Topping này đã có trên bánh.");
     if (this.#tutorial && topping !== "cream") return this.#blocked("Bác Hùng chỉ gọi kem tươi ở chiếc này.");
-    this.#plate = new CakeDecorator(this.#plate, topping);
+    this.#plate.cover(new CakeDecorator(this.#plate.cake, topping));
     if (this.#tutorial) this.#tutorial = "serve";
     this.#emit("topping", { topping });
     return true;
@@ -198,27 +196,27 @@ export class BakerySession {
 
   discard() {
     if (!this.playable) return false;
-    if (this.#plate) this.#plate = null;
-    else if (this.#dough) this.#dough = null;
+    if (this.#plate.cake) this.#plate.clear();
+    else if (this.#tray.cake) this.#tray.take();
     else {
       const oven = this.#ovens.find(item => item.cake?.state === "burnt");
       if (!oven) return false;
       oven.takeOut();
     }
     if (this.#tutorial) {
-      this.#tutorial = this.#plate?.state === "baked" ? "topping" : this.#ovens.some(oven => oven.cake) ? "bake" : "base";
+      this.#tutorial = this.#plate.cake?.state === "baked" ? "topping" : this.#ovens.some(oven => oven.cake) ? "bake" : "base";
     }
     this.#emit("discard");
     return true;
   }
 
   serve(id) {
-    if (!this.playable || !this.#plate) return false;
-    const guest = this.#guests.find(item => item?.id === id);
+    if (!this.playable || !this.#plate.cake) return false;
+    const guest = this.#queue.find(id);
     if (!guest) return false;
     if (this.#tutorial && this.#tutorial !== "serve") return false;
-    const result = guest.evaluate(this.#plate);
-    this.#plate = null;
+    const result = guest.evaluate(this.#plate.cake);
+    this.#plate.clear();
     if (result.grade === "retry") {
       this.#pin = guest.id;
       this.#emit("retry", { guest });
@@ -239,7 +237,7 @@ export class BakerySession {
     if (this.#tutorial) {
       this.#tutorial = null;
       this.#phase = "serving";
-      this.#nextGuest = 2.2;
+      this.#nextGuest = RULES.firstArrival;
       this.#emit("tutorial-complete");
     }
     this.#maybeFinish();
@@ -249,12 +247,12 @@ export class BakerySession {
   #changeHearts(amount) { this.#progress.hearts = Math.max(0, Math.min(5, this.hearts + amount)); }
 
   #remove(guest) {
-    this.#guests[guest.slot] = null;
+    this.#queue.release(guest);
     if (this.#pin === guest.id) this.#pin = null;
   }
 
   #maybeFinish() {
-    if (this.hearts > 0 && (this.phase !== "last" || this.#guests.some(Boolean))) return false;
+    if (this.hearts > 0 && (this.phase !== "last" || !this.#queue.empty)) return false;
     this.#summary = new DaySummary(this.#stats, this.rules.goal, this.hearts);
     this.#ending = EndingEvaluator.evaluate(this);
     this.#phase = "summary";
