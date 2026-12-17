@@ -54,7 +54,18 @@ Giao diện gọi lớp điều khiển rồi lớp nghiệp vụ. Giao diện s
 - [Báo cáo PDF](docs/Bao-cao-Nhom-90.pdf) và [nguồn LaTeX HUST](docs/rapport/main.tex).
 - [PowerPoint](docs/Thuyet-trinh-Nhom-90.pptx) và [kịch bản demo, câu hỏi vấn đáp](docs/Kich-ban-va-van-dap.docx).
 - [Checklist của Nhóm 90 và bảng minh chứng](docs/Checklist-Nhom-90.xlsx).
+- [Mục 19 · 10 việc của Minh, 10 việc của Giang và cách tự commit](docs/Phan-cong-va-Git.md).
 
-Đặng Ngọc Minh (202418947) phụ trách quầy, chế biến, giao đơn và đặc tả UC02, UC03, UC04, UC07. Đặng Thị Hương Giang (202418889) phụ trách vòng đời chiến dịch, lưu trữ và đặc tả UC01, UC05, UC06, UC08. Các mã M01–M10 và G01–G10 phân công phần kiểm thử và giải thích khi bảo vệ.
+| Thành viên | Trình bày | Phần chuyên môn |
+| --- | --- | --- |
+| Đặng Thị Hương Giang · 202418889 | Slide 1–14. Bàn giao cho Minh cuối slide 14. | Chiến dịch, giao diện, lưu trữ. UC01, UC05, UC06, UC08, SD3–SD4 và G01–G10. |
+| Đặng Ngọc Minh · 202418947 | Slide 15–32, gồm cả demo và kết bài. | Quầy bánh, chế biến, chấm đơn. UC02, UC03, UC04, UC07, SD1–SD2 và M01–M10. |
 
-Lịch sử mã được giữ trên `main`, `feature/quay-banh` và `feature/chien-dich`. Xem tác giả thực tế bằng `git shortlog -sne --all` và quan hệ phân nhánh bằng `git log --graph --all --oneline`. Phân công nói trên mô tả trách nhiệm chuyên môn. Tiêu chí tác giả Git cá nhân được ghi riêng trong checklist.
+Ở mốc `516fe0a`, lịch sử gồm 18 commit của Codex và 7 của Sites. Hai nhánh chức năng là `feature/quay-banh` và `feature/chien-dich`. Phần minh chứng Git cá nhân đang chờ mỗi sinh viên tự thực hiện 10 công việc. Sau khi hai PR vào `main`, chạy từ bản clone đầy đủ.
+
+```powershell
+git fetch origin main
+node scripts/kiem-tra-muc19.mjs TEN_GITHUB_MINH TEN_GITHUB_GIANG
+```
+
+Dùng username thực của từng người. Kết quả liệt kê các commit có thay đổi tệp và gắn với đúng tài khoản trên GitHub. Dán liên kết vào thẻ **Theo dõi mục 19** của checklist.

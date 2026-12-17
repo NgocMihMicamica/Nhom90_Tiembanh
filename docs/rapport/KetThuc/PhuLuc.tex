@@ -7,12 +7,13 @@ python -m http.server 8767 --bind 127.0.0.1 --directory dist
 Ở cùng địa chỉ mở trang, thêm \code{/?demo=critic} hoặc \code{/?demo=festival} để vào ca mẫu. Muốn biên dịch lại báo cáo, đặt thư mục làm việc ở \code{docs/rapport} rồi biên dịch \code{main.tex} bằng Tectonic hoặc dùng pdfLaTeX và BibTeX.
 
 \subsection*{B. Kiểm tra lịch sử và tiêu chí làm việc nhóm}
+Hai nhánh chức năng đã được hợp nhất. Tại mốc \code{516fe0a}, lịch sử ghi 18 commit của Codex và 7 của Sites. Lỗi đọc/ghi đi qua \code{SaveSystem}, còn thông số trò chơi nằm trong \code{dist/config}. Phần minh chứng 10 commit của từng sinh viên đang chờ bổ sung.
+
+Minh thực hiện MQ01--MQ10 về quầy bánh. Giang thực hiện GC01--GC10 về chiến dịch và lưu trữ. Mỗi người làm trên nhánh riêng với tài khoản GitHub và email của mình, rồi mở pull request vào main. Hướng dẫn và điều kiện nghiệm thu từng việc nằm trong \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/blob/main/docs/Phan-cong-va-Git.md}{\textit{Phân công và minh chứng Git}}. Sau khi hợp nhất, dùng hai username thật theo thứ tự Minh, Giang và dán liên kết vào thẻ \textit{Theo dõi mục 19}.
 \begin{lstlisting}
-git log --graph --oneline --all
-git shortlog -sne --all
-git rev-list --count main
+git fetch origin main
+node scripts/kiem-tra-muc19.mjs TEN_GITHUB_MINH TEN_GITHUB_GIANG
 \end{lstlisting}
-Hai nhánh \code{feature/quay-banh} và \code{feature/chien-dich} được hợp nhất bằng hai merge commit. Đến mốc tích hợp \code{ed5cef2}, main có 22 commit tính cả lịch sử gốc. Bảy commit ban đầu mang tác giả Sites, các commit bổ sung mang tác giả Codex. Phân công 4 ca sử dụng, 2 sơ đồ và 10 ca thử cho mỗi thành viên là phân công chuyên môn. Minh chứng hiện có chưa xác nhận 10 commit Git do chính từng sinh viên thực hiện. Mục 19 trong bảng đối chiếu ghi hoàn thành một phần. Buổi vấn đáp là dịp để hai thành viên trực tiếp thực hành và diễn giải phần của nhau.
 
 \subsection*{C. Tìm minh chứng theo tiêu chí}
-Bảng tính \code{docs/Checklist-Nhom-90.xlsx} ghi số trang nội dung đã in, ca thử, sơ đồ và đường dẫn mã cho cả 20 tiêu chí. Cột điểm để giảng viên đánh giá. Kịch bản và câu hỏi luyện vấn đáp nằm trong \code{docs/Kich-ban-va-van-dap.docx}.
+Bảng tính \code{docs/Checklist-Nhom-90.xlsx} ghi số trang nội dung đã in, ca thử, sơ đồ và đường dẫn mã cho cả 20 tiêu chí. Cột điểm để giảng viên đánh giá. Kịch bản Word ghi lời từng slide. Giang nói slide 1--14. Minh tiếp lời ở slide 15, demo ở slide 30 và kết bài ở slide 32.
