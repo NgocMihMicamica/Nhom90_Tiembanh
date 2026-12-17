@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,uc/.style={draw=black!60,ellipse,minimum width=7.3cm,minimum height=.60cm,fill=blue!4}]
+\draw[black!65] (2.5,.09) rectangle (14.2,7.4);
+\node[anchor=west,font=\small\bfseries] at (2.8,7.05){Tiệm Bánh Góc Phố};
+\draw (1.0,4.2) circle (.17); \draw (1,4.03)--(1,3.45) (.68,3.78)--(1.32,3.78) (1,3.45)--(.75,3.08) (1,3.45)--(1.25,3.08);
+\node[font=\scriptsize\bfseries] at (1,2.8){Người chơi};
+\node[uc] (u1) at (8.8,6.37){UC01\quad Mở ngày};
+\node[uc] (u2) at (8.8,5.54){UC02\quad Làm bánh};
+\node[uc] (u3) at (8.8,4.71){UC03\quad Giao và chấm đơn};
+\node[uc] (u4) at (8.8,3.88){UC04\quad Xử lý sự cố};
+\node[uc] (u5) at (8.8,3.05){UC05\quad Tổng kết ngày};
+\node[uc] (u6) at (8.8,2.22){UC06\quad Tiếp tục hoặc thử lại};
+\node[uc] (u7) at (8.8,1.39){UC07\quad Ghim công thức};
+\node[uc] (u8) at (8.8,0.56){UC08\quad Mua nâng cấp};
+\foreach \i in {1,...,8}{\draw[black!60] (1.36,3.78)--(u\i.west);}
+\end{tikzpicture}

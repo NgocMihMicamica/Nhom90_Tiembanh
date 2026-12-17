@@ -1,0 +1,45 @@
+\chaptercustom{1}{GIỚI THIỆU ĐỀ TÀI}
+\label{chuong:gioithieu}
+
+\subsection{Bối cảnh và bài toán}\label{sec:problem}
+Người chơi tiếp quản tiệm bánh của bà trong một khu phố nhỏ. Chuỗi SweetCorp muốn lấy mặt bằng, còn chủ nhà cho tiệm năm ngày để chứng minh khả năng kinh doanh. Mèo Bơ hướng dẫn người chơi ở ngày đầu, Bác Hùng là khách quen mở hàng, Chef Victor đại diện đối thủ và Cô Mai là nhà phê bình đến ở hai ngày cuối. Kịch bản tạo ra một mục tiêu rõ ràng cho mỗi ngày và một điều kiện dài hạn cho toàn chiến dịch \cite{slides90}.
+
+Trong mỗi ngày, người chơi cần xử lý đồng thời thời gian nướng và thời gian khách chờ. Lấy bánh quá sớm cho ra bánh sống, còn để quá lâu làm bánh cháy. Khi nhiều khách có đơn khác nhau, người chơi cần chọn thứ tự phục vụ, theo dõi cốt đang có, giữ chỗ trên đĩa và quyết định có bỏ chiếc bánh làm sai hay không. Chỉ tiêu theo ngày đo phần lãi sau vốn, còn Tim phản ánh mức uy tín. Hai chỉ số này cùng ảnh hưởng đến việc tiệm được mở cửa vào ngày tiếp theo.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.93\linewidth]{Images/cua-tiem.png}
+  \caption{Màn hình mở đầu của Tiệm Bánh Góc Phố}
+  \label{fig:menu}
+\end{figure}
+
+\Needspace{13\baselineskip}
+\subsection{Mục tiêu và phạm vi}
+Mục tiêu của sản phẩm là hoàn thành một chiến dịch chơi đơn, điều khiển bằng chuột trên trình duyệt, từ mở ngày 1 đến khi nhận kết cục. Sản phẩm cần cho phép làm bánh từ các cốt đã mở khóa, trang trí, giao đơn, mua nâng cấp giữa các ngày và tiếp tục từ bản lưu đầu ngày. Các thao tác bắt đầu từ giao diện nhưng được kiểm tra ở lớp nghiệp vụ.
+
+Mục tiêu của phần thiết kế là truy được mỗi lớp về một yêu cầu cụ thể. Với thao tác giao bánh, nhóm lần lượt xác định dữ liệu của lượt khách, công thức khách gọi, sản phẩm đang ở trên đĩa và quy tắc cập nhật phiên. Sau đó báo cáo dùng sơ đồ lớp để thể hiện quan hệ và sơ đồ tuần tự để xác định thứ tự gọi các phương thức trong ca sử dụng.
+
+Game chạy trong trình duyệt với các mô-đun JavaScript. Tệp phát hành Windows x64 nhúng toàn bộ thư mục web. Bản nộp đối chiếu với mốc tích hợp mã sản phẩm \code{ed5cef2}, kịch bản do Nhóm 90 sửa và bảng yêu cầu dành cho nhóm hai người \cite{slides90,goblinrepo,checklist}.
+
+\subsection{Phân công Nhóm 90}
+Bảng~\ref{tab:phancong} phát triển phân công của hai thành viên theo slide gốc và tiêu chí của nhóm hai người \cite{slides90}. Cả hai thành viên cùng đối chiếu lời gọi, tên lớp và kết quả trong sơ đồ với mã triển khai.
+
+\begin{table}[H]
+  \caption{Thành viên và phân công}
+  \label{tab:phancong}
+  \centering
+  \begin{tabularx}{\linewidth}{@{}P{3.40cm}P{2.15cm}Y@{}}
+  \toprule
+  \textbf{Thành viên} & \textbf{MSSV} & \textbf{Nhiệm vụ}\\
+  \midrule
+  Đặng Thị Hương Giang & 202418889 &
+  Chiến dịch, giao diện và lưu trữ. Phụ trách UC01, UC05, UC06, UC08, sơ đồ SD3--4, mẫu Observer và Adapter, mười ca G01--G10.\\
+  Đặng Ngọc Minh & 202418947 &
+  Quầy bánh, công thức, chấm đơn. Phụ trách UC02, UC03, UC04, UC07, sơ đồ SD1--2, mẫu Decorator và mười ca M01--M10.\\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Bố cục báo cáo}
+Chương 2 trình bày kịch bản, yêu cầu và đặc tả ca sử dụng. Chương 3 giải thích nguồn gốc từng lớp, trách nhiệm, bội số và cách tách mô-đun. Chương 4 mô tả tương tác trong bốn sơ đồ tuần tự và thiết kế dữ liệu lưu. Chương 5 trình bày môi trường chạy, kết quả kiểm thử và kịch bản trình diễn. Các sơ đồ sử dụng ký pháp UML \cite{omg}. Cấu trúc tài liệu, lề trang, bìa và cách đánh số theo chương dựa trên mẫu LaTeX HUST \cite{husttemplate}.
+\clearpage

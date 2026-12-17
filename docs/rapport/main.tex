@@ -1,0 +1,63 @@
+% Adapted from GraduationThesisTemplate by ledangquangdangquang.
+\documentclass{thesis-config}
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\else
+  % The same font families via Unicode for XeTeX/Tectonic.
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+  \IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
+  \IfFontExistsTF{Courier New}{\setmonofont{Courier New}}{\setmonofont{Latin Modern Mono}}
+\fi
+
+\usepackage{needspace}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+\title{Tiệm Bánh Góc Phố}
+\author{Nhóm 90}
+\degree{Báo cáo đồ án học phần}
+\specialization{Lập trình hướng đối tượng (MI4090)}
+\university{ĐẠI HỌC BÁCH KHOA HÀ NỘI}
+\universitycity{HÀ NỘI}
+\degreemonth{12}
+\degreeyear{2026}
+\members{Đặng Ngọc Minh (202418947)\\Đặng Thị Hương Giang (202418889)}
+\advisor{} % Điền khi có tên giảng viên được nhóm xác nhận.
+\classcode{} % Mã lớp mở theo thời khóa biểu, điền nếu cần và đã xác nhận.
+\newcommand{\reportgroup}{90}
+
+\newcommand{\code}[1]{\texttt{\fontsize{11pt}{13pt}\selectfont #1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{5pt}
+\clubpenalty=8500
+\widowpenalty=8500
+\renewcommand{\arraystretch}{1.17}
+\hypersetup{pdftitle={Tiệm Bánh Góc Phố},pdfauthor={Đặng Ngọc Minh và Đặng Thị Hương Giang},pdfsubject={Đồ án Lập trình hướng đối tượng MI4090}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{MoDau/Bia}
+\input{MoDau/CamOnvaTomTat}
+\input{MoDau/MucLuc}
+\thesispagenumbering{roman}
+\hypersetup{pageanchor=true}
+\input{MoDau/DanhMucKyHieuVaChuVietTat}
+\input{MoDau/DanhMucHinhVe}
+\input{MoDau/DanhMucBangBieu}
+
+\thesispagenumbering{arabic}
+\input{NoiDung/Chuong1}
+\input{NoiDung/Chuong2}
+\input{NoiDung/Chuong3}
+\input{NoiDung/Chuong4}
+\input{NoiDung/Chuong5}
+\input{KetThuc/KetLuan}
+\input{KetThuc/TaiLieuThamKhao}
+\input{KetThuc/PhuLuc}
+\end{document}
+
+
+

@@ -1,0 +1,146 @@
+\chaptercustom{2}{PHÂN TÍCH YÊU CẦU}
+\label{chuong:yeucau}
+
+\subsection{Kịch bản năm ngày}
+Người chơi bắt đầu với 30 xu, một lò cấp 1 và 5 Tim. Trong phần hướng dẫn ngày 1, đồng hồ phục vụ và kiên nhẫn của Bác Hùng tạm dừng, còn lò vẫn hoạt động. Sau khi giao đúng đơn đầu tiên, hệ thống bắt đầu đếm ngược 60 giây. Các ngày sau tăng thời lượng và chỉ tiêu, đồng thời mở thêm công thức và loại khách theo lịch \cite{slides90,goblinrepo}.
+
+\begin{table}[H]
+  \caption{Diễn biến và chỉ tiêu của năm ngày}
+  \label{tab:ngay}
+  \centering
+  \begin{tabularx}{\linewidth}{@{}P{2.60cm}Y r r@{}}
+  \toprule
+  \textbf{Ngày} & \textbf{Diễn biến} & \textbf{Giây} & \textbf{Lãi (xu)}\\
+  \midrule
+  1. Khai trương & Đọc thư của bà. Mèo Bơ hướng dẫn chuẩn bị bông lan phủ kem tươi cho Bác Hùng. & 60 & 80\\
+  2. Mở thực đơn & Bác Hùng hỏi vị mới. Mở cốt sô-cô-la và sốt sô-cô-la. & 65 & 130\\
+  3. Khách VIP & Chef Victor thách thức. Mở matcha và kẹo cốm. Khách VIP bắt đầu đến. & 70 & 190\\
+  4. Nhà phê bình & Cô Mai gọi bông lan, kem tươi, dâu tây và kẹo cốm. & 75 & 250\\
+  5. Lễ hội phố & Khách lễ hội mở hàng, tip thêm 5 xu khi đúng đơn. Cô Mai gọi matcha, kem tươi, dâu tây và sốt sô-cô-la. & 80 & 320\\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+Quầy có ba vị trí. Hệ thống xét khách mới theo nhịp 11, 10{,}5, 9, 8{,}5 và 8 giây tương ứng năm ngày, với điều kiện còn vị trí trống. Tổng năm khung phục vụ là 350 giây. Khi hết thời gian, hệ thống ngừng sinh khách, cho quầy xử lý các đơn còn lại rồi mới tổng kết. Nếu Tim về 0, ngày chơi kết thúc ngay.
+
+\subsection{Quầy bánh, tiền và uy tín}
+Một đơn ghi loại cốt và danh sách topping. Người chơi có thể ghim khách để xem công thức, chọn cốt, đưa vào lò, lấy bánh lên đĩa và phủ topping. Mỗi lò giữ tối đa một chiếc. Phần trang trí dùng chung một đĩa, vì vậy bánh tiếp tục nằm trong lò nếu đĩa đang bận. Ngoài hướng dẫn, lấy sớm đưa bánh về trạng thái sống và người chơi có thể cho bánh sống vào lò trống để nướng lại.
+
+Hệ thống trừ 5 xu ngay khi tạo một cốt nếu ví có ít nhất 5 xu. Ví thấp hơn thì phí bằng 0. Bỏ bánh giữ nguyên Tim và phần vốn đã chi. Đơn bị từ chối hoặc khách hết kiên nhẫn làm mất 1 Tim. Sau khi hoàn tất một ngày thành công và chuyển sang ngày tiếp theo, game cộng 1 Tim, giới hạn tối đa 5.
+
+Có ba số tiền cần theo dõi. \textbf{Ví} là số xu đem sang ngày tiếp theo, thay đổi khi tạo cốt, giao bánh và mua nâng cấp. \textbf{Lãi ngày} lấy tiền bán và tip của riêng ngày đó trừ vốn lấy cốt. \textbf{Tổng thu chiến dịch} cộng tiền bán và tip qua mọi ngày, dùng cùng kết quả phục vụ Cô Mai để xét kết cục. Chi phí nâng cấp trừ vào ví và chỉ tiêu ngày xét theo lãi làm bánh.
+\[
+  \text{Lãi ngày} = \text{Tiền bán bánh} + \text{Tiền tip} - \text{Vốn lấy cốt}.
+\]
+Với đơn hướng dẫn, cốt bông lan có giá bán 25 xu và kem 10 xu. Do khách vẫn đầy kiên nhẫn, đơn đúng nhận thêm 10 xu tip. Sau khi trừ 5 xu vốn, lãi là 40 xu, còn ví tăng từ 30 lên 70 xu.
+
+\subsection{Kết cục và quầy nâng cấp}
+Trong ngày 1 đến ngày 4, qua chỉ tiêu với Tim dương mở cửa hàng. Người chơi có thể mua lò cấp 2, bổ sung trang trí, mua lò thứ hai hoặc nâng lên cấp 3 sau khi có cấp 2. Nâng cấp có hiệu lực từ đầu ngày sau. Nếu thua, người chơi được chọn Thử lại ngày này hoặc Chơi từ đầu.
+
+\begin{table}[H]
+  \caption{Điều kiện của bốn kết cục}
+  \label{tab:ketcuc}
+  \centering
+  \begin{tabularx}{\linewidth}{@{}P{4.04cm}Y@{}}
+  \toprule
+  \textbf{Kết cục} & \textbf{Điều kiện và diễn biến}\\
+  \midrule
+  Huyền thoại Góc Phố & Qua đủ năm ngày, tổng thu ít nhất 1.150 xu, còn từ 4 Tim và cả hai lượt Cô Mai đều hoàn hảo. Bài báo đưa tiệm đến với cả khu phố.\\
+  Tiệm bánh ấm áp & Qua ngày 5, còn ít nhất 2 Tim và chưa thỏa đầy đủ điều kiện Huyền thoại. Tiệm giữ mặt bằng và tiếp tục phục vụ khách quen.\\
+  Nhượng quyền SweetCorp & Qua ngày 5 với đúng 1 Tim. Người chơi đồng ý thỏa thuận với SweetCorp.\\
+  Tạm đóng cửa & Uy tín về 0 hoặc chốt một ngày dưới chỉ tiêu lãi. Bản lưu đầu ngày cho phép chơi lại.\\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+\subsection{Yêu cầu chức năng và phi chức năng}
+\begin{table}[H]
+  \caption{Yêu cầu đối với bản web}
+  \label{tab:yeucau}
+  \centering
+  \begin{tabularx}{\linewidth}{@{}P{3.15cm}Y@{}}
+  \toprule
+  \textbf{Nhóm yêu cầu} & \textbf{Tiêu chí}\\
+  \midrule
+  Chức năng & Mở ngày, thực hiện hướng dẫn, làm và giao bánh, xử lý bánh lỗi hoặc khách hết chờ, tổng kết ngày, mua nâng cấp, xét kết cục và khôi phục đầu ngày.\\
+  Khả dụng & Chơi trên trình duyệt hỗ trợ ES modules. Giao diện dùng nút bấm và hiện pha nướng bằng nhãn chữ, màu và tín hiệu âm thanh.\\
+  Toàn vẹn & Ví không âm, Tim trong khoảng 0 đến 5, quầy tối đa 3 khách. Bản lưu được kiểm tra kiểu và khoảng giá trị trước khi tạo phiên.\\
+  Kiểm thử và bảo trì & Hàm xử lý đơn và thời gian chạy được độc lập với DOM. Giá, nguyên liệu, lời thoại và công thức của chiến dịch là dữ liệu cấu hình.\\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\subsection{Tác nhân và tám ca sử dụng}\label{sec:use}
+Người chơi điều khiển tiệm. Khách, Mèo Bơ và đồng hồ là các đối tượng trong game. Người chơi chỉ mua nâng cấp ở cửa hàng và chỉ giao khi quầy có khách, đĩa có bánh. Giao diện khóa nút theo pha, lớp điều khiển kiểm tra lại điều kiện. Hai thành viên phụ trách bốn ca sử dụng mỗi người.
+
+\begin{figure}[H]\centering\resizebox{.98\linewidth}{!}{\input{Hinh/UseCase}}\caption{Tám mục tiêu tương tác của người chơi}\label{fig:usecase}\end{figure}
+
+\clearpage
+
+\subsection{Đặc tả phân hệ quầy bánh}\label{sec:ucminh}
+\noindent\textbf{UC02. Làm bánh.} Có cốt đã mở và một lò trống. Chọn cốt, đặt vào lò, chờ chín, lấy ra đĩa rồi phủ từng topping. Đĩa bận giữ bánh trong lò. Bánh sống có thể nướng lại, topping trùng bị chặn.
+
+\noindent\emph{Điểm vào và kiểm thử.} selectBase $\rightarrow$ useOven $\rightarrow$ Oven.tick $\rightarrow$ useOven $\rightarrow$ decorate. M02--M05.
+
+\noindent\textbf{UC03. Giao và chấm đơn.} Khách còn ở quầy và có bánh trên đĩa. Chọn Giao bánh. Khách đối chiếu công thức. Phiên ghi sổ, thu xu và giải phóng chỗ. Khách thường lệch một món nhận 60%. Cô Mai được sửa một lần khi đúng cốt và độ chín.
+
+\noindent\emph{Điểm vào và kiểm thử.} serve $\rightarrow$ evaluate $\rightarrow$ differences $\rightarrow$ record $\rightarrow$ earn. M01, M06--M08.
+
+\noindent\textbf{UC04. Xử lý sự cố.} Có bánh cần bỏ hoặc khách giảm kiên nhẫn. Bấm Vứt bánh để dọn đĩa, khay hoặc lò cháy. Đồng hồ tự xử lý khách hết chờ. Vứt giữ nguyên Tim. Khách hết chờ làm mất 1 Tim. Hết Tim đóng quầy.
+
+\noindent\emph{Điểm vào và kiểm thử.} discard, tick $\rightarrow$ Customer.tick $\rightarrow$ timeout $\rightarrow$ release. M03, M04, G05.
+
+\noindent\textbf{UC07. Ghim công thức.} Một khách còn đứng tại ô quầy. Bấm Ghim để xem cốt và topping. Có thể đổi khách đang ghim trước khi giao. Id đã rời quầy bị từ chối. Lượt xin sửa tự ghim lại đơn Cô Mai.
+
+\noindent\emph{Điểm vào và kiểm thử.} pin $\rightarrow$ CustomerQueue.find $\rightarrow$ SessionEvents.publish. M01, M08--M09.
+
+
+\clearpage
+
+\subsection{Đặc tả phân hệ chiến dịch}\label{sec:ucgiang}
+\noindent\textbf{UC01. Mở ngày.} Có bản đầu ngày hợp lệ hoặc chọn lượt mới. Chọn Mở cửa tiệm, đọc thoại rồi Mở cửa. Ngày 1 ghim Bác Hùng để vào hướng dẫn. Ngày sau vào pha phục vụ ngay. Bản lỗi quay về menu.
+
+\noindent\emph{Điểm vào và kiểm thử.} startDay $\rightarrow$ saveMorning $\rightarrow$ new BakerySession $\rightarrow$ open. G01, M01.
+
+\noindent\textbf{UC05. Tổng kết ngày.} Hết Tim hoặc hết giờ và quầy đã trống. Phiên lập tổng kết, xét kết cục. Màn hình cho xem lãi, Tim, sao và lựa chọn tiếp. Thiếu lãi mở kết cục xấu. Hết giờ vẫn phục vụ nốt khách có mặt.
+
+\noindent\emph{Điểm vào và kiểm thử.} tick/serve $\rightarrow$ \#maybeFinish $\rightarrow$ DaySummary $\rightarrow$ EndingEvaluator.\allowbreak evaluate. G05, G07--G10.
+
+\noindent\textbf{UC06. Tiếp tục hoặc thử lại.} Có bản đầu ngày hợp lệ hoặc vừa thua. Đọc tiến trình, kiểm tra dữ liệu rồi tạo lại lò, ví, Tim và thoại từ đầu ngày. JSON hỏng chỉ vô hiệu hóa nút tiếp tục. Bản lưu của ca mẫu dùng bộ nhớ riêng.
+
+\noindent\emph{Điểm vào và kiểm thử.} SaveSystem.progress $\rightarrow$ startDay $\rightarrow$ saveMorning $\rightarrow$ BakerySession. G01--G03, G09.
+
+\noindent\textbf{UC08. Mua nâng cấp.} Ngày 1–4 đã đạt chỉ tiêu và còn Tim. Vào cửa hàng, mua món đủ tiền, bấm Sang ngày mới. Lò mới có hiệu lực đầu ngày sau. Món đã mua, thiếu xu hoặc thiếu cấp lò tiên quyết không trừ tiền.
+
+\noindent\emph{Điểm vào và kiểm thử.} openShop $\rightarrow$ buy $\rightarrow$ CampaignProgress.buy $\rightarrow$ Wallet.spend $\rightarrow$ nextDay. G04, G10.
+
+
+\clearpage
+
+\subsection{Mười quy tắc nghiệp vụ}\label{sec:rules}
+\begin{table}[H]\centering
+\caption{Quy tắc tại quầy}
+\label{tab:rule0}
+\small
+\begin{tabularx}{\linewidth}{@{}P{1cm}Y P{4.30cm}@{}}\toprule
+\textbf{Mã} & \textbf{Điều kiện và kết quả} & \textbf{Phương thức và ca thử}\\\midrule
+R01 & Lấy cốt thu 5 xu nếu đủ. Ví 2 xu vẫn lấy được cốt và giữ 2. & DayLedger.chargeDough $\rightarrow$ Wallet.spend. M02\\
+R02 & Mỗi lò nhận đúng một bánh sống. Mốc chín/cháy cấp 1 là 5/9 giây, cấp 2 là 3,75/7,75 và cấp 3 là 2,75/7,75. & Oven.insert, Oven.tick. M03, M04\\
+R03 & Chỉ phủ topping đã mở, mỗi loại một lần trên bánh chín. & BakerySession.decorate $\rightarrow$ CakeDecorator. M05\\
+R04 & Đúng đơn nhận đủ giá. Lệch một topping nhận 60\% làm tròn. Sai cốt hoặc độ chín bị trừ một Tim. & Order.differences $\rightarrow$ Customer.evaluate. M06\\
+R05 & Cô Mai sửa topping một lần. Sửa đúng nhận tiền bánh, 30 xu tip và hồi một Tim. Sai tiếp mất một Tim. & CriticCustomer.evaluate $\rightarrow$ Reputation.change. M08\\
+\bottomrule\end{tabularx}\end{table}
+\begin{table}[H]\centering
+\caption{Quy tắc của chiến dịch}
+\label{tab:rule5}
+\small
+\begin{tabularx}{\linewidth}{@{}P{1cm}Y P{4.30cm}@{}}\toprule
+\textbf{Mã} & \textbf{Điều kiện và kết quả} & \textbf{Phương thức và ca thử}\\\midrule
+R06 & Hết giờ dừng khách mới, chờ quầy trống. Tim bằng 0 chốt ngay. Lãi bằng tiền bán cộng tip trừ vốn cốt. & BakerySession.tick $\rightarrow$ DaySummary. G05, G08\\
+R07 & Lò cấp 3 cần cấp 2. Mỗi nâng cấp mua một lần và trang bị áp dụng sáng sau. Tim hồi tối đa 5. & CampaignProgress.buy, nextMorning. G04, G10\\
+R08 & Tổng thu từ 1.150, còn ít nhất 4 Tim và cả hai lượt Cô Mai hoàn hảo mới mở Huyền thoại khi qua ngày 5. & EndingEvaluator.\allowbreak evaluate. G07\\
+R09 & Đúng 1 Tim khi qua ngày 5 mở Nhượng quyền SweetCorp. Thiếu lãi hay hết Tim mở Tạm đóng cửa. & EndingEvaluator.\allowbreak evaluate, DaySummary. G07, G08\\
+R10 & Lưu sáng chỉ nhận ngày và thiết bị hợp lệ. Album hợp nhất các kết cục, kỷ lục chỉ tăng. & CampaignProgress.valid, EndingAlbum.unlock. G01--G03, G09\\
+\bottomrule\end{tabularx}\end{table}
+
+\clearpage

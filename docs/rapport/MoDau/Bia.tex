@@ -1,0 +1,19 @@
+% Bìa nhóm giữ đầu, chân, logo, cỡ chữ và vị trí theo mẫu HUST.
+\makeatletter
+\renewcommand{\groupTitle}{%
+    \@coverhead
+    \vspace{1em}
+    \textbf{\fontsize{14pt}{0pt}\selectfont \@specialization\\}
+    \vspace{5em}
+    \begin{tabular}{ll}
+      \textbf{Sinh viên thực hiện:} &
+        \begin{tabular}[t]{@{}l@{}}\@members\end{tabular}\\[1ex]
+      \textbf{Nhóm:} & \reportgroup\\[1ex]
+      \ifx\@advisor\@empty\else\textbf{Giảng viên hướng dẫn:} & \@advisor\\[1ex]\fi
+      \ifx\@classcode\@empty\else\textbf{Mã lớp học:} & \@classcode\\[1ex]\fi
+    \end{tabular}
+    \@coverfoot
+}
+\makeatother
+\groupTitle
+

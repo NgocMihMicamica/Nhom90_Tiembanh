@@ -1,0 +1,18 @@
+\phantomsection\section*{\centering PHỤ LỤC}\addcontentsline{toc}{section}{PHỤ LỤC}
+\subsection*{A. Kiểm tra nhanh trên máy khác}\label{sec:git}
+Tải tệp EXE trong thư mục release rồi chạy bằng Windows x64. Giữ cửa sổ chương trình trong lúc chơi. Để thử trên hệ khác, chạy lệnh sau ở thư mục dự án và mở địa chỉ hiển thị bằng trình duyệt.
+\begin{lstlisting}
+python -m http.server 8767 --bind 127.0.0.1 --directory dist
+\end{lstlisting}
+Ở cùng địa chỉ mở trang, thêm \code{/?demo=critic} hoặc \code{/?demo=festival} để vào ca mẫu. Muốn biên dịch lại báo cáo, đặt thư mục làm việc ở \code{docs/rapport} rồi biên dịch \code{main.tex} bằng Tectonic hoặc dùng pdfLaTeX và BibTeX.
+
+\subsection*{B. Kiểm tra lịch sử và tiêu chí làm việc nhóm}
+\begin{lstlisting}
+git log --graph --oneline --all
+git shortlog -sne --all
+git rev-list --count main
+\end{lstlisting}
+Hai nhánh \code{feature/quay-banh} và \code{feature/chien-dich} được hợp nhất bằng hai merge commit. Đến mốc tích hợp \code{ed5cef2}, main có 22 commit tính cả lịch sử gốc. Bảy commit ban đầu mang tác giả Sites, các commit bổ sung mang tác giả Codex. Phân công 4 ca sử dụng, 2 sơ đồ và 10 ca thử cho mỗi thành viên là phân công chuyên môn. Minh chứng hiện có chưa xác nhận 10 commit Git do chính từng sinh viên thực hiện. Mục 19 trong bảng đối chiếu ghi hoàn thành một phần. Buổi vấn đáp là dịp để hai thành viên trực tiếp thực hành và diễn giải phần của nhau.
+
+\subsection*{C. Tìm minh chứng theo tiêu chí}
+Bảng tính \code{docs/Checklist-Nhom-90.xlsx} ghi số trang nội dung đã in, ca thử, sơ đồ và đường dẫn mã cho cả 20 tiêu chí. Cột điểm để giảng viên đánh giá. Kịch bản và câu hỏi luyện vấn đáp nằm trong \code{docs/Kich-ban-va-van-dap.docx}.

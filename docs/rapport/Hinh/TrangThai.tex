@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex,
+  state/.style={draw=black!58,rounded corners=2pt,minimum width=2.63cm,minimum height=.84cm,align=center,fill=blue!4}]
+\node[state] (raw) at (1.45,0) {\texttt{raw}\\Sống};
+\node[state] (baking) at (5.15,0) {\texttt{baking}\\Đang nướng};
+\node[state,fill=green!10] (baked) at (9.0,0) {\texttt{baked}\\Chín};
+\node[state,fill=red!7] (burnt) at (12.80,0) {\texttt{burnt}\\Cháy};
+\node[fill=black,circle,inner sep=1.6pt] (begin) at (.02,.82) {};
+\draw[->] (begin) -| (raw.north);
+\draw[->] (raw.east) -- (baking.west) node[midway,above=12pt,font=\scriptsize]{Cho vào lò};
+\draw[->] (baking.east) -- (baked.west) node[midway,above=12pt,font=\scriptsize]{Đạt 5 giây};
+\draw[->] (baked.east) -- (burnt.west) node[midway,above=12pt,font=\scriptsize]{Đạt 9 giây};
+\draw[->] (baking.south) -- ++(0,-.38) -| node[pos=.30,below,font=\scriptsize]{Lấy ra sớm ngoài hướng dẫn} (raw.south);
+\end{tikzpicture}
+

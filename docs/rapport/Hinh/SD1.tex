@@ -1,0 +1,28 @@
+\input{Hinh/SequenceStyle}
+\begin{tikzpicture}[sequence]
+\foreach \x/\who in {1.4/{Người chơi},4.42/{\texttt{main.js}},7.45/{\texttt{:BakerySession}},10.48/{\texttt{oven:Oven}},13.51/{\texttt{cake:BaseCake}}}{
+  \node[participant] at (\x,.47) {\who};
+  \draw[life] (\x,.93) -- (\x,8.16);
+}
+\draw[message] (1.4,1.39) -- node[msg]{Chọn cốt} (4.42,1.39);
+\draw[message] (4.42,1.87) -- node[msg]{\texttt{selectBase(base)}} (7.45,1.87);
+\draw[message] (1.4,2.33) -- node[msg]{Bấm Lò 1} (4.42,2.33);
+\draw[message] (4.42,2.79) -- node[msg]{\texttt{useOven(0)}} (7.45,2.79);
+\draw[message] (7.45,3.25) -- node[msg]{\texttt{insert(cake)}} (10.48,3.25);
+\draw[message] (10.48,3.71) -- node[msg]{\texttt{startBaking()}} (13.51,3.71);
+\draw[around] (.1,3.98) rectangle (14.93,6.48);
+\node[tag] at (.1,3.98) {loop};
+\node[guard] at (.98,4.13) {[Mỗi khung hình đang chơi]};
+\draw[message] (4.42,4.65) -- node[msg]{\texttt{tick($\Delta t$)}} (7.45,4.65);
+\draw[message] (7.45,5.05) -- node[msg]{\texttt{tick($\Delta t$)}} (10.48,5.05);
+\draw[around] (3.63,5.21) rectangle (14.68,6.41);
+\node[tag] at (3.63,5.21) {opt};
+\node[guard] at (4.33,5.36) {[Chạm mốc chín]};
+\draw[message] (10.48,5.65) -- node[msg]{\texttt{finishBaking()}} (13.51,5.65);
+\draw[response] (10.48,5.98) -- node[msg]{\texttt{baked}} (7.45,5.98);
+\draw[signal] (7.45,6.32) -- node[msg]{\texttt{onEvent(baked)}} (4.42,6.32);
+\draw[message] (1.4,6.92) -- node[msg]{Bấm lấy bánh} (4.42,6.92);
+\draw[message] (4.42,7.34) -- node[msg]{\texttt{useOven(0)}} (7.45,7.34);
+\draw[message] (7.45,7.75) -- node[msg]{\texttt{takeOut()}} (10.48,7.75);
+\draw[response] (10.48,8.12) -- node[msg]{Bánh chín ra đĩa} (7.45,8.12);
+\end{tikzpicture}

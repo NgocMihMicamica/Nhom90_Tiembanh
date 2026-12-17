@@ -1,0 +1,25 @@
+\input{Hinh/SequenceStyle}
+\begin{tikzpicture}[sequence]
+\foreach \x/\who in {1.4/{Người chơi},4.42/{\texttt{main.js}},7.45/{\texttt{:BakerySession}},10.48/{\texttt{mai:}\\\texttt{CriticCustomer}},13.51/{\texttt{order:Order}}}{
+  \node[participant] at (\x,.47) {\who};
+  \draw[life] (\x,.93) -- (\x,8.13);
+}
+\draw[message] (1.4,1.39) -- node[msg]{Bấm Giao bánh} (4.42,1.39);
+\draw[message] (4.42,1.88) -- node[msg]{\texttt{serve(mai.id)}} (7.45,1.88);
+\draw[message] (7.45,2.36) -- node[msg]{\texttt{evaluate(cake)}} (10.48,2.36);
+\draw[message] (10.48,2.83) -- node[msg]{\texttt{differences(cake)}} (13.51,2.83);
+\draw[response] (13.51,3.27) -- node[msg]{Mức lệch 1} (10.48,3.27);
+\draw[around] (3.05,3.56) rectangle (14.83,7.90);
+\node[tag] at (3.05,3.56) {alt};
+\node[guard] at (3.81,3.73) {[Lần đầu sai topping, bánh chín đúng cốt]};
+\draw[message] (10.48,4.24) -- (11.03,4.24) -- (11.03,4.52) -- (10.48,4.52);
+\node[action,text width=3.3cm] at (11.10,4.36) {Đánh dấu đã sửa\\Cộng tối đa 10 giây};
+\draw[response] (10.48,4.99) -- node[msg]{\texttt{retry}, 0 xu, 0 Tim} (7.45,4.99);
+\draw[signal] (7.45,5.47) -- node[msg]{\texttt{onEvent(retry)}} (4.42,5.47);
+\node[guard] at (4.55,5.67) {Giữ khách, ghim đơn, đĩa trống};
+\draw[around,densely dashed] (3.05,5.91) -- (14.83,5.91);
+\node[guard] at (3.35,6.15) {[Đã dùng lượt sửa và vẫn giao sai]};
+\draw[response] (10.48,6.83) -- node[msg]{\texttt{failed}, 0 xu, mất 1 Tim} (7.45,6.83);
+\draw[signal] (7.45,7.40) -- node[msg]{\texttt{onEvent(served)}} (4.42,7.40);
+\node[guard] at (4.55,7.67) {Khách rời quầy, đĩa trống};
+\end{tikzpicture}

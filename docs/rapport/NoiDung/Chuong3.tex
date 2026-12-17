@@ -1,0 +1,184 @@
+\chaptercustom{3}{PHÂN TÍCH VÀ THIẾT KẾ LỚP}
+
+\subsection{Từ công việc tại quầy đến đối tượng có vòng đời}\label{sec:entities}
+Ghim đơn yêu cầu nhớ đúng lượt khách và đúng ô. Nướng yêu cầu theo dõi đồng hồ riêng của từng lò, kể cả khi người chơi đang trang trí chiếc khác. Chốt ngày yêu cầu ba đại lượng khác nhau là số xu khả dụng, doanh thu tích lũy và lợi nhuận trong ngày. Những nhu cầu này sinh ra hai nhóm thực thể cùng được phiên điều phối. Với các lớp chuyên biệt của khách, định danh thuộc về một lượt ghé. Khay, đĩa và đồng hồ giữ định danh theo vị trí và vòng đời phiên. Ví, uy tín và album có trạng thái thay đổi qua thời gian.
+\begin{table}[H]\centering
+\caption{Thiết bị và quầy}
+\label{tab:entities0}
+\small
+\begin{tabularx}{\linewidth}{@{}P{4.0cm}Y@{}}\toprule
+\textbf{Lớp và khái niệm thực tế} & \textbf{Thuộc tính từ mã và thao tác chính}\\\midrule
+\code{BaseCake}
+
+Bánh nền & base xác định công thức cốt, \#state theo dõi sống, đang nướng, chín hoặc cháy.
+
+startBaking, finishBaking, burn, removeFromOven.\\
+\code{Oven}
+
+Một lò trong phiên & \#cake là bánh đang giữ, \#elapsed là số giây nướng, bakeTime và readyWindow là hai ngưỡng của cấp lò.
+
+insert, tick, takeOut.\\
+\code{DoughTray}
+
+Khay cốt & \#cake giữ cốt sống người chơi vừa chọn cho đến khi chuyển sang lò.
+
+hold, take.\\
+\code{ServingPlate}
+
+Chiếc đĩa dùng chung & \#cake giữ chiếc vừa ra lò và thay tham chiếu sau mỗi lần phủ topping.
+
+place, cover, clear.\\
+\code{CustomerQueue}
+
+Quầy khách & \#slots giữ ba vị trí. Giá trị null đánh dấu một chỗ trống có thể nhận khách mới.
+
+admit, release, find.\\
+\bottomrule\end{tabularx}\end{table}
+
+\clearpage
+\begin{table}[H]\centering
+\caption{Các loại khách dùng chung hợp đồng chấm}
+\label{tab:entities1}
+\small
+\begin{tabularx}{\linewidth}{@{}P{4.0cm}Y@{}}\toprule
+\textbf{Lớp và khái niệm thực tế} & \textbf{Thuộc tính từ mã và thao tác chính}\\\midrule
+\code{Customer}
+
+Lượt ghé của khách & id định danh lượt, slot là vị trí, order là công thức, kind là loại, line là lời thoại, limit là mức chờ ban đầu, \#patience là số giây còn lại.
+
+tick, giveTime, tip, evaluate.\\
+\code{RegularCustomer}
+
+Khách quen & Dùng các trường của Customer với hệ số chờ 1. Bác Hùng dùng loại này.
+
+constructor, evaluate (kế thừa).\\
+\code{VIPCustomer}
+
+Khách có lịch hẹn & Dùng cùng id và order. Hệ số chờ bằng 1/1,3. Tip hoàn hảo nhân đôi.
+
+tip.\\
+\code{CriticCustomer}
+
+Lượt phê bình & \#usedRetry ghi lượt đã xin làm lại. Thừa hưởng thời gian chờ và công thức của Customer.
+
+evaluate, usedRetry.\\
+\code{FestivalCustomer}
+
+Lượt khách lễ hội & Dùng id và đơn kế thừa. kind bằng festival để hiển thị tại quầy ngày 5. Đơn hoàn hảo được thêm 5 xu tip.
+
+tip.\\
+\bottomrule\end{tabularx}\end{table}
+
+\clearpage
+\begin{table}[H]\centering
+\caption{Đồng hồ và trạng thái chiến dịch}
+\label{tab:entities2}
+\small
+\begin{tabularx}{\linewidth}{@{}P{4.0cm}Y@{}}\toprule
+\textbf{Lớp và khái niệm thực tế} & \textbf{Thuộc tính từ mã và thao tác chính}\\\midrule
+\code{ServiceClock}
+
+Đồng hồ của ngày & \#left là giây phục vụ còn lại, \#elapsed là giây đã chạy để xác định các đợt khách đến.
+
+advance.\\
+\code{Wallet}
+
+Ví chiến dịch & \#balance là xu khả dụng. \#revenue chỉ cộng tiền bánh và tip, độc lập với vốn và chi mua lò.
+
+spend, earn.\\
+\code{Reputation}
+
+Uy tín tiệm & \#hearts là số Tim còn lại, luôn trong khoảng 0 đến 5.
+
+change.\\
+\code{DayLedger}
+
+Sổ tiền và đơn ngày & \#sales, \#tips, \#costs ghi tiền bán, tip và vốn. \#served, \#perfect, \#failed đếm số đơn theo kết quả.
+
+chargeDough, record, timeout.\\
+\code{CampaignProgress}
+
+Tiến trình một lượt & \#day xác định ngày, \#equipment giữ cấp, số lò và trang trí, \#critics ghi kết quả Cô Mai theo ngày. wallet và reputation sống theo lượt.
+
+valid, buy, nextMorning.\\
+\code{EndingAlbum}
+
+Album của hồ sơ chơi & \#unlocked là tập mã kết cục duy nhất. \#highScore giữ tổng thu cao nhất qua các lượt.
+
+unlock, snapshot.\\
+\bottomrule\end{tabularx}\end{table}
+
+\clearpage
+
+\subsection{Đối tượng giá trị, điều khiển, biên và dịch vụ}\label{sec:roles}
+\begin{table}[H]\centering
+\caption{Vai trò của các thành phần còn lại}
+\label{tab:roles}
+\small
+\begin{tabularx}{\linewidth}{@{}P{3.8cm}Y@{}}\toprule
+\textbf{Thành phần} & \textbf{Dữ liệu, hành vi và ranh giới}\\\midrule
+\code{Order} & Giá trị công thức. base và toppings xác định đơn. Hai trường được đóng băng sau kiểm tra. differences so cốt, trạng thái và thành phần, bỏ qua thứ tự.\\
+\code{DaySummary} & Ảnh chụp cuối ngày gồm sales, tips, costs, served, perfect, failed, goal, hearts, net, passed và stars. Đối tượng được đóng băng.\\
+\code{CakeDecorator} & Lớp bọc giữ bánh trong và mã topping. Các getter trả lại cốt, độ chín, giá cộng dồn và danh sách thành phần.\\
+\code{BakerySession} & Điều khiển một ca, giữ pha, bước hướng dẫn, khách ghim, khay, đĩa, lò, đồng hồ, sổ, tiến trình, tổng kết và mã kết cục.\\
+\code{SessionEvents}, \code{ShiftJournal} & Tập hàm nhận nằm trong nguồn phát. Sổ ca giữ danh sách riêng gồm loại khách, kết quả và số xu nhận được cho mỗi lượt.\\
+\code{SaveSystem}, \code{MemoryStorage} & Dịch vụ giữ cổng lưu trữ, bộ nhớ dự phòng và các khóa đang chờ ghi. Adapter dùng một Map chứa giá trị chuỗi.\\
+\code{EndingEvaluator}, \code{BakeryAudio} & Dịch vụ chọn mã kết cục từ dữ liệu phiên. Dịch vụ âm thanh giữ bộ phát, gain, nhịp và cờ bật/tắt.\\
+\code{presentation/}\allowbreak\code{main.js} & Biên nhận sự kiện DOM, hiển thị hội thoại và bảng tổng kết. Đăng ký hai bộ nhận khi bắt đầu mỗi ngày.\\
+\bottomrule\end{tabularx}\end{table}
+
+\clearpage
+
+\subsection{Quan hệ và sơ đồ lớp tổng thể}\label{sec:class}
+Hình tổng thể gồm 20 lớp miền và điều khiển. Hình thoi đen nằm ở phía chủ thể sở hữu thành phần. Hình thoi rỗng biểu thị quầy tập hợp những lượt khách đã được tạo riêng. Đầu tam giác rỗng hướng về lớp cha. Các đường ghép nối bổ sung và quan hệ thực thi hợp đồng lưu trữ được phân tích ngay sau hình.
+
+\begin{figure}[H]\centering\resizebox{.98\linewidth}{!}{\input{Hinh/Lop}}\caption{Sơ đồ lớp tổng thể của hai phân hệ}\label{fig:class}\end{figure}
+Mỗi phiên tạo từ một đến hai lò. Khách giữ một giá trị đơn hàng. Phiên dùng một khay cốt, một đĩa và một đồng hồ. Tiến trình sở hữu cả ví và uy tín. Phiên tạo DaySummary từ ảnh chụp sổ ngày, đồng thời chuyển kết quả tới giao diện để SaveSystem cập nhật EndingAlbum. Lò giữ bánh khi nướng rồi trả lại cùng đối tượng, vì bánh tiếp tục tồn tại trên đĩa. Dấu * chỉ phương thức được thừa hưởng. Dấu \# trong ô lớp là cú pháp trường riêng JavaScript.
+\clearpage
+
+\subsection{Quan hệ giữa hai phân hệ và các mẫu thiết kế}\label{sec:patterns}
+\noindent\textbf{Decorator (Minh).} Topping có thể kết hợp theo nhiều thứ tự. Tạo một lớp con cho mỗi tổ hợp sẽ lặp mã. BaseCake là thành phần gốc. CakeDecorator vừa đáp ứng hợp đồng đọc base/state/price/toppings, vừa giữ một thành phần bên trong. decorate bọc đĩa. Getter trả cốt và trạng thái cũ, cộng giá và danh sách topping. M05 kiểm tra bọc nhiều lớp và chặn trùng. Mỗi lần đọc toppings đi qua chuỗi bọc. Số topping hiện có nhỏ nên chi phí này có giới hạn.
+
+\noindent\textbf{Observer (Giang).} Màn hình, âm thanh và Sổ ca cùng cần biết kết quả giao bánh. SessionEvents là nguồn phát. BakerySession công bố sự kiện. Hai hàm nhận chuyển tiếp tới ShiftJournal.record và onEvent. startDay đăng ký Sổ ca trước giao diện. publish gọi theo thứ tự đăng ký. subscribe trả hàm hủy. G06 kiểm tra hủy riêng một bên. Sự kiện chạy đồng bộ. Bên nhận chậm có thể làm chậm cùng một khung hình.
+
+\noindent\textbf{Adapter (Giang).} API Storage đồng bộ phù hợp lưu thật, còn ca mẫu cần dữ liệu tạm với cùng giao diện. MemoryStorage bọc Map, chuyển getItem/setItem thành get/set. SaveSystem tiêu thụ StoragePort. localStorage đã có sẵn hợp đồng này. Hai bản lưu đi qua cùng phương thức saveMorning. Khi ghi thất bại, SaveSystem ưu tiên bản trong bộ nhớ. G03 tái hiện lỗi quota. Bộ nhớ không tồn tại qua tải lại. Ca mẫu dùng tính chất đó để bảo vệ tiến trình chính.
+
+\begin{table}[H]\centering
+\caption{Năm quan hệ đối chiếu với mã}
+\label{tab:relations}
+\small
+\begin{tabularx}{\linewidth}{@{}P{3.05cm}Y@{}}\toprule
+\textbf{Quan hệ} & \textbf{Ví dụ và thời điểm sử dụng}\\\midrule
+Kế thừa & \code{FestivalCustomer extends RegularCustomer} ghi đè tip().\\
+Thực thi & MemoryStorage và localStorage cung cấp getItem/setItem theo StoragePort. JavaScript kiểm tra theo phương thức sẵn có.\\
+Kết tập & CustomerQueue.admit nhận lượt khách được tạo bên ngoài rồi giữ ở một trong ba ô.\\
+Hợp thành & BakerySession tạo DayLedger riêng cho từng ngày. CampaignProgress tạo và sở hữu Wallet.\\
+Phụ thuộc & SaveSystem dùng quy tắc CampaignProgress.valid để kiểm tra bản lưu trước khi mở ca.\\
+\bottomrule\end{tabularx}\end{table}
+
+\clearpage
+
+\subsection{Các lớp tham gia ba mẫu}\label{sec:patternfig}
+Đơn bông lan kem dâu minh họa chuỗi Decorator. Trường hợp giao xong minh họa hai bộ nhận Observer. Luồng lưu sáng minh họa một bộ chuyển đổi từ Map sang cổng lưu trữ.
+\begin{figure}[H]\centering\resizebox{.98\linewidth}{!}{\input{Hinh/Patterns}}\caption{Vai trò và chiều gọi trong ba mẫu thiết kế}\label{fig:pattern}\end{figure}
+Đường nét đứt với tam giác rỗng biểu diễn MemoryStorage cung cấp hai thao tác của StoragePort. Lưu thật dùng API trình duyệt có cùng hai thao tác. Khi thay đích lưu, lớp miền và công thức chấm đơn tiếp tục dùng được cùng bộ kiểm thử.
+\clearpage
+\subsection{Kiến trúc và khả năng mở rộng}\label{sec:arch}
+\begin{table}[H]\centering
+\caption{Các tầng và chiều gọi}
+\label{tab:arch}
+\small
+\begin{tabularx}{\linewidth}{@{}P{3.4cm}Y@{}}\toprule
+\textbf{Thư mục trong dist} & \textbf{Nhiệm vụ và thành phần sử dụng}\\\midrule
+presentation/ & main.js xử lý DOM, gọi BakerySession/ShiftJournal, SaveSystem và BakeryAudio.\\
+application/ & session.js điều phối thực thể miền và phát sự kiện. journal.js tiếp nhận các sự kiện bán hàng.\\
+domain/ & kitchen, customers, stations, campaign, results, events giữ quy tắc, tham chiếu cấu hình.\\
+infrastructure/ & saves.js đọc/ghi qua StoragePort, dùng thực thể miền để kiểm tra bản lưu. audio.js gọi Web Audio.\\
+config/ & story.js chứa lời thoại, thực đơn và bốn kết cục. rules.js chứa giới hạn chung. mornings.json phục vụ ca mẫu và bộ thử.\\
+\bottomrule\end{tabularx}\end{table}
+Bốn nguyên lý hướng đối tượng thể hiện trong luồng giao đơn. Trạng thái và đồng hồ được đóng gói bằng trường riêng. Order.differences và Customer.evaluate che giấu phép tính. Ba lớp khách thường, VIP và nhà phê bình cùng thừa hưởng Customer. Lớp khách lễ hội mở rộng khách thường. Cùng một lời gọi evaluate sẽ chọn phương thức hoặc luật tip của đúng đối tượng khi chạy.
+
+Mở rộng phần quầy bằng FestivalCustomer chỉ cần thêm cấu hình ngày 5 và ánh xạ hiển thị. M07 kiểm tra cùng công thức qua ba loại khách. Mở rộng phần chiến dịch bằng ShiftJournal chỉ cần đăng ký một hàm nhận. G06 chứng minh tháo bộ nhận ấy vẫn cho phép bộ nhận khác hoạt động. Quy ước mã dùng PascalCase cho lớp, camelCase cho phương thức và dấu \# cho thuộc tính riêng.
+\begin{figure}[H]\centering\resizebox{.9\linewidth}{!}{\input{Hinh/TrangThai}}\caption{Vòng đời chiếc bánh ở lò cấp 1}\label{fig:state}\end{figure}
+
+\clearpage

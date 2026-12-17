@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=-1cm,font=\footnotesize,
+ item/.style={draw=black!60,rounded corners=1pt,fill=blue!4,text width=3.90cm,minimum height=1.08cm,align=center,inner sep=3pt},
+ port/.style={item,fill=orange!7}, link/.style={-{Latex[length=1.8mm]},draw=black!70},
+ lab/.style={anchor=west,font=\small\bfseries}]
+\node[lab] at (0,0){Decorator};
+\node[item] (outer) at (2.15,1.05){\texttt{CakeDecorator}\\dâu tây};
+\node[item] (inner) at (7.25,1.05){\texttt{CakeDecorator}\\kem tươi};
+\node[port] (base) at (12.35,1.05){\texttt{BaseCake}\\bông lan};
+\draw[link](outer.east)--(inner.west); \draw[link](inner.east)--(base.west);
+\node[lab] at (0,2.65){Observer};
+\node[item] (session) at (2.15,4.4){\texttt{BakerySession}\\gọi \texttt{publish}};
+\node[port] (events) at (7.25,4.4){\texttt{SessionEvents}\\danh sách bộ nhận};
+\node[item] (journal) at (12.35,3.70){\texttt{ShiftJournal}\\\texttt{record(...)}};
+\node[item] (ui) at (12.35,5.12){\texttt{onEvent}\\cập nhật màn hình};
+\draw[link](session.east)--(events.west);
+\draw[link](events.east)--++(.48,0)|-(journal.west);
+\draw[link](events.east)--++(.48,0)|-(ui.west);
+\node[lab] at (0,6.48){Adapter};
+\node[item] (save) at (2.15,7.58){\texttt{SaveSystem}\\bên sử dụng};
+\node[port] (contract) at (7.25,7.58){\textit{«interface»}\\\texttt{StoragePort}};
+\node[item] (adapter) at (7.25,9.45){\texttt{MemoryStorage}\\\texttt{getItem, setItem}};
+\node[item] (map) at (12.35,9.45){\texttt{Map}\\\texttt{get, set}};
+\draw[link,dashed](save.east)--(contract.west);
+\draw[dashed,-{Triangle[open,length=2.3mm]},black!70](adapter.north)--(contract.south);
+\draw[link](adapter.east)--(map.west);
+\end{tikzpicture}

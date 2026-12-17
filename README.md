@@ -4,7 +4,7 @@
 
 ## Chơi ngay
 
-Trên Windows 10/11 x64, tải **[TiemBanhGocPho.exe](../../raw/main/release/TiemBanhGocPho.exe)** rồi mở tệp. Game tự mở ở trình duyệt mặc định. Giữ cửa sổ chương trình trong lúc chơi, đóng cửa sổ để thoát. Toàn bộ hình, phông, hai bản game và mã chạy nằm trong tệp. Dùng Edge, Chrome hoặc Firefox có hỗ trợ JavaScript ES modules.
+Trên Windows 10/11 x64, tải **[TiemBanhGocPho.exe](https://github.com/NgocMihMicamica/Ti-m-Goblin/raw/refs/heads/main/release/TiemBanhGocPho.exe)** rồi mở tệp. Game tự mở ở trình duyệt mặc định. Giữ cửa sổ chương trình trong lúc chơi, đóng cửa sổ để thoát. Toàn bộ hình, phông, hai bản game và mã chạy nằm trong tệp. Dùng Edge, Chrome hoặc Firefox có hỗ trợ JavaScript ES modules.
 
 Bản đóng gói dùng địa chỉ `http://127.0.0.1:18767/`. Điểm lưu phụ thuộc trình duyệt và cổng. Nếu cổng bận, đóng phiên cũ hoặc chạy `TiemBanhGocPho.exe -port 18768`. Tham số `-no-browser` chỉ in địa chỉ. Ở macOS/Linux, chạy bản web từ thư mục gốc bằng Python 3:
 

@@ -1,0 +1,68 @@
+\chaptercustom{5}{HIỆN THỰC VÀ KIỂM THỬ}
+
+\subsection{Bản phát hành và môi trường kiểm tra}\label{sec:package}
+Tệp \code{release/TiemBanhGocPho.exe} dành cho Windows x64. Bộ khởi chạy Go nhúng toàn bộ thư mục dist bằng go:embed, mở máy chủ trên địa chỉ lặp cục bộ và khởi động trình duyệt mặc định. Các hình WebP, phông và mô-đun cùng được tải từ địa chỉ đó. Máy người chơi cần trình duyệt hiện đại. Trên hệ khác có thể phục vụ thư mục dist bằng Python 3.
+
+Phép kiểm tra đóng gói dùng một thư mục trống chỉ chứa EXE, mở bằng Microsoft Edge và thực hiện hướng dẫn, ghim khách, nướng, giao đơn, đọc Sổ ca, trở lại menu, mở cả hai ca mẫu và tuyến classic. Trang có chiều rộng 390 px được kiểm tra với nút Sổ ca thao tác được. Việc trở về menu sau hai ca mẫu khôi phục đúng chiến dịch chính ở ngày 1.
+
+
+\subsection{Dữ liệu mẫu và cách chạy}\label{sec:fixtures}
+Tệp config/mornings.json chứa buổi khai trương, ngày 2, ca phê bình ngày 4 và ca lễ hội ngày 5. Hồ sơ Cô Mai có 240 xu, 4 Tim và hai lò cấp 2. Hồ sơ lễ hội có 380 xu, 4 Tim, hai lò cấp 3 và đã phục vụ tốt nhà phê bình ngày 4. Bộ thử và hai liên kết trình diễn cùng đọc tệp này.
+
+\begin{lstlisting}
+npm test
+./scripts/build-windows.ps1
+TiemBanhGocPho.exe -port 18767
+\end{lstlisting}
+Hai nhóm kiểm thử dùng trình chạy node:test. Kết quả quan sát gồm 20 ca đạt trên Node.js 24.22.1 tại bản sản phẩm \code{ed5cef2}. G10 đi qua cả năm ngày bằng các phương thức công khai của phiên.
+
+\clearpage
+
+\subsection{Mười ca kiểm thử quầy bánh}\label{sec:tests0}
+\begin{table}[H]\centering
+\caption{Phần kiểm thử phụ trách bởi Minh}
+\label{tab:tests0}
+\small
+\begin{tabularx}{\linewidth}{@{}P{1.12cm}P{4cm}Y@{}}\toprule
+\textbf{Mã} & \textbf{Thiết lập} & \textbf{Kết quả đã kiểm tra}\\\midrule
+M01 & Đơn đầu tiên & 35 + 10 $-$ 5 = 40 lãi, ví 70, đồng hồ bắt đầu.\\
+M02 & Ví 2 và 5 xu & Thu lần lượt 0 và 5 xu.\\
+M03 & Mốc 4,99 / 5 / 9 giây & Đang nướng, chín, cháy. Vứt giữ Tim.\\
+M04 & Lấy sớm và đĩa bận & Cốt sống nướng lại. Lò kia giữ bánh.\\
+M05 & Hai lớp topping & Bông lan kem dâu giá 50, chặn kem trùng.\\
+M06 & Đổi thứ tự, thiếu một món & Khớp khi đảo thứ tự, đơn 50 xu bán 30 nếu lệch một.\\
+M07 & Khách thường, VIP, lễ hội & Cùng bánh, tip lần lượt 10, 20 và 15 xu.\\
+M08 & Cô Mai thử hai nhánh & Sửa đúng thu 70 + 30, hồi Tim. Sai tiếp mất Tim.\\
+M09 & Quầy đủ ba khách & Chặn nhận trùng, trả một chỗ đúng tham chiếu.\\
+M10 & Dữ liệu bếp sai & Từ chối cốt, công thức, cấp lò sai và bước thời gian âm.\\
+\bottomrule\end{tabularx}\end{table}
+
+\clearpage
+
+\subsection{Mười ca kiểm thử chiến dịch}\label{sec:tests1}
+\begin{table}[H]\centering
+\caption{Phần kiểm thử phụ trách bởi Giang}
+\label{tab:tests1}
+\small
+\begin{tabularx}{\linewidth}{@{}P{1.12cm}P{4cm}Y@{}}\toprule
+\textbf{Mã} & \textbf{Thiết lập} & \textbf{Kết quả đã kiểm tra}\\\midrule
+G01 & Khôi phục sáng ngày 4 & Tạo hai lò cấp 2, 240 xu và 4 Tim.\\
+G02 & JSON hỏng, biên sai, bản cũ & Từ chối dữ liệu sai, nhận bản thiếu trường tùy chọn.\\
+G03 & Lỗi quota khi ghi & Đọc đúng dữ liệu mới nhất và xóa được trong phiên.\\
+G04 & Mua nâng cấp & Trừ 80 xu một lần, cấp lò thay ở ngày sau.\\
+G05 & Hết giờ còn khách & Sang pha last rồi summary sau khi quầy trống.\\
+G06 & Đăng ký Sổ ca rồi hủy & Ghi đúng một đơn hoàn hảo 45 xu, màn hình vẫn nhận.\\
+G07 & Biên kết cục ngày 5 & Phân biệt 1.149 / 1.150 xu, Tim và hai lượt phê bình.\\
+G08 & Hụt lãi hoặc mất Tim & Cả hai mở Tạm đóng cửa. Đạt ngày giữa trả null.\\
+G09 & Mở album và kết thúc lượt & Giữ bốn mã duy nhất và kỷ lục 1.180 khi xóa tiến trình.\\
+G10 & Chơi trọn 5 ngày & Lưu từng buổi sáng, qua đủ năm ngày và mở Huyền thoại.\\
+\bottomrule\end{tabularx}\end{table}
+
+\clearpage
+
+\subsection{Kịch bản trình diễn tại quầy}\label{sec:demo}
+Giang mở trò chơi, chọn ngày đầu, đọc thư của bà và bàn giao quầy cho Minh. Minh ghim Bác Hùng, nướng bông lan trong 5 giây, phủ kem rồi giao. Giang mở Sổ ca để phân biệt tiền nhận 45 xu với lợi nhuận 40 xu sau vốn. Ở ca mẫu ngày 4, Minh giao bánh bông lan chỉ với kem và dâu rồi làm lại đủ kẹo cốm. Giang chỉ ra hai dòng trong Sổ ca và mối liên hệ với SD2. Ca mẫu ngày 5 cho xem khách lễ hội và cách chấm đa hình. Sau khi đóng ca mẫu, quay về chiến dịch ban đầu và kiểm tra nút Tiếp tục.
+
+\begin{figure}[H]\centering\includegraphics[width=.94\linewidth]{Images/so-ca.png}\caption{Sổ ca thực tế sau đơn hướng dẫn của Bác Hùng}\label{fig:journal}\end{figure}
+
+\clearpage
