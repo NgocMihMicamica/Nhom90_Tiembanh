@@ -134,3 +134,14 @@ test("MQ04 • Kiểm tra lấy cốt hai lần chỉ trừ vốn một lần", 
   assert.equal(game.money, money - 5);
   assert.equal(game.stats.costs, costs + 5);
 });
+
+test("MQ05 • Kiểm tra giao bánh thay sai một topping", () => {
+  const game = openDay("critic");
+  const order = new Order("sponge", ["cream", "strawberry"]);
+  bake(game, "sponge", ["cream", "sprinkles"]);
+  const guest = new RegularCustomer({ id: 1, slot: 0, order });
+  assert.equal(order.differences(game.plate), 1);
+  assert.deepEqual(guest.evaluate(game.plate), {
+    grade: "partial", sale: Math.round(order.price * 0.6), tip: 0, hearts: 0
+  });
+});
