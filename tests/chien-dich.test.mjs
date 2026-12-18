@@ -134,3 +134,19 @@ test("GC02 • Khi đọc lỗi, dùng mốc đã nhớ hoặc trả null", () =
   assert.deepEqual(reader.progress, lastGood);
   assert.equal(new SaveSystem(storage).progress, null);
 });
+
+test("GC03 • Lưu được mốc mới sau khi bộ nhớ hết đầy", () => {
+  const storage = new MemoryStorage();
+  const store = new SaveSystem(storage);
+  const write = storage.setItem.bind(storage);
+  storage.setItem = () => { throw new Error("quota"); };
+  store.saveMorning(mornings.opening);
+  assert.equal(store.progress.day, mornings.opening.day);
+  assert.equal(new SaveSystem(storage).progress, null);
+
+  storage.setItem = write;
+  store.saveMorning(mornings.market);
+  const restored = new SaveSystem(storage).progress;
+  assert.equal(restored.day, mornings.market.day);
+  assert.equal(restored.money, mornings.market.money);
+});
