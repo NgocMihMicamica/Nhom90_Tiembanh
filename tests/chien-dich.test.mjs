@@ -7,6 +7,7 @@ import { DaySummary, EndingEvaluator } from "../dist/domain/results.js";
 import { SaveSystem } from "../dist/infrastructure/saves.js";
 import { MemoryStorage } from "../dist/infrastructure/storage.js";
 import { advance, bake, completeDay, mornings, openDay } from "./support.mjs";
+import { UPGRADES } from "../dist/config/story.js";
 
 test("G01 • Mở ngày và khôi phục đúng số lò, cấp lò, ví và Tim", () => {
   const storage = new MemoryStorage(), first = new SaveSystem(storage);
@@ -158,4 +159,17 @@ test("GC04 • Sang ngày hồi một Tim và tối đa năm Tim", () => {
     assert.equal(next.hearts, after);
     assert.equal(next.totalEarnedMoney, morning.totalEarnedMoney);
   }
+});
+
+test("GC05 • Trang trí chỉ mua được một lần khi đủ xu", () => {
+  const price = UPGRADES.find(item => item.id === "decor").price;
+  const setup = money => new CampaignProgress({ ...mornings.market, money, decor: false });
+  const poor = setup(price - 1);
+  assert.equal(poor.buy("decor"), null);
+  assert.equal(poor.wallet.balance, price - 1);
+  const exact = setup(price);
+  assert.ok(exact.buy("decor"));
+  assert.equal(exact.wallet.balance, 0);
+  assert.equal(exact.buy("decor"), null);
+  assert.equal(exact.nextMorning().decor, true);
 });
