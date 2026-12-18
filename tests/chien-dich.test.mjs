@@ -123,3 +123,14 @@ test("G10 • Chơi liên tục năm ngày, lưu từng sáng và đạt một k
   }
   assert.deepEqual(store.album.unlocked,["true"]);
 });
+
+test("GC02 • Khi đọc lỗi, dùng mốc đã nhớ hoặc trả null", () => {
+  const storage = new MemoryStorage();
+  new SaveSystem(storage).saveMorning(mornings.market);
+  const reader = new SaveSystem(storage);
+  const lastGood = reader.progress;
+  assert.equal(lastGood.day, 2);
+  storage.getItem = () => { throw new Error("Lỗi đọc giả lập"); };
+  assert.deepEqual(reader.progress, lastGood);
+  assert.equal(new SaveSystem(storage).progress, null);
+});
