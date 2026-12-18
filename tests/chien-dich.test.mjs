@@ -150,3 +150,12 @@ test("GC03 • Lưu được mốc mới sau khi bộ nhớ hết đầy", () =>
   assert.equal(restored.day, mornings.market.day);
   assert.equal(restored.money, mornings.market.money);
 });
+
+test("GC04 • Sang ngày hồi một Tim và tối đa năm Tim", () => {
+  for (const [before, after] of [[3, 4], [5, 5]]) {
+    const morning = { ...mornings.market, hearts: before };
+    const next = new CampaignProgress(morning).nextMorning();
+    assert.equal(next.hearts, after);
+    assert.equal(next.totalEarnedMoney, morning.totalEarnedMoney);
+  }
+});
