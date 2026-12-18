@@ -99,3 +99,11 @@ test("M10 • Chặn cốt, công thức, cấp lò và bước thời gian khô
   const oven = new Oven(1); oven.insert(new BaseCake("sponge")); oven.tick(-2);
   assert.equal(oven.elapsed,0);
 });
+
+test("MQ02 • Kiểm tra tip tại ngưỡng kiên nhẫn", () => {
+  for (const [fraction, expected] of [[0.5, 0], [0.5001, 5], [0.75, 5], [0.7501, 10]]) {
+    const guest = new RegularCustomer({ id: 1, slot: 0, order: new Order("sponge", []) });
+    guest.tick(guest.limit * (1 - fraction));
+    assert.equal(guest.tip(), expected, String(fraction));
+  }
+});
