@@ -6,8 +6,12 @@ export class ShiftJournal {
     if (event === "retry" || event === "timeout") {
       this.#entries.push({ guest: data.guest.kind, grade: event, income: 0 });
     } else if (event === "served") {
-      this.#entries.push({ guest: data.guest.kind, grade: data.result.grade,
-        income: data.result.sale + data.result.tip });
+            this.#entries.push({
+        guest: data.guest.kind,
+        grade: data.result.grade,
+        income: data.result.sale + data.result.tip,
+        hearts: data.result.hearts
+      });
     }
   }
 }

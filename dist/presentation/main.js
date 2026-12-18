@@ -395,9 +395,11 @@ function showGallery() {
 function showJournal() {
   if (!journal || !session?.playable) return;
   const labels = { perfect: "Hoàn hảo", partial: "Lệch một topping", failed: "Khách từ chối", retry: "Chờ làm lại", timeout: "Hết kiên nhẫn" };
-  const rows = journal.entries.slice().reverse().map(entry =>
-    `<li><div><strong>${guestNames[entry.guest]}</strong><span>${labels[entry.grade]}</span></div><b>+${coin(entry.income)}</b></li>`
-  ).join("");
+    const rows = journal.entries.slice().reverse().map(entry => {
+    const delta = entry.hearts ?? 0;
+    const hearts = delta ? ` (${delta > 0 ? "+" : ""}${delta} Tim)` : "";
+    return `<li><div><strong>${guestNames[entry.guest]}</strong><span>${labels[entry.grade]}${hearts}</span></div><b>+${coin(entry.income)}</b></li>`;
+  }).join("");
   showDialog("journal", `<div class="dialog-body">${heading("Sổ ca", `Ngày ${session.day} · Lãi ${coin(session.net)}`)}
     ${rows ? `<ol class="shift-log">${rows}</ol>` : "<p>Đơn đã giao và lượt khách rời quầy sẽ xuất hiện ở đây.</p>"}
     <div class="dialog-actions">${btn("Trở lại quầy", "resume")}</div></div>`);

@@ -7,6 +7,7 @@ import { DaySummary, EndingEvaluator } from "../dist/domain/results.js";
 import { SaveSystem } from "../dist/infrastructure/saves.js";
 import { MemoryStorage } from "../dist/infrastructure/storage.js";
 import { advance, bake, completeDay, mornings, openDay } from "./support.mjs";
+import { UPGRADES } from "../dist/config/story.js";
 
 test("G01 • Mở ngày và khôi phục đúng số lò, cấp lò, ví và Tim", () => {
   const storage = new MemoryStorage(), first = new SaveSystem(storage);
@@ -74,7 +75,7 @@ test("G06 • Sổ ca đăng ký cùng màn hình, ghi tiền, có thể ngừng
   run.subscribe(name => events.push(name)); run.open();
   const guest = run.guests[0]; run.pin(guest.id);
   bake(run,"sponge",["cream"]); run.serve(guest.id);
-  assert.deepEqual(journal.entries,[{guest:"regular",grade:"perfect",income:45}]);
+  assert.deepEqual(journal.entries, [{ guest: "regular", grade: "perfect", income: 45, hearts: 0 }]);
   cancel(); advance(run,60);
   assert.equal(journal.entries.length,1); assert.ok(events.includes("closing"));
 });
@@ -122,4 +123,86 @@ test("G10 • Chơi liên tục năm ngày, lưu từng sáng và đạt một k
     }
   }
   assert.deepEqual(store.album.unlocked,["true"]);
+});
+
+test("GC02 • Khi đọc lỗi, dùng mốc đã nhớ hoặc trả null", () => {
+  const storage = new MemoryStorage();
+  new SaveSystem(storage).saveMorning(mornings.market);
+  const reader = new SaveSystem(storage);
+  const lastGood = reader.progress;
+  assert.equal(lastGood.day, 2);
+  storage.getItem = () => { throw new Error("Lỗi đọc giả lập"); };
+  assert.deepEqual(reader.progress, lastGood);
+  assert.equal(new SaveSystem(storage).progress, null);
+});
+
+test("GC03 • Lưu được mốc mới sau khi bộ nhớ hết đầy", () => {
+  const storage = new MemoryStorage();
+  const store = new SaveSystem(storage);
+  const write = storage.setItem.bind(storage);
+  storage.setItem = () => { throw new Error("quota"); };
+  store.saveMorning(mornings.opening);
+  assert.equal(store.progress.day, mornings.opening.day);
+  assert.equal(new SaveSystem(storage).progress, null);
+
+  storage.setItem = write;
+  store.saveMorning(mornings.market);
+  const restored = new SaveSystem(storage).progress;
+  assert.equal(restored.day, mornings.market.day);
+  assert.equal(restored.money, mornings.market.money);
+});
+
+test("GC04 • Sang ngày hồi một Tim và tối đa năm Tim", () => {
+  for (const [before, after] of [[3, 4], [5, 5]]) {
+    const morning = { ...mornings.market, hearts: before };
+    const next = new CampaignProgress(morning).nextMorning();
+    assert.equal(next.hearts, after);
+    assert.equal(next.totalEarnedMoney, morning.totalEarnedMoney);
+  }
+});
+
+test("GC05 • Trang trí chỉ mua được một lần khi đủ xu", () => {
+  const price = UPGRADES.find(item => item.id === "decor").price;
+  const setup = money => new CampaignProgress({ ...mornings.market, money, decor: false });
+  const poor = setup(price - 1);
+  assert.equal(poor.buy("decor"), null);
+  assert.equal(poor.wallet.balance, price - 1);
+  const exact = setup(price);
+  assert.ok(exact.buy("decor"));
+  assert.equal(exact.wallet.balance, 0);
+  assert.equal(exact.buy("decor"), null);
+  assert.equal(exact.nextMorning().decor, true);
+});
+
+test("GC06 • Đọc album cũ có mã trùng và mã lạ", () => {
+  const storage = new MemoryStorage();
+  storage.setItem("goc-pho-bakery:v1:album", JSON.stringify({
+    unlocked: ["good", "good", "unknown"], highScore: 1180
+  }));
+  assert.deepEqual(new SaveSystem(storage).album, {
+    unlocked: ["good"], highScore: 1180
+  });
+});
+
+test("GC07 • Sổ ca ghi mức phạt và thưởng Tim khi giao bánh", () => {
+  const journal = new ShiftJournal();
+  const guest = { kind: "critic" };
+  journal.record("served", { guest, result: { grade: "failed", sale: 0, tip: 0, hearts: -1 } });
+  journal.record("served", { guest, result: { grade: "perfect", sale: 70, tip: 30, hearts: 1 } });
+  assert.deepEqual(journal.entries.map(entry => entry.hearts), [-1, 1]);
+});
+
+test("GC09 • Ca chính và hai ca mẫu lưu độc lập", () => {
+  const main = new SaveSystem(new MemoryStorage());
+  const critic = new SaveSystem(new MemoryStorage());
+  const festival = new SaveSystem(new MemoryStorage());
+  main.saveMorning(mornings.opening);
+  critic.saveMorning(mornings.critic);
+  festival.saveMorning(mornings.festival);
+  const before = [main.progress, main.album, festival.progress, festival.album];
+  critic.saveMorning({ ...mornings.critic, money: 17 });
+  critic.unlockEnding("good", 900);
+  assert.equal(critic.progress.money, 17);
+  assert.deepEqual(critic.album.unlocked, ["good"]);
+  assert.deepEqual([main.progress, main.album, festival.progress, festival.album], before);
 });
