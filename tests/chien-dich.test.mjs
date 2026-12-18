@@ -75,7 +75,7 @@ test("G06 • Sổ ca đăng ký cùng màn hình, ghi tiền, có thể ngừng
   run.subscribe(name => events.push(name)); run.open();
   const guest = run.guests[0]; run.pin(guest.id);
   bake(run,"sponge",["cream"]); run.serve(guest.id);
-  assert.deepEqual(journal.entries,[{guest:"regular",grade:"perfect",income:45}]);
+  assert.deepEqual(journal.entries, [{ guest: "regular", grade: "perfect", income: 45, hearts: 0 }]);
   cancel(); advance(run,60);
   assert.equal(journal.entries.length,1); assert.ok(events.includes("closing"));
 });
@@ -182,4 +182,12 @@ test("GC06 • Đọc album cũ có mã trùng và mã lạ", () => {
   assert.deepEqual(new SaveSystem(storage).album, {
     unlocked: ["good"], highScore: 1180
   });
+});
+
+test("GC07 • Sổ ca ghi mức phạt và thưởng Tim khi giao bánh", () => {
+  const journal = new ShiftJournal();
+  const guest = { kind: "critic" };
+  journal.record("served", { guest, result: { grade: "failed", sale: 0, tip: 0, hearts: -1 } });
+  journal.record("served", { guest, result: { grade: "perfect", sale: 70, tip: 30, hearts: 1 } });
+  assert.deepEqual(journal.entries.map(entry => entry.hearts), [-1, 1]);
 });
