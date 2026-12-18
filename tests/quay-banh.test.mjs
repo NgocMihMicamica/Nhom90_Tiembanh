@@ -121,3 +121,16 @@ test("MQ03 • Kiểm tra mốc chín và cháy ở lò cấp 2 và 3", () => {
     assert.equal(oven.cake.state, "burnt", "Lò cấp " + level);
   }
 });
+
+test("MQ04 • Kiểm tra lấy cốt hai lần chỉ trừ vốn một lần", () => {
+  const game = openDay("critic");
+  const money = game.money;
+  const costs = game.stats.costs;
+  assert.ok(game.selectBase("sponge"));
+  const first = game.dough;
+  assert.equal(game.selectBase("matcha"), false);
+  assert.equal(game.dough, first);
+  assert.equal(game.dough.base, "sponge");
+  assert.equal(game.money, money - 5);
+  assert.equal(game.stats.costs, costs + 5);
+});
