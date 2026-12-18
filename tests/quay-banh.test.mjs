@@ -1,3 +1,4 @@
+import { RULES } from "../dist/config/rules.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { BaseCake, CakeDecorator, Order, Oven } from "../dist/domain/kitchen.js";
@@ -105,5 +106,18 @@ test("MQ02 • Kiểm tra tip tại ngưỡng kiên nhẫn", () => {
     const guest = new RegularCustomer({ id: 1, slot: 0, order: new Order("sponge", []) });
     guest.tick(guest.limit * (1 - fraction));
     assert.equal(guest.tip(), expected, String(fraction));
+  }
+});
+
+test("MQ03 • Kiểm tra mốc chín và cháy ở lò cấp 2 và 3", () => {
+  for (const level of [2, 3]) {
+    const oven = new Oven(level);
+    oven.insert(new BaseCake("sponge"));
+    oven.tick(RULES.ovenTimes[level - 1] - 0.125);
+    assert.equal(oven.cake.state, "baking", "Lò cấp " + level);
+    oven.tick(0.125);
+    assert.equal(oven.cake.state, "baked", "Lò cấp " + level);
+    oven.tick(RULES.readyWindows[level - 1]);
+    assert.equal(oven.cake.state, "burnt", "Lò cấp " + level);
   }
 });
