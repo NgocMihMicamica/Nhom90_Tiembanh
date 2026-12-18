@@ -191,3 +191,18 @@ test("GC07 • Sổ ca ghi mức phạt và thưởng Tim khi giao bánh", () =>
   journal.record("served", { guest, result: { grade: "perfect", sale: 70, tip: 30, hearts: 1 } });
   assert.deepEqual(journal.entries.map(entry => entry.hearts), [-1, 1]);
 });
+
+test("GC09 • Ca chính và hai ca mẫu lưu độc lập", () => {
+  const main = new SaveSystem(new MemoryStorage());
+  const critic = new SaveSystem(new MemoryStorage());
+  const festival = new SaveSystem(new MemoryStorage());
+  main.saveMorning(mornings.opening);
+  critic.saveMorning(mornings.critic);
+  festival.saveMorning(mornings.festival);
+  const before = [main.progress, main.album, festival.progress, festival.album];
+  critic.saveMorning({ ...mornings.critic, money: 17 });
+  critic.unlockEnding("good", 900);
+  assert.equal(critic.progress.money, 17);
+  assert.deepEqual(critic.album.unlocked, ["good"]);
+  assert.deepEqual([main.progress, main.album, festival.progress, festival.album], before);
+});
