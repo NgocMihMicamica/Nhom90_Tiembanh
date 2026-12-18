@@ -173,3 +173,13 @@ test("GC05 • Trang trí chỉ mua được một lần khi đủ xu", () => {
   assert.equal(exact.buy("decor"), null);
   assert.equal(exact.nextMorning().decor, true);
 });
+
+test("GC06 • Đọc album cũ có mã trùng và mã lạ", () => {
+  const storage = new MemoryStorage();
+  storage.setItem("goc-pho-bakery:v1:album", JSON.stringify({
+    unlocked: ["good", "good", "unknown"], highScore: 1180
+  }));
+  assert.deepEqual(new SaveSystem(storage).album, {
+    unlocked: ["good"], highScore: 1180
+  });
+});
