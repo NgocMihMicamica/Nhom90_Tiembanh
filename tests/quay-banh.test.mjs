@@ -185,3 +185,22 @@ test("MQ08 • Kiểm tra giao đúng khách sau khi đổi ghim", () => {
   assert.equal(game.guests[a.slot], a);
   assert.equal(game.pin(b.id), false);
 });
+
+test("MQ09 • Kiểm tra bánh trong lò khi khách rời quầy", () => {
+  const game = openDay("market");
+  const guest = game.guests.find(Boolean);
+  advance(game, guest.patience - 1);
+  game.selectBase("sponge");
+  game.useOven(0);
+  const cake = game.ovens[0].cake;
+  const money = game.money;
+  game.tick(1);
+  assert.equal(game.guests.includes(guest), false);
+  assert.equal(game.ovens[0].cake, cake);
+  assert.equal(game.money, money);
+  assert.equal(game.stats.sales, 0);
+  game.tick(4);
+  game.useOven(0);
+  assert.equal(game.plate, cake);
+  assert.equal(game.serve(guest.id), false);
+});
