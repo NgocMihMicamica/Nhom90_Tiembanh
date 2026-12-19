@@ -1,19 +1,29 @@
 \input{Hinh/SequenceStyle}
-\begin{tikzpicture}[sequence]
-\foreach \x/\who in {1.55/{Người chơi},4.55/{\texttt{main.js}},7.55/{\texttt{SaveSystem}},10.55/{\texttt{StoragePort}},13.55/{\texttt{Campaign}\\\texttt{Progress}}}{
-\node[participant] at (\x,.48){\who}; \draw[life](\x,.95)--(\x,7.38);}
-\draw[message](1.55,1.52)--node[msg]{Tiếp tục}(4.55,1.52);
-\draw[message](4.55,2.05)--node[msg]{\texttt{progress}}(7.55,2.05);
-\draw[message](7.55,2.59)--node[msg]{\texttt{getItem(key)}}(10.55,2.59);
-\draw[response](10.55,3.11)--node[msg]{Chuỗi JSON}(7.55,3.11);
-\draw[message](7.55,3.65)--node[msg]{\texttt{valid(data)}}(13.55,3.65);
-\draw[response](13.55,4.16)--node[msg]{\texttt{true} hoặc \texttt{false}}(7.55,4.16);
-\draw[around](.25,4.49)rectangle(14.8,7.36);
-\node[tag] at(.25,4.49){alt};\node[guard]at(1.0,4.66){[Hợp lệ]};
-\draw[response](7.55,5.19)--node[msg]{Bản đầu ngày}(4.55,5.19);
-\draw[message](4.55,5.75)--node[msg]{\texttt{saveMorning(data)}}(7.55,5.75);
-\node[guard] at(4.66,6.02){Tạo phiên, đăng ký bộ nhận, hiện lời thoại};
-\draw[around,densely dashed](.25,6.28)--(14.8,6.28);
-\node[guard]at(.55,6.49){[Hỏng hoặc ngoài miền]};
-\draw[response](7.55,7.02)--node[msg]{\texttt{null}}(4.55,7.02);
+\begin{tikzpicture}[sequence,x=1.06cm,y=-.85cm]
+\node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (1.66,.48){\texttt{main.js}};
+\draw[life] (1.66,.98)--(1.66,9.19);
+\node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (5.0,.48){\texttt{store:SaveSystem}};
+\draw[life] (5.0,.98)--(5.0,9.19);
+\node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (8.34,.48){\texttt{StoragePort}};
+\draw[life] (8.34,.98)--(8.34,9.19);
+\node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (11.68,.48){\texttt{CampaignProgress}};
+\draw[life] (11.68,.98)--(11.68,9.19);
+\node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (15.02,.48){\texttt{:BakerySession}};
+\draw[life] (15.02,.98)--(15.02,9.19);
+\draw[message] (1.66,1.5) -- node[msg,fill=white]{Tiếp tục đọc \texttt{progress}} (5.0,1.5);
+\draw[message] (5.0,2.04) -- node[msg,fill=white]{\texttt{getItem(key)}} (8.34,2.04);
+\draw[response] (8.34,2.58) -- node[msg,fill=white]{Dữ liệu JSON} (5.0,2.58);
+\draw[message] (5.0,3.15) -- node[msg,fill=white]{\texttt{valid(data)}} (11.68,3.15);
+\draw[around] (.13,3.47) rectangle (16.55,9.14);
+\node[tag] at (.13,3.47){alt};
+\node[guard,fill=white] at (1.05,3.71){[Mốc hợp lệ, kể cả bản nhớ tạm hợp lệ sau lỗi đọc/giải mã]};
+\draw[response] (5.0,4.43) -- node[msg,fill=white]{Mốc sáng đã xác thực} (1.66,4.43);
+\draw[message] (1.66,5.1) -- node[msg,fill=white]{\texttt{startDay(saved)} gọi \texttt{saveMorning(saved)}} (5.0,5.1);
+\draw[message] (1.66,5.76) -- node[msg,fill=white]{\texttt{new BakerySession(saved)} dựng lại lò, ví và Tim} (15.02,5.76);
+\draw[message] (1.66,6.41) -- node[msg,fill=white]{Đăng ký Sổ ca rồi giao diện qua \texttt{subscribe}} (15.02,6.41);
+\draw[around,densely dashed] (.13,6.84)--(16.55,6.84);
+\node[guard,fill=white] at (.38,7.08){[Không có mốc hợp lệ]};
+\draw[response] (5.0,7.8) -- node[msg,fill=white]{\texttt{null}. Menu ẩn nút Tiếp tục} (1.66,7.8);
+
+\node[guard,fill=white] at (.38,9.6){Thử lại sau khi thua đi thẳng vào startDay(morning) với mốc trong RAM.};
 \end{tikzpicture}

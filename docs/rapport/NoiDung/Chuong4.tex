@@ -2,7 +2,7 @@
 \label{chuong:tuongtac}
 
 \subsection{SD1. Làm bánh từ cốt đến đĩa}\label{sec:sd1}
-Minh phụ trách SD1 và SD2. Người chơi chọn cốt qua giao diện. Phiên gọi \code{selectBase(base)} để tạo \code{BaseCake} và hạch toán vốn. Nút lò gọi \code{useOven(0)}. Nếu lò trống và có cốt hợp lệ, \code{Oven.insert(cake)} chuyển bánh sang \code{baking}. Trong vòng lặp, giao diện cung cấp $\Delta t$ cho phiên. \code{Oven.tick()} làm bánh chín khi đạt mốc và báo thay đổi. Giao diện nhận \code{onEvent(baked)} để đổi nhãn và phát tín hiệu. Khi người chơi bấm lò lần nữa, \code{takeOut()} trả bánh cho phiên rồi phiên đặt bánh lên đĩa. Bước trang trí bọc bánh chín theo từng topping đã chọn.
+Minh phụ trách SD1 và SD2. Người chơi chọn cốt qua giao diện. Phiên gọi \code{selectBase(base)} để tạo \code{BaseCake} và hạch toán vốn. Nút lò gọi \code{useOven(0)}. Nếu lò trống và có cốt hợp lệ, \code{Oven.insert(cake)} chuyển bánh sang \code{baking}. Trong vòng lặp, giao diện cung cấp $\Delta t$ cho phiên. \code{Oven.tick()} làm bánh chín khi đạt mốc và báo thay đổi. SessionEvents chuyển sự kiện đến \code{onEvent(baked)} của giao diện để đổi nhãn và phát tín hiệu. Khi người chơi bấm lò lần nữa, \code{takeOut()} trả bánh cho phiên rồi phiên đặt bánh lên đĩa. Bước trang trí bọc bánh chín theo từng topping đã chọn.
 
 \begin{figure}[H]
   \centering
@@ -22,7 +22,7 @@ Ngày 4, Cô Mai gọi bông lan phủ kem, dâu và kẹo cốm. Nếu người
   \label{fig:sd2}
 \end{figure}
 
-Ở lần giao tiếp theo, công thức đúng trả về \code{perfect} và ghi nhận thành công cho ngày hiện tại. Chiếc bánh đúng ở ngày 4 giá 70 xu, kèm 30 xu tip. Nếu bánh vẫn sai, khách rời quầy và tiệm mất 1 Tim. Việc tách \code{Order} với \code{CriticCustomer} giúp cùng một phép so công thức phục vụ nhiều luật phản hồi.
+Ở lần giao tiếp theo, công thức đúng trả về \code{perfect} và ghi nhận thành công cho ngày hiện tại. Chiếc bánh đúng ở ngày 4 giá 70 xu, kèm 30 xu tip. Giao đúng ngay lần đầu cũng nhận cùng phần thưởng. Bánh sống, cháy, sai cốt hoặc vẫn sai sau lượt sửa khiến khách rời quầy và tiệm mất 1 Tim. Việc tách \code{Order} với \code{CriticCustomer} giúp cùng một phép so công thức phục vụ nhiều luật phản hồi.
 
 \clearpage
 \subsection{SD3. Tổng kết và lưu tiến trình}\label{sec:sd3}
@@ -35,7 +35,7 @@ Phiên chốt ngay khi Tim bằng 0 hoặc khi hết giờ và quầy trống. \
   \label{fig:sd3}
 \end{figure}
 
-Giao diện lưu kết cục vào album và xóa tiến trình khi qua ngày 5. Nếu thua, bản lưu đầu ngày vẫn dùng được. Khi chọn Sang ngày mới, \code{nextDay()} áp dụng hồi Tim và tiến trình được ghi qua \code{saveMorning(progress)} trước khi hiện thoại \cite{goblinrepo}.
+Giao diện ghi mọi kết cục vào album, gọi \code{finishRun()} cho kết cục khác bad rồi hiện Tổng kết. Người chơi bấm Xem kết cục để mở màn hình tương ứng. Nếu thua, bản lưu đầu ngày vẫn dùng được. Khi chọn Sang ngày mới, \code{nextDay()} áp dụng hồi Tim và tiến trình được ghi qua \code{saveMorning(progress)} trước khi hiện thoại \cite{goblinrepo}.
 
 \clearpage
 
@@ -43,7 +43,7 @@ Giao diện lưu kết cục vào album và xóa tiến trình khi qua ngày 5. 
 Giang phụ trách SD3 và SD4. Người chơi chọn Tiếp tục khi có bản đầu ngày. Giao diện đọc qua SaveSystem, kiểm tra miền và dựng lại phiên từ bản hợp lệ. startDay ghi mốc đầu ngày trước khi tạo BakerySession và hiển thị thoại.
 
 \begin{figure}[H]\centering\resizebox{.98\linewidth}{!}{\input{Hinh/SD4}}\caption{SD4, khôi phục đầu ngày qua cổng lưu trữ}\label{fig:sd4}\end{figure}
-Nếu JSON hỏng hoặc dữ liệu ngoài giới hạn, nút Tiếp tục được ẩn. Ca mẫu dùng MemoryStorage và giữ tiến trình chính ở khóa lưu thật. G01–G03 kiểm tra ba trường hợp khôi phục, dữ liệu sai và lỗi ghi.
+Khi đọc hoặc phân tích JSON lỗi, SaveSystem thử bản nhớ tạm của phiên. Menu ẩn nút nếu không có mốc hợp lệ. Ca mẫu dùng MemoryStorage và giữ tiến trình chính ở khóa lưu thật. G01–G03 kiểm tra ba trường hợp khôi phục, dữ liệu sai và lỗi ghi.
 \clearpage
 \subsection{Dữ liệu và khôi phục đầu ngày}\label{sec:storage}
 Dữ liệu của game có bốn vòng đời, từ cấu hình đọc chung đến bộ sưu tập tồn tại qua nhiều lượt. Bản chụp đầu ngày là điểm phục hồi của cả Tiếp tục và Thử lại. Bảng~\ref{tab:dulieu} ghi dữ liệu thuộc từng nhóm.
@@ -64,7 +64,7 @@ Dữ liệu của game có bốn vòng đời, từ cấu hình đọc chung đ�
   \end{tabularx}
 \end{table}
 
-\noindent\textbf{Tiếp tục.} Nút Tiếp tục trên menu đọc \code{SaveSystem.progress}. Dịch vụ nạp JSON, kiểm tra ngày từ 1 đến 5, số lò từ 1 đến 2, cấp lò từ 1 đến 3, Tim từ 1 đến 5 và kiểm tra các số tiền là số nguyên không âm. Trường \code{criticResults} được đọc theo hai ngày 4 và 5. Bản lưu không hợp lệ trả \code{null}, giao diện không mở một ngày từ dữ liệu đó.
+\noindent\textbf{Tiếp tục.} Nút Tiếp tục trên menu đọc \code{SaveSystem.progress}. Dịch vụ nạp JSON, kiểm tra ngày từ 1 đến 5, số lò từ 1 đến 2, cấp lò từ 1 đến 3, Tim từ 1 đến 5 và kiểm tra các số tiền là số nguyên không âm. Trường \code{criticResults} được đọc theo hai ngày 4 và 5. Nếu không tìm được mốc hợp lệ, thuộc tính trả \code{null}, giao diện không mở một ngày từ dữ liệu đó.
 
 \noindent\textbf{Thử lại.} Khi nhận kết cục xấu, nút Thử lại truyền bản đầu ngày \code{morning} của phiên giao diện. Cả hai luồng dùng chung \code{startDay(progress)} để tái tạo quầy, đĩa và lò, sau đó hiện hội thoại trước khi mở cửa. Bước khôi phục dựng lại đúng số và cấp lò từ dữ liệu đã lưu.
 

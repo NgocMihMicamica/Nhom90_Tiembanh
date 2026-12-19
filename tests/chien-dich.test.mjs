@@ -91,6 +91,10 @@ test("G07 • Đúng biên 1.150 xu và hai lượt phê bình mở Huyền tho�
 test("G08 • Hụt lãi hoặc hết Tim đóng cửa; ngày giữa đạt tiếp tục chiến dịch", () => {
   const summary = (sales,hearts) => new DaySummary({sales,tips:10,costs:5},80,hearts);
   assert.equal(summary(74,5).net,79);
+  // For an 80-coin goal, three stars require at least 104 net and four hearts.
+  for (const [sales, hearts, stars] of [[98, 4, 2], [99, 3, 2], [99, 4, 3]]) {
+    assert.equal(summary(sales, hearts).stars, stars);
+  }
   for (const result of [summary(74,5),summary(75,0)]) assert.equal(EndingEvaluator.evaluate({summary:result}),"bad");
   assert.equal(EndingEvaluator.evaluate({summary:summary(75,1),day:1}),null);
 });

@@ -29,7 +29,7 @@ Node.js 22 trở lên chạy bộ kiểm thử thuần JavaScript. Thư viện k
 npm test
 ```
 
-Hai tệp [quầy bánh](tests/quay-banh.test.mjs) và [chiến dịch](tests/chien-dich.test.mjs) có 10 ca mỗi tệp. G10 chơi đủ năm ngày bằng các thao tác của phiên. Để tạo lại EXE, cài Go 1.22 trở lên và chạy lệnh ở thư mục gốc:
+Hai tệp [quầy bánh](tests/quay-banh.test.mjs) và [chiến dịch](tests/chien-dich.test.mjs) có 18 và 17 ca. Trong đó M01–M10 và G01–G10 là 20 ca cơ sở. MQ02–MQ09 và GC02–GC07, GC09 là 15 ca bổ sung. G10 chơi đủ năm ngày bằng các thao tác của phiên. Để tạo lại EXE, cài Go 1.22 trở lên và chạy lệnh ở thư mục gốc:
 
 ```powershell
 ./scripts/build-windows.ps1
@@ -54,18 +54,16 @@ Giao diện gọi lớp điều khiển rồi lớp nghiệp vụ. Giao diện s
 - [Báo cáo PDF](docs/Bao-cao-Nhom-90.pdf) và [nguồn LaTeX HUST](docs/rapport/main.tex).
 - [PowerPoint](docs/Thuyet-trinh-Nhom-90.pptx) và [kịch bản demo, câu hỏi vấn đáp](docs/Kich-ban-va-van-dap.docx).
 - [Checklist của Nhóm 90 và bảng minh chứng](docs/Checklist-Nhom-90.xlsx).
-- [Mục 19 · 10 việc của Minh, 10 việc của Giang và cách tự commit](docs/Phan-cong-va-Git.md).
+- [Mục 19 · 20 commit cá nhân và cách kiểm tra](docs/Phan-cong-va-Git.md).
 
 | Thành viên | Trình bày | Phần chuyên môn |
 | --- | --- | --- |
 | Đặng Thị Hương Giang · 202418889 | Slide 1–14. Bàn giao cho Minh cuối slide 14. | Chiến dịch, giao diện, lưu trữ. UC01, UC05, UC06, UC08, SD3–SD4 và G01–G10. |
-| Đặng Ngọc Minh · 202418947 | Slide 15–32, gồm cả demo và kết bài. | Quầy bánh, chế biến, chấm đơn. UC02, UC03, UC04, UC07, SD1–SD2 và M01–M10. |
+| Đặng Ngọc Minh · 202418947 | Slide 15–28, trình diễn ở slide 27 và kết bài ở slide 28. | Quầy bánh, chế biến, chấm đơn. UC02, UC03, UC04, UC07, SD1–SD2 và M01–M10. |
 
-Ở mốc `516fe0a`, lịch sử gồm 18 commit của Codex và 7 của Sites. Hai nhánh chức năng là `feature/quay-banh` và `feature/chien-dich`. Phần minh chứng Git cá nhân đang chờ mỗi sinh viên tự thực hiện 10 công việc. Sau khi hai PR vào `main`, chạy từ bản clone đầy đủ.
+Mục 19 đã có **10 commit của mỗi tài khoản** trên `main`. [PR #1 của Minh](https://github.com/NgocMihMicamica/Ti-m-Goblin/pull/1) hợp nhất MQ01–MQ09. [MQ10](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/f838d41fc11f286dcb21081d1f12e2cdbab308c6) vào `main` ở lần hợp nhất tiếp theo. [PR #2 của Giang](https://github.com/NgocMihMicamica/Ti-m-Goblin/pull/2) hợp nhất GC01–GC10. Các SHA, tệp minh chứng và lệnh kiểm tra có trong [bảng phân công](docs/Phan-cong-va-Git.md).
 
 ```powershell
 git fetch origin main
-node scripts/kiem-tra-muc19.mjs TEN_GITHUB_MINH TEN_GITHUB_GIANG
+node scripts/kiem-tra-muc19.mjs NgocMihMicamica giang1804ct-sudo
 ```
-
-Dùng username thực của từng người. Kết quả liệt kê các commit có thay đổi tệp và gắn với đúng tài khoản trên GitHub. Dán liên kết vào thẻ **Theo dõi mục 19** của checklist.

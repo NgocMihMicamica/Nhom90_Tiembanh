@@ -1,3 +1,5 @@
+import { RULES } from "./rules.js";
+
 export const BASES = Object.freeze({
   sponge: { name: "Bông lan", short: "Bông lan", price: 25, day: 1 },
   chocolate: { name: "Sô-cô-la", short: "Sô-cô-la", price: 35, day: 2 },
@@ -73,7 +75,7 @@ export const CRITIC_ORDERS = {
 export const GUEST_LINES = {
   regular: ["Lò thơm quá, mùi giống hồi bà còn trông tiệm.", "Bác đem về cho cả nhà cùng ăn.", "Bác chờ ở đây nhé, con cứ làm cho cẩn thận."],
   vip: ["Mình sắp có hẹn. Kịp giờ là mình tip thêm!", "Mình có chút thời gian thôi. Nhờ tiệm nhé!", "Bánh này mình mang tới buổi tiệc. Nhớ đúng topping giùm mình!"],
-  festival: ["Cả ngõ nhờ tôi mang bánh ra lễ hội. Làm đúng món, tôi gửi tiệm thêm 5 xu nhé!"],
+  festival: [`Cả ngõ nhờ tôi mang bánh ra lễ hội. Làm đúng món, tôi gửi tiệm thêm ${RULES.festivalTipBonus} xu nhé!`],
   critic: ["Hôm nay tôi viết về những tiệm bánh của khu phố. Cho tôi thử đúng công thức này nhé."],
 };
 

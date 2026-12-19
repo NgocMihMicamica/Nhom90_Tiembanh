@@ -121,7 +121,7 @@ unlock, snapshot.\\
 \code{DaySummary} & Ảnh chụp cuối ngày gồm sales, tips, costs, served, perfect, failed, goal, hearts, net, passed và stars. Đối tượng được đóng băng.\\
 \code{CakeDecorator} & Lớp bọc giữ bánh trong và mã topping. Các getter trả lại cốt, độ chín, giá cộng dồn và danh sách thành phần.\\
 \code{BakerySession} & Điều khiển một ca, giữ pha, bước hướng dẫn, khách ghim, khay, đĩa, lò, đồng hồ, sổ, tiến trình, tổng kết và mã kết cục.\\
-\code{SessionEvents}, \code{ShiftJournal} & Tập hàm nhận nằm trong nguồn phát. Sổ ca giữ danh sách riêng gồm loại khách, kết quả và số xu nhận được cho mỗi lượt.\\
+\code{SessionEvents}, \code{ShiftJournal} & Tập hàm nhận nằm trong nguồn phát. Sổ ca giữ danh sách riêng gồm loại khách, kết quả, số xu và mức thưởng/phạt Tim của đơn đã giao.\\
 \code{SaveSystem}, \code{MemoryStorage} & Dịch vụ giữ cổng lưu trữ, bộ nhớ dự phòng và các khóa đang chờ ghi. Adapter dùng một Map chứa giá trị chuỗi.\\
 \code{EndingEvaluator}, \code{BakeryAudio} & Dịch vụ chọn mã kết cục từ dữ liệu phiên. Dịch vụ âm thanh giữ bộ phát, gain, nhịp và cờ bật/tắt.\\
 \code{presentation/}\allowbreak\code{main.js} & Biên nhận sự kiện DOM, hiển thị hội thoại và bảng tổng kết. Đăng ký hai bộ nhận khi bắt đầu mỗi ngày.\\
@@ -130,14 +130,14 @@ unlock, snapshot.\\
 \clearpage
 
 \subsection{Quan hệ và sơ đồ lớp tổng thể}\label{sec:class}
-Hình tổng thể gồm 20 lớp miền và điều khiển. Hình thoi đen nằm ở phía chủ thể sở hữu thành phần. Hình thoi rỗng biểu thị quầy tập hợp những lượt khách đã được tạo riêng. Đầu tam giác rỗng hướng về lớp cha. Các đường ghép nối bổ sung và quan hệ thực thi hợp đồng lưu trữ được phân tích ngay sau hình.
+Hình chọn 20 trong 26 lớp khai báo ở domain, application và infrastructure. Hình thoi đen nằm ở phía chủ thể sở hữu thành phần. Hình thoi rỗng biểu thị quầy tập hợp những lượt khách đã được tạo riêng. Đầu tam giác rỗng hướng về lớp cha. Các đường ghép nối bổ sung và quan hệ thực thi hợp đồng lưu trữ được phân tích ngay sau hình.
 
 \begin{figure}[H]\centering\resizebox{.98\linewidth}{!}{\input{Hinh/Lop}}\caption{Sơ đồ lớp tổng thể của hai phân hệ}\label{fig:class}\end{figure}
 Mỗi phiên tạo từ một đến hai lò. Khách giữ một giá trị đơn hàng. Phiên dùng một khay cốt, một đĩa và một đồng hồ. Tiến trình sở hữu cả ví và uy tín. Phiên tạo DaySummary từ ảnh chụp sổ ngày, đồng thời chuyển kết quả tới giao diện để SaveSystem cập nhật EndingAlbum. Lò giữ bánh khi nướng rồi trả lại cùng đối tượng, vì bánh tiếp tục tồn tại trên đĩa. Dấu * chỉ phương thức được thừa hưởng. Dấu \# trong ô lớp là cú pháp trường riêng JavaScript.
 \clearpage
 
 \subsection{Quan hệ giữa hai phân hệ và các mẫu thiết kế}\label{sec:patterns}
-\noindent\textbf{Decorator (Minh).} Topping có thể kết hợp theo nhiều thứ tự. Tạo một lớp con cho mỗi tổ hợp sẽ lặp mã. BaseCake là thành phần gốc. CakeDecorator vừa đáp ứng hợp đồng đọc base/state/price/toppings, vừa giữ một thành phần bên trong. decorate bọc đĩa. Getter trả cốt và trạng thái cũ, cộng giá và danh sách topping. M05 kiểm tra bọc nhiều lớp và chặn trùng. Mỗi lần đọc toppings đi qua chuỗi bọc. Số topping hiện có nhỏ nên chi phí này có giới hạn.
+\noindent\textbf{Decorator (Minh).} Topping có thể kết hợp theo nhiều thứ tự. Tạo một lớp con cho mỗi tổ hợp sẽ lặp mã. BaseCake là thành phần gốc. CakeDecorator vừa đáp ứng hợp đồng đọc base/state/price/toppings, vừa giữ một thành phần bên trong. decorate bọc đĩa. Getter trả cốt và trạng thái cũ, cộng giá và danh sách topping. M05 kiểm tra bọc nhiều lớp và chặn trùng. Mỗi lần đọc toppings đi qua chuỗi bọc. Công thức yêu cầu tối đa ba topping. Sau khi mở khóa, một chiếc bánh có thể bọc cả bốn loại khác nhau.
 
 \noindent\textbf{Observer (Giang).} Màn hình, âm thanh và Sổ ca cùng cần biết kết quả giao bánh. SessionEvents là nguồn phát. BakerySession công bố sự kiện. Hai hàm nhận chuyển tiếp tới ShiftJournal.record và onEvent. startDay đăng ký Sổ ca trước giao diện. publish gọi theo thứ tự đăng ký. subscribe trả hàm hủy. G06 kiểm tra hủy riêng một bên. Sự kiện chạy đồng bộ. Bên nhận chậm có thể làm chậm cùng một khung hình.
 
@@ -170,7 +170,7 @@ Phụ thuộc & SaveSystem dùng quy tắc CampaignProgress.valid để kiểm t
 \small
 \begin{tabularx}{\linewidth}{@{}P{3.4cm}Y@{}}\toprule
 \textbf{Thư mục trong dist} & \textbf{Nhiệm vụ và thành phần sử dụng}\\\midrule
-presentation/ & main.js xử lý DOM, gọi BakerySession/ShiftJournal, SaveSystem và BakeryAudio.\\
+presentation/ & main.js xử lý DOM, gọi BakerySession, ShiftJournal, SaveSystem và BakeryAudio, đọc cấu hình và xác thực mốc ca mẫu qua CampaignProgress.valid.\\
 application/ & session.js điều phối thực thể miền và phát sự kiện. journal.js tiếp nhận các sự kiện bán hàng.\\
 domain/ & kitchen, customers, stations, campaign, results, events giữ quy tắc, tham chiếu cấu hình.\\
 infrastructure/ & saves.js đọc/ghi qua StoragePort, dùng thực thể miền để kiểm tra bản lưu. audio.js gọi Web Audio.\\

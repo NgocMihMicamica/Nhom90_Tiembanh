@@ -1,27 +1,31 @@
 \input{Hinh/SequenceStyle}
-\begin{tikzpicture}[sequence]
-\foreach \x/\who in {1.4/{\texttt{main.js}},4.42/{\texttt{:BakerySession}},10.48/{\texttt{EndingEvaluator}},13.51/{\texttt{store:}\\\texttt{SaveSystem}}}{
-  \node[participant] at (\x,.47) {\who};
-  \draw[life] (\x,.93) -- (\x,8.36);
-}
-\node[participant,fill=orange!8] (summary) at (7.45,2.62) {\texttt{:DaySummary}};
-\draw[life] (7.45,3.08) -- (7.45,8.36);
-\draw[message] (1.4,1.41) -- node[msg]{\texttt{tick($\Delta t$)} hoặc \texttt{serve(id)}} (4.42,1.41);
-\draw[message] (4.42,1.88) -- (5.01,1.88) -- (5.01,2.15) -- (4.42,2.15);
-\node[action] at (5.10,2.0) {\texttt{\#maybeFinish()}};
-\draw[signal] (4.42,2.62) -- node[msg]{Tạo kết quả} (summary.west);
-\draw[response] (7.45,3.43) -- node[msg]{\texttt{net, passed, stars}} (4.42,3.43);
-\draw[message] (4.42,3.91) -- node[msg]{\texttt{evaluate(session)}} (10.48,3.91);
-\draw[response] (10.48,4.41) -- node[msg]{Mã kết cục hoặc \texttt{null}} (4.42,4.41);
-\draw[signal] (4.42,4.92) -- node[msg]{\texttt{onEvent(summary)}} (1.4,4.92);
-\draw[around] (.15,5.19) rectangle (14.86,8.20);
-\node[tag] at (.15,5.19) {alt};
-\node[guard] at (.94,5.36) {[Có kết cục]};
-\draw[message] (1.4,5.92) -- node[msg]{\texttt{unlockEnding(ending, totalEarnedMoney)}} (13.51,5.92);
-\node[guard] at (1.63,6.16) {Nếu qua đủ năm ngày, gọi thêm \texttt{finishRun()}};
-\draw[around,densely dashed] (.15,6.43) -- (14.86,6.43);
-\node[guard] at (.41,6.65) {[Qua ngày 1--4, người chơi chọn Sang ngày mới]};
-\draw[message] (1.4,7.28) -- node[msg]{\texttt{nextDay()}} (4.42,7.28);
-\draw[response] (4.42,7.64) -- node[msg]{Dữ liệu đầu ngày mới} (1.4,7.64);
-\draw[message] (1.4,8.02) -- node[msg]{\texttt{saveMorning(progress)}} (13.51,8.02);
+\begin{tikzpicture}[sequence,x=1.06cm,y=-.85cm]
+\node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (1.66,.48){\texttt{main.js}};
+\draw[life] (1.66,.98)--(1.66,10.1);
+\node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (5.0,.48){\texttt{:BakerySession}};
+\draw[life] (5.0,.98)--(5.0,10.1);
+\node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (8.34,.48){\texttt{:DaySummary}};
+\draw[life] (8.34,.98)--(8.34,10.1);
+\node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (11.68,.48){\texttt{EndingEvaluator}};
+\draw[life] (11.68,.98)--(11.68,10.1);
+\node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (15.02,.48){\texttt{store:SaveSystem}};
+\draw[life] (15.02,.98)--(15.02,10.1);
+\draw[message] (1.66,1.5) -- node[msg,fill=white]{\texttt{tick(dt) / serve(id)}} (5.0,1.5);
+\draw[message] (5.0,2.03) -- node[msg,fill=white]{\texttt{new DaySummary(...)}} (8.34,2.03);
+\draw[message] (5.0,2.59) -- node[msg,fill=white]{\texttt{evaluate(session)}} (11.68,2.59);
+\draw[response] (11.68,3.12) -- node[msg,fill=white]{Mã kết cục hoặc null} (5.0,3.12);
+\draw[signal] (5.0,3.65) -- node[msg,fill=white]{summary qua SessionEvents} (1.66,3.65);
+\draw[around] (.13,3.98) rectangle (16.55,10.00);
+\node[tag] at (.13,3.98){alt};
+\node[guard,fill=white] at (1.05,4.22){[Có kết cục]};
+\draw[message] (1.66,4.83) -- node[msg,fill=white]{\texttt{unlockEnding(ending, totalEarnedMoney)}} (15.02,4.83);
+\draw[message] (1.66,5.47) -- node[msg,fill=white]{[Kết cục khác bad] \texttt{finishRun()}} (15.02,5.47);
+\node[guard,fill=white] at (.38,6.16){Giao diện hiện Tổng kết. Bấm Xem kết cục mới mở màn hình kết thúc.};
+\draw[around,densely dashed] (.13,6.71)--(16.55,6.71);
+\node[guard,fill=white] at (.38,6.95){[Đạt ngày 1--4, kết cục bằng null]};
+
+\node[guard,fill=white] at (.38,7.57){Giao diện hiện Tổng kết. Người chơi chọn Cửa hàng, tùy chọn nâng cấp rồi Sang ngày mới.};
+\draw[message] (1.66,8.27) -- node[msg,fill=white]{\texttt{openShop()} rồi \texttt{nextDay()}} (5.0,8.27);
+\draw[response] (5.0,8.83) -- node[msg,fill=white]{Mốc sáng mới, hồi tối đa một Tim} (1.66,8.83);
+\draw[message] (1.66,9.57) -- node[msg,fill=white]{\texttt{startDay(next)} gọi \texttt{saveMorning(next)}} (15.02,9.57);
 \end{tikzpicture}

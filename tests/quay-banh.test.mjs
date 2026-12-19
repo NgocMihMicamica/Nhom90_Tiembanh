@@ -51,6 +51,9 @@ test("M05 • Decorator giữ cốt và độ chín, cộng giá, chặn phủ t
   assert.deepEqual([g.plate.base, g.plate.state, g.plate.price], ["sponge", "baked", 50]);
   assert.equal(g.decorate("cream"), false);
   assert.deepEqual(g.plate.toppings, ["cream", "strawberry"]);
+  assert.ok(g.decorate("sauce"));
+  assert.ok(g.decorate("sprinkles"));
+  assert.deepEqual(g.plate.toppings, ["cream", "strawberry", "sauce", "sprinkles"]);
 });
 
 test("M06 • Đơn so thành phần độc lập thứ tự và khách nhận 60% khi sai một món", () => {

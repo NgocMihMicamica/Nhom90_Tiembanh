@@ -3,7 +3,7 @@
 \subsection{Bản phát hành và môi trường kiểm tra}\label{sec:package}
 Tệp \code{release/TiemBanhGocPho.exe} dành cho Windows x64. Bộ khởi chạy Go nhúng toàn bộ thư mục dist bằng go:embed, mở máy chủ trên địa chỉ lặp cục bộ và khởi động trình duyệt mặc định. Các hình WebP, phông và mô-đun cùng được tải từ địa chỉ đó. Máy người chơi cần trình duyệt hiện đại. Trên hệ khác có thể phục vụ thư mục dist bằng Python 3.
 
-Phép kiểm tra đóng gói dùng một thư mục trống chỉ chứa EXE, mở bằng Microsoft Edge và thực hiện hướng dẫn, ghim khách, nướng, giao đơn, đọc Sổ ca, trở lại menu, mở cả hai ca mẫu và tuyến classic. Trang có chiều rộng 390 px được kiểm tra với nút Sổ ca thao tác được. Việc trở về menu sau hai ca mẫu khôi phục đúng chiến dịch chính ở ngày 1.
+Phép kiểm tra đóng gói dùng một thư mục trống chỉ chứa EXE, mở bằng Microsoft Edge và thực hiện hướng dẫn, ghim khách, nướng, giao đơn, đọc Sổ ca, trở lại menu, mở cả hai ca mẫu và tuyến classic. So sánh từng byte của 77 tệp được phục vụ từ EXE với thư mục dist cho kết quả trùng khớp. Trang có chiều rộng 390 px được kiểm tra với nút Sổ ca thao tác được. Việc trở về menu sau hai ca mẫu khôi phục đúng chiến dịch chính ở ngày 1.
 
 
 \subsection{Dữ liệu mẫu và cách chạy}\label{sec:fixtures}
@@ -14,11 +14,11 @@ npm test
 ./scripts/build-windows.ps1
 TiemBanhGocPho.exe -port 18767
 \end{lstlisting}
-Hai nhóm kiểm thử dùng trình chạy node:test. Kết quả quan sát gồm 20 ca đạt trên Node.js 24.22.1 tại bản sản phẩm \code{ed5cef2}. G10 đi qua cả năm ngày bằng các phương thức công khai của phiên.
+Hai nhóm kiểm thử dùng trình chạy node:test. Cả 35 ca đạt trên Node.js 24.22.1. Có 18 ca quầy bánh và 17 ca chiến dịch, gồm 20 ca cơ sở và 15 ca bổ sung. G10 đi qua cả năm ngày bằng các phương thức công khai của phiên.
 
 \clearpage
 
-\subsection{Mười ca kiểm thử quầy bánh}\label{sec:tests0}
+\subsection{Kiểm thử quầy bánh}\label{sec:tests0}
 \begin{table}[H]\centering
 \caption{Phần kiểm thử phụ trách bởi Minh}
 \label{tab:tests0}
@@ -37,9 +37,11 @@ M09 & Quầy đủ ba khách & Chặn nhận trùng, trả một chỗ đúng th
 M10 & Dữ liệu bếp sai & Từ chối cốt, công thức, cấp lò sai và bước thời gian âm.\\
 \bottomrule\end{tabularx}\end{table}
 
+MQ02--MQ09 bổ sung tám ca về ngưỡng tip, lò cấp 2/3, vốn cho cốt, thay topping, Cô Mai nhận sai cốt, giới hạn lượt sửa, đổi khách ghim và khách rời khi bánh còn trong lò.
+
 \clearpage
 
-\subsection{Mười ca kiểm thử chiến dịch}\label{sec:tests1}
+\subsection{Kiểm thử chiến dịch}\label{sec:tests1}
 \begin{table}[H]\centering
 \caption{Phần kiểm thử phụ trách bởi Giang}
 \label{tab:tests1}
@@ -58,10 +60,12 @@ G09 & Mở album và kết thúc lượt & Giữ bốn mã duy nhất và kỷ l
 G10 & Chơi trọn 5 ngày & Lưu từng buổi sáng, qua đủ năm ngày và mở Huyền thoại.\\
 \bottomrule\end{tabularx}\end{table}
 
+GC02--GC07 và GC09 bổ sung bảy ca về lỗi đọc/ghi, hồi Tim, mua trang trí, album, thưởng/phạt Tim trong Sổ ca và tách dữ liệu các ca mẫu. GC08 là thay đổi giao diện, GC10 ghi minh chứng chạy thật.
+
 \clearpage
 
 \subsection{Kịch bản trình diễn tại quầy}\label{sec:demo}
-Minh thực hiện toàn bộ demo ở slide 30. Với đơn Bác Hùng, Minh ghim khách, nướng bông lan trong 5 giây, phủ kem rồi giao. Sổ ca ghi 45 xu tiền thu. Trừ 5 xu vốn, lãi là 40 xu và ví còn 70 xu. Ở ca mẫu ngày 4, Minh giao bông lan với kem và dâu, quan sát Cô Mai ở lại, rồi làm chiếc mới thêm đủ kẹo cốm. Sổ ca ghi lần xin sửa và lần bán được 70 xu cùng 30 xu tip, đúng luồng SD2. Nếu thầy cô hỏi về đa hình, Minh mở ca mẫu ngày 5 để chỉ khoản tip lễ hội. Khi quay lại địa chỉ chính, nút Tiếp tục đọc mốc sáng của chiến dịch thật.
+Minh thực hiện toàn bộ demo ở slide 27. Với đơn Bác Hùng, Minh ghim khách, nướng bông lan trong 5 giây, phủ kem rồi giao. Sổ ca ghi 45 xu tiền thu. Trừ 5 xu vốn, lãi là 40 xu và ví còn 70 xu. Ở ca mẫu ngày 4, Minh giao bông lan với kem và dâu, quan sát Cô Mai ở lại, rồi làm chiếc mới thêm đủ kẹo cốm. Sổ ca ghi lần xin sửa 0 xu và lượt hoàn hảo 100 xu, gồm 70 xu tiền bánh và 30 xu tip, kèm mức thưởng một Tim, đúng luồng SD2. Nếu thầy cô hỏi về đa hình, Minh mở ca mẫu ngày 5 để chỉ khoản tip lễ hội. Khi quay lại địa chỉ chính, nút Tiếp tục đọc mốc sáng của chiến dịch thật.
 
 \begin{figure}[H]\centering\includegraphics[width=.94\linewidth]{Images/so-ca.png}\caption{Sổ ca thực tế sau đơn hướng dẫn của Bác Hùng}\label{fig:journal}\end{figure}
 

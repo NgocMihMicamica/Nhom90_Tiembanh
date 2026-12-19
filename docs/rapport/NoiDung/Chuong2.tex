@@ -78,11 +78,11 @@ Người chơi điều khiển tiệm. Khách, Mèo Bơ và đồng hồ là cá
 \clearpage
 
 \subsection{Đặc tả phân hệ quầy bánh}\label{sec:ucminh}
-\noindent\textbf{UC02. Làm bánh.} Có cốt đã mở và một lò trống. Chọn cốt, đặt vào lò, chờ chín, lấy ra đĩa rồi phủ từng topping. Đĩa bận giữ bánh trong lò. Bánh sống có thể nướng lại, topping trùng bị chặn.
+\noindent\textbf{UC02. Làm bánh.} Có cốt đã mở và một lò trống. Chọn cốt, đặt vào lò, chờ chín, lấy ra đĩa rồi phủ từng topping. Đĩa bận giữ bánh trong lò. Bánh sống có thể nướng lại. Bánh cháy có thể vứt hoặc giao và mất một Tim. Mỗi topping đã mở chỉ dùng một lần.
 
 \noindent\emph{Điểm vào và kiểm thử.} selectBase $\rightarrow$ useOven $\rightarrow$ Oven.tick $\rightarrow$ useOven $\rightarrow$ decorate. M02--M05.
 
-\noindent\textbf{UC03. Giao và chấm đơn.} Khách còn ở quầy và có bánh trên đĩa. Chọn Giao bánh. Khách đối chiếu công thức. Phiên ghi sổ, thu xu và giải phóng chỗ. Khách thường lệch một món nhận 60%. Cô Mai được sửa một lần khi đúng cốt và độ chín.
+\noindent\textbf{UC03. Giao và chấm đơn.} Khách còn ở quầy và có bánh trên đĩa. Chọn Giao bánh. Khách đối chiếu công thức. Phiên ghi sổ, thu xu và giải phóng chỗ. Khách thường, VIP và lễ hội nhận 60\% giá đơn nếu lệch một topping. Cô Mai được sửa một lần khi bánh chín đúng cốt và lệch ít nhất một topping.
 
 \noindent\emph{Điểm vào và kiểm thử.} serve $\rightarrow$ evaluate $\rightarrow$ differences $\rightarrow$ record $\rightarrow$ earn. M01, M06--M08.
 
@@ -106,7 +106,7 @@ Người chơi điều khiển tiệm. Khách, Mèo Bơ và đồng hồ là cá
 
 \noindent\emph{Điểm vào và kiểm thử.} tick/serve $\rightarrow$ \#maybeFinish $\rightarrow$ DaySummary $\rightarrow$ EndingEvaluator.\allowbreak evaluate. G05, G07--G10.
 
-\noindent\textbf{UC06. Tiếp tục hoặc thử lại.} Có bản đầu ngày hợp lệ hoặc vừa thua. Đọc tiến trình, kiểm tra dữ liệu rồi tạo lại lò, ví, Tim và thoại từ đầu ngày. JSON hỏng chỉ vô hiệu hóa nút tiếp tục. Bản lưu của ca mẫu dùng bộ nhớ riêng.
+\noindent\textbf{UC06. Tiếp tục hoặc thử lại.} Có bản đầu ngày hợp lệ hoặc vừa thua. Tiếp tục đọc và kiểm tra mốc đã lưu. Thử lại truyền trực tiếp mốc sáng trong RAM. Cả hai dựng lại lò, ví và Tim. Khi không có mốc hợp lệ, menu ẩn nút Tiếp tục. Ca mẫu dùng bộ nhớ riêng.
 
 \noindent\emph{Điểm vào và kiểm thử.} SaveSystem.progress $\rightarrow$ startDay $\rightarrow$ saveMorning $\rightarrow$ BakerySession. G01--G03, G09.
 
@@ -127,7 +127,7 @@ Người chơi điều khiển tiệm. Khách, Mèo Bơ và đồng hồ là cá
 R01 & Lấy cốt thu 5 xu nếu đủ. Ví 2 xu vẫn lấy được cốt và giữ 2. & DayLedger.chargeDough $\rightarrow$ Wallet.spend. M02\\
 R02 & Mỗi lò nhận đúng một bánh sống. Mốc chín/cháy cấp 1 là 5/9 giây, cấp 2 là 3,75/7,75 và cấp 3 là 2,75/7,75. & Oven.insert, Oven.tick. M03, M04\\
 R03 & Chỉ phủ topping đã mở, mỗi loại một lần trên bánh chín. & BakerySession.decorate $\rightarrow$ CakeDecorator. M05\\
-R04 & Đúng đơn nhận đủ giá. Lệch một topping nhận 60\% làm tròn. Sai cốt hoặc độ chín bị trừ một Tim. & Order.differences $\rightarrow$ Customer.evaluate. M06\\
+R04 & Khách thường, VIP và lễ hội nhận 60\% giá làm tròn khi lệch một topping. Sai cốt, sai độ chín hoặc lệch ít nhất hai topping mất một Tim. & Order.differences $\rightarrow$ Customer.evaluate. M06\\
 R05 & Cô Mai sửa topping một lần. Sửa đúng nhận tiền bánh, 30 xu tip và hồi một Tim. Sai tiếp mất một Tim. & CriticCustomer.evaluate $\rightarrow$ Reputation.change. M08\\
 \bottomrule\end{tabularx}\end{table}
 \begin{table}[H]\centering

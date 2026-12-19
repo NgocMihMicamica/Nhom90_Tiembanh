@@ -1,34 +1,34 @@
-\begin{tikzpicture}[x=1cm,y=-1cm,font=\scriptsize,
- box/.style={draw=black!65,fill=blue!4,text width=3.1cm,minimum height=1.15cm,inner sep=2.4pt,align=left},
+\begin{tikzpicture}[x=1.12cm,y=-.81cm,font=\fontsize{8.5pt}{10pt}\selectfont,
+ box/.style={draw=black!65,fill=blue!4,text width=3.45cm,minimum height=1.12cm,inner sep=2.4pt,align=left},
  edge/.style={line width=.55pt,draw=black!75}, inherits/.style={edge,-{Triangle[open,length=2mm]}}]
 \node[box] (BaseCake) at (0.0,0.0) {\textbf{\texttt{BaseCake}}\\\texttt{base, \#state}\\\texttt{startBaking()}};
 \node[box] (Oven) at (3.9,0.0) {\textbf{\texttt{Oven}}\\\texttt{\#cake, \#elapsed}\\\texttt{tick(seconds)}};
 \node[box] (BakerySession) at (7.8,0.0) {\textbf{\texttt{BakerySession}}\\\texttt{\#queue, \#ledger}\\\texttt{serve(id)}};
-\node[box] (DayLedger) at (11.7,0.0) {\textbf{\texttt{DayLedger}}\\\texttt{\#sales, \#tips}\\\texttt{record(result)}};
+\node[box] (DayLedger) at (11.7,0.0) {\textbf{\texttt{DayLedger}}\\\texttt{\#sales, \#tips}\\\texttt{chargeDough(wallet)}};
 \node[box] (CakeDecorator) at (0.0,2.15) {\textbf{\texttt{CakeDecorator}}\\\texttt{\#cake, \#topping}\\\texttt{get toppings}};
 \node[box] (DoughTray) at (3.9,2.15) {\textbf{\texttt{DoughTray}}\\\texttt{\#cake}\\\texttt{hold(cake)}};
-\node[box] (CustomerQueue) at (7.8,2.15) {\textbf{\texttt{CustomerQueue}}\\\texttt{\#slots}\\\texttt{admit(guest)}};
+\node[box] (CustomerQueue) at (7.8,2.15) {\textbf{\texttt{CustomerQueue}}\\\texttt{\#slots}\\\texttt{release(guest)}};
 \node[box] (CampaignProgress) at (11.7,2.15) {\textbf{\texttt{CampaignProgress}}\\\texttt{\#day, \#equipment}\\\texttt{nextMorning()}};
 \node[box] (ServingPlate) at (0.0,4.3) {\textbf{\texttt{ServingPlate}}\\\texttt{\#cake}\\\texttt{cover(cake)}};
 \node[box] (Order) at (3.9,4.3) {\textbf{\texttt{Order}}\\\texttt{base, toppings}\\\texttt{differences(cake)}};
 \node[box] (Customer) at (7.8,4.3) {\textbf{\texttt{Customer}}\\\texttt{id, \#patience}\\\texttt{evaluate(cake)}};
 \node[box] (Wallet) at (11.7,4.3) {\textbf{\texttt{Wallet}}\\\texttt{\#balance, \#revenue}\\\texttt{spend(amount)}};
-\node[box] (CriticCustomer) at (0.0,6.449999999999999) {\textbf{\texttt{CriticCustomer}}\\\texttt{\#usedRetry}\\\texttt{evaluate(cake)}};
-\node[box] (VIPCustomer) at (3.9,6.449999999999999) {\textbf{\texttt{VIPCustomer}}\\\texttt{order (kế thừa)}\\\texttt{tip()}};
-\node[box] (RegularCustomer) at (7.8,6.449999999999999) {\textbf{\texttt{RegularCustomer}}\\\texttt{order (kế thừa)}\\\texttt{evaluate(cake)*}};
-\node[box] (Reputation) at (11.7,6.449999999999999) {\textbf{\texttt{Reputation}}\\\texttt{\#hearts}\\\texttt{change(amount)}};
+\node[box] (CriticCustomer) at (0.0,6.45) {\textbf{\texttt{CriticCustomer}}\\\texttt{\#usedRetry}\\\texttt{evaluate(cake)}};
+\node[box] (VIPCustomer) at (3.9,6.45) {\textbf{\texttt{VIPCustomer}}\\\texttt{order (kế thừa)}\\\texttt{tip()}};
+\node[box] (RegularCustomer) at (7.8,6.45) {\textbf{\texttt{RegularCustomer}}\\\texttt{order (kế thừa)}\\\texttt{evaluate(cake)*}};
+\node[box] (Reputation) at (11.7,6.45) {\textbf{\texttt{Reputation}}\\\texttt{\#hearts}\\\texttt{change(amount)}};
 \node[box] (ServiceClock) at (0.0,8.6) {\textbf{\texttt{ServiceClock}}\\\texttt{\#left, \#elapsed}\\\texttt{advance(seconds)}};
 \node[box] (DaySummary) at (3.9,8.6) {\textbf{\texttt{DaySummary}}\\\texttt{net, passed, stars}\\\texttt{constructor(...)}};
 \node[box] (FestivalCustomer) at (7.8,8.6) {\textbf{\texttt{FestivalCustomer}}\\\texttt{kind (kế thừa)}\\\texttt{tip()}};
 \node[box] (EndingAlbum) at (11.7,8.6) {\textbf{\texttt{EndingAlbum}}\\\texttt{\#unlocked, \#highScore}\\\texttt{unlock(id, score)}};
 
-\draw[edge] (Oven.west)--(BaseCake.east);
-\draw[edge,Diamond-] (BakerySession.west)--(Oven.east);
+\draw[edge] (Oven.west)--node[above,font=\tiny]{0..1}(BaseCake.east);
+\draw[edge,Diamond-] (BakerySession.west)--node[above,font=\tiny]{1..2}(Oven.east);
 \draw[edge,Diamond-] (BakerySession.east)--(DayLedger.west);
 \draw[edge,Diamond-] (BakerySession.south)--(CustomerQueue.north);
-\draw[edge,-{Latex}] (CakeDecorator.north)--(BaseCake.south);
+\draw[edge,{Diamond[open]}-] (CakeDecorator.north)--(BaseCake.south);
 \draw[edge] (ServingPlate.north)--(CakeDecorator.south);
-\draw[edge,{Diamond[open]}-] (CustomerQueue.south)--(Customer.north);
+\draw[edge,{Diamond[open]}-] (CustomerQueue.south)--node[right,font=\tiny]{0..3}(Customer.north);
 \draw[edge,Diamond-] (Customer.west)--(Order.east);
 \draw[edge,Diamond-] (CampaignProgress.south)--(Wallet.north);
 \draw[inherits] (RegularCustomer.north)--(Customer.south);
@@ -40,4 +40,7 @@
 
 \draw[edge,Diamond-] ([xshift=-.58cm]CampaignProgress.south)--++(0,.18)--++(-1.37,0)|- (Reputation.west);
 \draw[edge,Diamond-] ([xshift=-.82cm]BakerySession.south)--++(0,.30)--++(-1.15,0)|-([yshift=.24cm]DoughTray.east);
+\draw[edge,Diamond-] ([xshift=-8pt]BakerySession.north)--++(0,-.30) -| ([xshift=-.42cm]BaseCake.west) |- (ServiceClock.west);
+\draw[edge,densely dashed,-{Stealth}] ([xshift=7pt]BakerySession.north)--++(0,-.49) -| ([xshift=-.64cm]BaseCake.west) |- ([yshift=-6pt]DaySummary.south) -- (DaySummary.south);
+\node[below=.16cm of EndingAlbum,align=center,font=\scriptsize] {SaveSystem tạo và lưu album};
 \end{tikzpicture}

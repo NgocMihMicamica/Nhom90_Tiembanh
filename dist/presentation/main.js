@@ -1,3 +1,5 @@
+import { RULES } from "../config/rules.js";
+import { CampaignProgress } from "../domain/campaign.js";
 import { MemoryStorage } from "../infrastructure/storage.js";
 import { ShiftJournal } from "../application/journal.js";
 import { BakerySession, freshProgress } from "../application/session.js";
@@ -17,21 +19,23 @@ const time = value => {
 };
 const guestNames = { regular: "Bác Hùng", vip: "Khách VIP", critic: "Cô Mai", festival: "Khách lễ hội" };
 const guestImages = { regular: "hung", vip: "vip", critic: "mai", festival: "hung" };
-const guestKinds = { regular: "Khách quen", vip: "Tip gấp đôi", critic: "Đơn đặc biệt", festival: "Tip thêm 5 xu" };
+const guestKinds = { regular: "Khách quen", vip: "Tip gấp đôi", critic: "Đơn đặc biệt", festival: `Tip thêm ${RULES.festivalTipBonus} xu` };
 const ovenStates = { empty: "Lò trống", baking: "Đang nướng", baked: "Đã chín · Lấy ra", burnt: "Bánh cháy" };
 const demoKey = new URLSearchParams(location.search).get("demo");
 let demoMorning = null;
-if (["critic", "festival"].includes(demoKey)) {
+const isDemo = ["critic", "festival"].includes(demoKey);
+if (isDemo) {
   try {
     const response = await fetch(new URL("../config/mornings.json", import.meta.url));
     if (!response.ok) throw new Error("Ca mẫu chưa tải được");
     const mornings = await response.json();
+    if (!CampaignProgress.valid(mornings[demoKey])) throw new Error("Mốc ca mẫu không hợp lệ");
     demoMorning = mornings[demoKey];
   } catch {
-    document.querySelector(".intro").textContent = "Ca mẫu chưa tải được. Bạn có thể bắt đầu chiến dịch từ ngày 1.";
+    document.querySelector(".intro").textContent = "Ca mẫu chưa tải được. Bạn có thể thử ngày 1 trong bộ nhớ riêng của ca mẫu.";
   }
 }
-const store = demoMorning ? new SaveSystem(new MemoryStorage()) : new SaveSystem();
+const store = isDemo ? new SaveSystem(new MemoryStorage()) : new SaveSystem();
 const audio = new BakeryAudio(store.sound);
 
 let session = null;
@@ -233,7 +237,7 @@ function renderBases() {
       ${img(`${id}-raw`)}<span>${base.name}</span><small>${available ? `Giá bánh ${base.price}` : `Ngày ${base.day}`}</small>
     </button>`;
   }).join("");
-  $("bases").innerHTML = `${stationTitle("1", "Khay cốt bánh", session.money >= 5 ? "Vốn 5 xu/cốt" : "Miễn vốn")}
+  $("bases").innerHTML = `${stationTitle("1", "Khay cốt bánh", session.money >= RULES.doughCost ? `Vốn ${RULES.doughCost} xu/cốt` : "Miễn vốn")}
     <div class="base-items">${items}</div>
     <div class="held${session.dough ? " filled" : ""}">${session.dough ? img(`${session.dough.base}-raw`) : '<span class="held-icon" aria-hidden="true">◌</span>'}
     <span>${session.dough ? `Đang cầm ${BASES[session.dough.base].name}. Bấm lò trống.` : "Chọn một cốt để bắt đầu."}</span></div>`;
@@ -395,10 +399,10 @@ function showGallery() {
 function showJournal() {
   if (!journal || !session?.playable) return;
   const labels = { perfect: "Hoàn hảo", partial: "Lệch một topping", failed: "Khách từ chối", retry: "Chờ làm lại", timeout: "Hết kiên nhẫn" };
-    const rows = journal.entries.slice().reverse().map(entry => {
+  const rows = journal.entries.slice().reverse().map(entry => {
     const delta = entry.hearts ?? 0;
-    const hearts = delta ? ` (${delta > 0 ? "+" : ""}${delta} Tim)` : "";
-    return `<li><div><strong>${guestNames[entry.guest]}</strong><span>${labels[entry.grade]}${hearts}</span></div><b>+${coin(entry.income)}</b></li>`;
+    const heartLabel = delta ? ` (${delta > 0 ? "+" : ""}${delta} Tim)` : "";
+    return `<li><div><strong>${guestNames[entry.guest]}</strong><span>${labels[entry.grade]}${heartLabel}</span></div><b>+${coin(entry.income)}</b></li>`;
   }).join("");
   showDialog("journal", `<div class="dialog-body">${heading("Sổ ca", `Ngày ${session.day} · Lãi ${coin(session.net)}`)}
     ${rows ? `<ol class="shift-log">${rows}</ol>` : "<p>Đơn đã giao và lượt khách rời quầy sẽ xuất hiện ở đây.</p>"}

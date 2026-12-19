@@ -7,13 +7,12 @@ python -m http.server 8767 --bind 127.0.0.1 --directory dist
 Ở cùng địa chỉ mở trang, thêm \code{/?demo=critic} hoặc \code{/?demo=festival} để vào ca mẫu. Muốn biên dịch lại báo cáo, đặt thư mục làm việc ở \code{docs/rapport} rồi biên dịch \code{main.tex} bằng Tectonic hoặc dùng pdfLaTeX và BibTeX.
 
 \subsection*{B. Kiểm tra lịch sử và tiêu chí làm việc nhóm}
-Hai nhánh chức năng đã được hợp nhất. Tại mốc \code{516fe0a}, lịch sử ghi 18 commit của Codex và 7 của Sites. Lỗi đọc/ghi đi qua \code{SaveSystem}, còn thông số trò chơi nằm trong \code{dist/config}. Phần minh chứng 10 commit của từng sinh viên đang chờ bổ sung.
+Tại mốc \code{63f07c9}, nhánh main chứa 10 commit có thay đổi tệp của NgocMihMicamica (MQ01--MQ10) và 10 của giang1804ct-sudo (GC01--GC10). \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/pull/1}{PR 1} tích hợp MQ01--MQ09; MQ10 vào main trong lần hợp nhất kế tiếp. \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/pull/2}{PR 2} tích hợp cả mười commit của Giang. Thẻ \textit{Theo dõi mục 19} liên kết từng SHA. Tệp \code{docs/minh-chung/quay-banh.md} ghi rõ Codex hỗ trợ Minh chạy minh chứng MQ10. Lỗi đọc/ghi đi qua SaveSystem; luật và dữ liệu mẫu nằm ở dist/config.
 
-Minh thực hiện MQ01--MQ10 về quầy bánh. Giang thực hiện GC01--GC10 về chiến dịch và lưu trữ. Mỗi người làm trên nhánh riêng với tài khoản GitHub và email của mình, rồi mở pull request vào main. Hướng dẫn và điều kiện nghiệm thu từng việc nằm trong \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/blob/main/docs/Phan-cong-va-Git.md}{\textit{Phân công và minh chứng Git}}. Sau khi hợp nhất, dùng hai username thật theo thứ tự Minh, Giang và dán liên kết vào thẻ \textit{Theo dõi mục 19}.
 \begin{lstlisting}
 git fetch origin main
-node scripts/kiem-tra-muc19.mjs TEN_GITHUB_MINH TEN_GITHUB_GIANG
+node scripts/kiem-tra-muc19.mjs NgocMihMicamica giang1804ct-sudo
 \end{lstlisting}
 
 \subsection*{C. Tìm minh chứng theo tiêu chí}
-Bảng tính \code{docs/Checklist-Nhom-90.xlsx} ghi số trang nội dung đã in, ca thử, sơ đồ và đường dẫn mã cho cả 20 tiêu chí. Cột điểm để giảng viên đánh giá. Kịch bản Word ghi lời từng slide. Giang nói slide 1--14. Minh tiếp lời ở slide 15, demo ở slide 30 và kết bài ở slide 32.
+Bảng tính \code{docs/Checklist-Nhom-90.xlsx} ghi số trang nội dung đã in, ca thử, sơ đồ và đường dẫn mã cho cả 20 tiêu chí. Cột điểm để giảng viên đánh giá. Kịch bản Word ghi lời từng slide. Giang nói slide 1--14. Minh tiếp lời ở slide 15, demo ở slide 27 và kết bài ở slide 28.

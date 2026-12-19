@@ -9,8 +9,8 @@ export class DaySummary {
     this.net = stats.sales + stats.tips - stats.costs;
     this.passed = this.net >= goal && hearts > 0;
     const earnsThreeStars = this.net >= goal * RULES.threeStarProfitFactor
-  && hearts >= RULES.threeStarMinHearts;
-this.stars = !this.passed ? 1 : earnsThreeStars ? 3 : 2;
+      && hearts >= RULES.threeStarMinHearts;
+    this.stars = !this.passed ? 1 : earnsThreeStars ? 3 : 2;
     Object.freeze(this);
   }
 }

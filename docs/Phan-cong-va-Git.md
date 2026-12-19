@@ -1,101 +1,54 @@
-# Mục 19 · Phân công và minh chứng Git của Nhóm 90
+# Mục 19 · Phân công và minh chứng Git
 
-Thầy yêu cầu xử lý ngoại lệ thống nhất, tách cấu hình và quản lý mã bằng Git có phân nhánh với ít nhất 20 commit chia đều. Nhóm có thể chỉ trực tiếp cách xử lý lỗi đọc/ghi trong [SaveSystem](../dist/infrastructure/saves.js), các thông số trong [rules.js](../dist/config/rules.js) và dữ liệu ca mẫu trong [mornings.json](../dist/config/mornings.json). Hai nhánh chức năng đã có trong [lịch sử Git](https://github.com/NgocMihMicamica/Ti-m-Goblin/network).
+Hai nhánh cá nhân đã tích hợp vào `main`. Tại mốc [63f07c9](https://github.com/NgocMihMicamica/Ti-m-Goblin/tree/63f07c9b72ceeebee9c3759f409e89ebacf320cd), mỗi tài khoản có 10 commit có thay đổi tệp. Bảng dưới dẫn đến chính thay đổi và tác giả GitHub của từng việc. Hai nhánh triển khai ban đầu là `feature/quay-banh` và `feature/chien-dich`.
 
-Tại [mốc đối chiếu 516fe0a](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/516fe0a2c761c18df3dc20b474e662ab931c53aa), cả 25 commit mang tên Codex (18) hoặc Sites (7). Mục 19 đang chờ minh chứng cá nhân. Mỗi bạn tự làm 10 việc dưới đây trên tài khoản của mình. Mở thẻ **Theo dõi mục 19** trong [checklist](Checklist-Nhom-90.xlsx) để ghi link từng commit sau khi hợp nhất.
-
-**Lúc bảo vệ**, Giang nói slide 1–14, Minh nói slide 15–32, thực hiện demo và kết bài. Phần chuyên môn của Minh gồm UC02, UC03, UC04, UC07, SD1–SD2 và các ca M01–M10. Giang phụ trách UC01, UC05, UC06, UC08, SD3–SD4 và các ca G01–G10. MQ và GC dưới đây là mã công việc bổ sung. Mỗi dòng có kết quả riêng để hai bạn có thể review cho nhau.
-
-## Đặng Ngọc Minh · 202418947 · Quầy bánh
-
-| Mã | Thay đổi cần tự thực hiện | Tệp chính | Kiểm tra trước khi commit |
-| --- | --- | --- | --- |
-| MQ01 | Quy đổi tip lễ hội qua cấu hình | `dist/config/rules.js`, `dist/domain/customers.js` | Đưa khoản cộng 5 xu vào RULES. M07 vẫn cho 10/20/15 xu với ba loại khách. |
-| MQ02 | Kiểm tra ngưỡng kiên nhẫn khi tính tip | `tests/quay-banh.test.mjs` | Thử đúng và ngay trên 50%, 75% của khách thường. Đúng 50% được 0 xu, đúng 75% được 5 xu, trên 75% được 10 xu. |
-| MQ03 | Kiểm tra mốc nướng ở lò cấp 2 và 3 | `tests/quay-banh.test.mjs` | Với từng cấp, kiểm ngay trước lúc chín, đúng lúc chín và lúc cháy. Đọc thời gian từ cấu hình, chỉ rõ cấp nào sai nếu phép thử hỏng. |
-| MQ04 | Ngăn mất vốn khi lấy hai cốt liên tiếp | `tests/quay-banh.test.mjs` | Gọi selectBase hai lần trước khi đưa cốt vào lò. Kiểm lần hai trả false, ví và chi phí chỉ giảm/tăng một lần, cốt đầu vẫn ở khay. |
-| MQ05 | Kiểm tra thay một topping bằng món khác | `tests/quay-banh.test.mjs` | Giao bánh chín đúng cốt, thiếu một món và thừa một món thay thế. Kiểm differences bằng 1 và món bán với 60% giá đơn, không tip. |
-| MQ06 | Kiểm tra Cô Mai nhận bánh sai cốt | `tests/quay-banh.test.mjs` | Dùng ca mẫu ngày 4. Giao bánh chín sai cốt ngay lần đầu. Khách rời quầy, mất một Tim, không có sự kiện retry hay tiền bán. |
-| MQ07 | Kiểm tra giới hạn thời gian làm lại | `tests/quay-banh.test.mjs` | Cho Cô Mai chờ ngắn rồi chờ lâu trong hai lượt độc lập. Kiểm lần xin sửa cộng tối đa 10 giây và thời gian còn lại không vượt mức ban đầu. |
-| MQ08 | Giữ đúng đơn khi hai khách cùng đứng quầy | `tests/quay-banh.test.mjs` | Ghim A rồi B, giao theo đúng id của B. A còn tại ô cũ và việc ghim lại id của B vừa rời quầy trả false. |
-| MQ09 | Kiểm tra xử lý khi khách rời lúc bánh còn trong lò | `tests/quay-banh.test.mjs` | Để khách hết kiên nhẫn khi lò còn bánh. Xác nhận lò vẫn giữ đúng chiếc bánh đó, ví không nhận doanh thu và id đã rời không nhận giao. |
-| MQ10 | Ghi lại lần chạy đơn Cô Mai trên quầy thật | `docs/minh-chung/quay-banh.md` | Tự chạy ngày 4 trên bản web, ghi môi trường và các bước, chụp Sổ ca sau hai lượt giao, đối chiếu kết quả 0 và 100 xu với SD2. |
-
-## Đặng Thị Hương Giang · 202418889 · Chiến dịch và lưu trữ
-
-| Mã | Thay đổi cần tự thực hiện | Tệp chính | Kiểm tra trước khi commit |
-| --- | --- | --- | --- |
-| GC01 | Tách ngưỡng nhận ba sao ra cấu hình | `dist/config/rules.js`, `dist/domain/results.js` | Đưa hệ số 1,3 và yêu cầu 4 Tim của ba sao vào cấu hình. So mức sao trước và sau ở ngay hai phía của ngưỡng. |
-| GC02 | Kiểm tra bản lưu khi thao tác đọc báo lỗi | `tests/chien-dich.test.mjs` | Giả lập getItem ném lỗi sau một lần đọc thành công và ở một phiên mới chưa có dữ liệu tạm. Kiểm trả mốc cũ hoặc null tương ứng. |
-| GC03 | Kiểm tra ghi lại sau khi bộ nhớ hết đầy | `tests/chien-dich.test.mjs` | Cho lần ghi đầu báo lỗi, lần sau thành công. Một SaveSystem mới dùng cùng nơi lưu phải đọc được mốc vừa ghi thành công. |
-| GC04 | Kiểm tra ngày mới hồi Tim có giới hạn | `tests/chien-dich.test.mjs` | Dựng hai mốc bắt đầu với 3 và 5 Tim. Kiểm nextMorning lần lượt cho 4 và 5 Tim, giữ nguyên tổng thu. |
-| GC05 | Kiểm tra mua trang trí khi thiếu và vừa đủ xu | `tests/chien-dich.test.mjs` | Thiếu một xu thì ví giữ nguyên. Đủ đúng giá thì mua một lần, lần mua lặp bị chặn và sáng hôm sau còn trang trí. |
-| GC06 | Kiểm tra album đã lưu có mã lạ hoặc lặp | `tests/chien-dich.test.mjs` | Nạp JSON album cũ với hai mã trùng và một mã lạ. Kiểm chỉ còn các mã hợp lệ duy nhất và kỷ lục đã lưu vẫn đọc được. |
-| GC07 | Ghi biến động Tim cho lượt giao trong Sổ ca | `dist/application/journal.js`, `tests/chien-dich.test.mjs` | Lưu mức Tim do kết quả chấm đơn quy định cho sự kiện served. Kiểm ít nhất một đơn phạt, một đơn thưởng và cập nhật kiểm tra bản ghi Bác Hùng. |
-| GC08 | Hiện mức thưởng hoặc phạt Tim trong Sổ ca | `dist/presentation/main.js` | Dùng dữ liệu từ việc trước, thêm nhãn thưởng/phạt cho đơn có thay đổi. Tự thử Cô Mai trên màn rộng và màn hẹp, đối chiếu số tiền vẫn đúng. |
-| GC09 | Kiểm tra tách dữ liệu của hai ca mẫu | `tests/chien-dich.test.mjs` | Tạo nơi lưu riêng cho ca thật và hai ca mẫu. Ghi ngày và mở album ở một ca, đọc hai ca còn lại để xác nhận chúng độc lập. |
-| GC10 | Ghi lại lần khôi phục và đối chiếu với SD4 | `docs/minh-chung/luu-tru.md` | Tự mở và tải lại lượt chính, sau đó mở ca mẫu riêng. Ghi trình duyệt và địa chỉ đã dùng, chụp ví và lò trước/sau, chỉ đường gọi đọc dữ liệu trong SD4. |
-
-## Bắt đầu trên tài khoản của từng người
-
-1. Chủ repo mở **Settings → Collaborators**, mời tài khoản còn lại và người được mời chấp nhận. Mỗi bạn dùng máy hoặc tài khoản người dùng hệ điều hành riêng khi thao tác. Cần Git, Node.js 22 trở lên và GitHub CLI (`gh`) cho các lệnh bên dưới.
-2. Trên trình duyệt của chính mình, vào **GitHub → Settings → Emails**. Sao chép địa chỉ noreply GitHub hiển thị hoặc dùng một địa chỉ đã xác minh trên tài khoản ấy. GitHub dùng email tác giả trên commit để liên kết nó với hồ sơ. [Hướng dẫn email commit của GitHub](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
-3. Mỗi bạn chạy các lệnh PowerShell dưới đây trong một thư mục làm việc riêng. Khi đăng nhập qua trình duyệt, chọn tài khoản của chính mình. Nếu GitHub CLI đã lưu nhiều tài khoản, dùng `gh auth switch --hostname github.com --user TEN_GITHUB_CUA_BAN` rồi kiểm tra lại dòng in tên tài khoản. [Đăng nhập bằng GitHub CLI](https://cli.github.com/manual/gh_auth_login) · [Cấu hình Git dùng đăng nhập này](https://cli.github.com/manual/gh_auth_setup-git)
-
-```powershell
-gh auth login --hostname github.com --git-protocol https --web
-gh auth setup-git
-gh api user --jq .login
-git clone https://github.com/NgocMihMicamica/Ti-m-Goblin.git
-cd Ti-m-Goblin
-git config --local user.name (Read-Host "Nhập họ tên của chính bạn")
-git config --local user.email (Read-Host "Dán email GitHub của chính bạn")
-git var GIT_AUTHOR_IDENT
-```
-
-Đối chiếu tên tài khoản in bởi `gh api user` và email in bởi `git var GIT_AUTHOR_IDENT`. Người đăng nhập để đẩy mã và tác giả ghi trong commit là hai thông tin cấu hình riêng. Nếu đã có bản clone cá nhân, vào thư mục đó và chạy `git switch main`, `git pull --ff-only origin main` trước khi tách nhánh.
-
-| Người thực hiện | Lệnh tạo nhánh từ main đã cập nhật | Phần việc |
+| Thành viên | Nội dung phụ trách | Nhánh và cách tích hợp |
 | --- | --- | --- |
-| Minh | `git switch -c minh/quay-banh-muc19` | MQ01–MQ10 |
-| Giang | `git switch -c giang/chien-dich-muc19` | GC01–GC10 |
+| Đặng Ngọc Minh · 202418947 · [NgocMihMicamica](https://github.com/NgocMihMicamica) | Quầy bánh, UC02/03/04/07, SD1–2, Decorator và M01–M10 | [PR #1](https://github.com/NgocMihMicamica/Ti-m-Goblin/pull/1) từ `minh/quay-banh-muc19` gồm MQ01–MQ09. MQ10 được hợp nhất sau ở [63f07c9](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/63f07c9b72ceeebee9c3759f409e89ebacf320cd). |
+| Đặng Thị Hương Giang · 202418889 · [giang1804ct-sudo](https://github.com/giang1804ct-sudo) | Tiến trình, lưu trữ, UC01/05/06/08, SD3–4, Observer, Adapter và G01–G10 | [PR #2](https://github.com/NgocMihMicamica/Ti-m-Goblin/pull/2) từ `giang/chien-dich-muc19` gồm GC01–GC10. |
 
-## Tạo một commit cho mỗi việc đã làm xong
+Giang nói slide 1–14. Minh nói slide 15–28 và thực hiện demo ở slide 27. Xem [PowerPoint](Thuyet-trinh-Nhom-90.pptx), [kịch bản bảo vệ](Kich-ban-va-van-dap.docx) và thẻ **Theo dõi mục 19** trong [checklist](Checklist-Nhom-90.xlsx).
 
-1. Chọn dòng tiếp theo của mình. Tự sửa các tệp trong dòng đó và đối chiếu điều kiện ở cột cuối. Với việc thử trực tiếp, ghi lại kết quả quan sát được trên máy mình. GC08 sử dụng trường dữ liệu Giang vừa thêm ở GC07.
-2. Chạy `npm test`, đọc kết quả rồi xem `git status --short` và `git diff`. Chỉ thêm các tệp của việc vừa hoàn thành. Hai ví dụ dưới áp dụng cho **lần đầu** sau khi đã thực hiện MQ01 hoặc GC01.
+## Minh · 10 commit
 
-**Minh · MQ01**
+| Mã | Thay đổi đã tích hợp | Commit trên main |
+| --- | --- | --- |
+| MQ01 | Đưa tip thưởng lễ hội vào cấu hình | [10ab920f](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/10ab920fe7c1aeb8610a9767543b85778812ff5c) |
+| MQ02 | Kiểm tra tip tại ngưỡng kiên nhẫn | [026a7a92](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/026a7a9221e80f15624294f137a63dd36735117f) |
+| MQ03 | Kiểm tra mốc chín và cháy ở lò cấp 2 và 3 | [fd0d5a95](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/fd0d5a95d050220779484c2eedf8439cce65fa68) |
+| MQ04 | Kiểm tra lấy cốt hai lần chỉ trừ vốn một lần | [884c4f45](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/884c4f45c97fce70f14fd5b989da0ba919b8b0fa) |
+| MQ05 | Kiểm tra giao bánh thay sai một topping | [beaf368e](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/beaf368ecc1e91d2bac1db2279b78ef11b50dfe8) |
+| MQ06 | Kiểm tra Cô Mai nhận sai cốt lần đầu | [e9f5d82e](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/e9f5d82ee73c74a701de2fa568d98d7107301b66) |
+| MQ07 | Kiểm tra giới hạn thời gian làm lại | [85fa9ff4](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/85fa9ff43c4c19ce1ae89ebef6c213c777fec163) |
+| MQ08 | Kiểm tra giao đúng khách sau khi đổi ghim | [64484c86](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/64484c8672f8a2baba3b44bae62fe93c1b3ac582) |
+| MQ09 | Kiểm tra bánh trong lò khi khách rời quầy | [54332745](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/54332745227d6c10dc8bd967902cbe82fe218260) |
+| MQ10 | Ghi minh chứng hai lượt giao bánh cho Cô Mai | [f838d41f](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/f838d41fc11f286dcb21081d1f12e2cdbab308c6) |
 
-```powershell
-git add -- dist/config/rules.js dist/domain/customers.js
-git diff --cached
-git commit -m "MQ01 Dùng cấu hình cho tip khách lễ hội"
-git push -u origin minh/quay-banh-muc19
-```
+## Giang · 10 commit
 
-**Giang · GC01**
+| Mã | Thay đổi đã tích hợp | Commit trên main |
+| --- | --- | --- |
+| GC01 | Đưa điều kiện đạt ba sao vào cấu hình | [863b2c85](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/863b2c85d97f85e613eef6be7f2bab5be50f47bf) |
+| GC02 | Kiểm tra khôi phục bản lưu khi đọc lỗi | [09ae7f46](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/09ae7f465c3d15d0e1023a3fbf52407dd323498a) |
+| GC03 | Ghi lại tiến trình sau lỗi đầy bộ nhớ | [98c8f30f](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/98c8f30f65d6632c14336d17af5b55fab3adb614) |
+| GC04 | Kiểm tra hồi Tim khi sang ngày | [e0300e84](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/e0300e8466ab3ff507609ecebe14cd8ebfcfd5e9) |
+| GC05 | Kiểm tra mua trang trí khi thiếu và vừa đủ xu | [f26f3397](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/f26f339705a228ce91dc7befc8e3d3b178cc0689) |
+| GC06 | Đọc album có mã trùng hoặc mã lạ | [57e33618](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/57e3361830ded86c2a9415dec062ce4e623189f3) |
+| GC07 | Ghi mức thưởng phạt Tim vào Sổ ca | [72a978c7](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/72a978c7e10407f9d5e78fa677a05568a7804052) |
+| GC08 | Hiện Tim thưởng phạt trên từng đơn | [38c2cdf5](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/38c2cdf5252adcad88f07c0535fbb4e47c94fa5d) |
+| GC09 | Kiểm tra ca chính và hai ca mẫu lưu độc lập | [1df5a0a1](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/1df5a0a1ce4f5b19716abc8c2c9a244b020aa06a) |
+| GC10 | Ghi minh chứng khôi phục đầu ngày theo SD4 | [acb29f8b](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/acb29f8b1bd44e5f47cbb238286f5fbcc8ceedf7) |
 
-```powershell
-git add -- dist/config/rules.js dist/domain/results.js
-git diff --cached
-git commit -m "GC01 Tách ngưỡng nhận ba sao ra cấu hình"
-git push -u origin giang/chien-dich-muc19
-```
+## Đối chiếu độc lập
 
-3. Sau commit đầu, mở tab **Commits** của nhánh trên GitHub, bấm tên tác giả và kiểm tra đã mở đúng hồ sơ của mình. Với chín việc tiếp theo, lặp bước sửa, kiểm tra, `git add -- <đường-dẫn>`, `git diff --cached`, `git commit -m "<mã việc> <thay đổi thực tế>"` rồi `git push`. Một thay đổi gồm mã và phép thử tương ứng có thể nằm chung trong một commit.
-4. Mở một pull request (PR) từ nhánh cá nhân vào `main` sau lần push đầu. Các lần push sau xuất hiện trong chính PR ấy. Ghi cách chạy bộ thử và phần việc trong mô tả, nhờ bạn còn lại xem các thay đổi. Nếu Git báo xung đột ở `rules.js`, trên nhánh cá nhân chạy `git fetch origin`, `git merge origin/main`, kết hợp cả hai thay đổi, chạy lại kiểm thử, hoàn tất merge và push. Commit hợp nhất chỉ phục vụ tích hợp.
-5. Khi cả 10 việc trong PR đã được review và bộ thử đạt, chọn **Create a merge commit → Confirm merge**. Cách này giữ từng SHA của nhánh trên `main`. Nếu nút này bị tắt, chủ repo có thể bật **Allow merge commits** trong **Settings → General → Pull Requests**. [Các cách hợp nhất PR của GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges)
-
-## Kiểm đủ 10 + 10 trước khi nộp
-
-Sau khi **cả hai PR đã vào main**, từ thư mục repo chạy lệnh sau. Thay hai tên mẫu bằng **username GitHub** của Minh và Giang, theo đúng thứ tự.
+Từ thư mục gốc của bản clone đầy đủ, chạy bằng Node.js 22 trở lên.
 
 ```powershell
 git fetch origin main
-node scripts/kiem-tra-muc19.mjs TEN_GITHUB_MINH TEN_GITHUB_GIANG
+node scripts/kiem-tra-muc19.mjs NgocMihMicamica giang1804ct-sudo
+npm test
 ```
 
-Lệnh in từng SHA, tiêu đề và link cho từng tài khoản. Nó dùng SHA hiện tại của `main` trên GitHub, chỉ tính các commit sau mốc 516fe0a có thay đổi tệp và có tác giả được GitHub gắn đúng tài khoản. Commit hợp nhất được loại khỏi phép đếm. Nếu gặp giới hạn lượt gọi API, có thể chờ rồi chạy lại. [GitHub REST API cho commit](https://docs.github.com/en/rest/commits/commits#list-commits)
+Bộ kiểm tra Git đọc commit của nhánh chính qua GitHub, đối chiếu tài khoản gắn với tác giả và loại commit hợp nhất khỏi phép đếm. Bảng thống kê gồm 10 MQ và 10 GC. Bằng chứng chạy thật gồm [hai lần giao cho Cô Mai](minh-chung/quay-banh.md) và [trước/sau khi khôi phục đầu ngày](minh-chung/luu-tru.md). MQ10 ghi rõ Codex chạy phần demo giúp Minh. Các commit tích hợp hồ sơ của Codex và lịch sử Sites được giữ riêng.
 
-Trong checklist, dán 10 URL của Minh và 10 URL của Giang theo mã công việc, điền username và URL của hai PR, rồi mở thử các liên kết. Bộ đếm Excel cho biết bao nhiêu dòng đã điền. Hai bạn đối chiếu tác giả, nội dung thay đổi, SHA trên `main` và kết quả bộ kiểm tra trước khi cập nhật trạng thái ở **Nhóm 02 người → mục 19**. Nếu một tài khoản còn thiếu, hoàn thành phần việc tương ứng bằng chính tài khoản đó rồi kiểm lại.
+Bản lưu đi qua [SaveSystem](../dist/infrastructure/saves.js). Luật chung nằm trong [rules.js](../dist/config/rules.js), kịch bản ở [story.js](../dist/config/story.js) và ca mẫu ở [mornings.json](../dist/config/mornings.json). 35 phép thử gồm 20 ca cơ sở và 15 ca bổ sung.
