@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { BaseCake, CakeDecorator, Order, Oven } from "../dist/domain/kitchen.js";
 import { DayLedger, Wallet } from "../dist/domain/campaign.js";
-import { FestivalCustomer, RegularCustomer, VIPCustomer } from "../dist/domain/customers.js";
+import { CriticCustomer, FestivalCustomer, RegularCustomer, VIPCustomer } from "../dist/domain/customers.js";
 import { CustomerQueue } from "../dist/domain/stations.js";
 import { advance, bake, openDay } from "./support.mjs";
 
@@ -159,4 +159,17 @@ test("MQ06 • Kiểm tra Cô Mai nhận sai cốt lần đầu", () => {
   assert.equal(game.hearts, hearts - 1);
   assert.equal(game.stats.sales, 0);
   assert.equal(events.includes("retry"), false);
+});
+
+test("MQ07 • Kiểm tra giới hạn thời gian làm lại", () => {
+  for (const wait of [2, 15]) {
+    const mai = new CriticCustomer({ id: 1, slot: 0, order: new Order("sponge", ["cream"]) });
+    const cake = new BaseCake("sponge");
+    cake.startBaking();
+    cake.finishBaking();
+    mai.tick(wait);
+    const before = mai.patience;
+    assert.equal(mai.evaluate(cake).grade, "retry");
+    assert.equal(mai.patience, Math.min(mai.limit, before + 10));
+  }
 });
