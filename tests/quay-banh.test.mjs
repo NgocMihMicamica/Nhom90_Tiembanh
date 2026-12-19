@@ -173,3 +173,15 @@ test("MQ07 • Kiểm tra giới hạn thời gian làm lại", () => {
     assert.equal(mai.patience, Math.min(mai.limit, before + 10));
   }
 });
+
+test("MQ08 • Kiểm tra giao đúng khách sau khi đổi ghim", () => {
+  const game = openDay("critic");
+  advance(game, 16);
+  const [a, b] = game.guests.filter(Boolean);
+  assert.ok(game.pin(a.id));
+  assert.ok(game.pin(b.id));
+  bake(game, b.order.base, b.order.toppings);
+  assert.ok(game.serve(b.id));
+  assert.equal(game.guests[a.slot], a);
+  assert.equal(game.pin(b.id), false);
+});
