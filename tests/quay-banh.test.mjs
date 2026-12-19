@@ -145,3 +145,18 @@ test("MQ05 • Kiểm tra giao bánh thay sai một topping", () => {
     grade: "partial", sale: Math.round(order.price * 0.6), tip: 0, hearts: 0
   });
 });
+
+test("MQ06 • Kiểm tra Cô Mai nhận sai cốt lần đầu", () => {
+  const game = openDay("critic");
+  advance(game, 16);
+  const mai = game.guests.find(g => g?.kind === "critic");
+  const events = [];
+  game.subscribe(name => events.push(name));
+  bake(game, "matcha", mai.order.toppings);
+  const hearts = game.hearts;
+  assert.ok(game.serve(mai.id));
+  assert.equal(game.guests.includes(mai), false);
+  assert.equal(game.hearts, hearts - 1);
+  assert.equal(game.stats.sales, 0);
+  assert.equal(events.includes("retry"), false);
+});
