@@ -68,5 +68,5 @@ export class FestivalCustomer extends RegularCustomer {
     super(data);
     this.kind = "festival";
   }
-  tip() { return super.tip() + 5; }
+  tip() { return super.tip() + RULES.festivalTipBonus; }
 }
