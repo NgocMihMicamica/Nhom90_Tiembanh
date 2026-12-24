@@ -52,8 +52,7 @@ Giao diện gọi lớp điều khiển rồi lớp nghiệp vụ. Giao diện s
 ## Hồ sơ bảo vệ
 
 - [Báo cáo PDF](docs/Bao-cao-Nhom-90.pdf) và [nguồn LaTeX HUST](docs/rapport/main.tex).
-- [PowerPoint](docs/Thuyet-trinh-Nhom-90.pptx) và [kịch bản demo, câu hỏi vấn đáp](docs/Kich-ban-va-van-dap.docx).
-- [Checklist của Nhóm 90 và bảng minh chứng](docs/Checklist-Nhom-90.xlsx).
+- [PowerPoint](docs/Thuyet-trinh-Nhom-90.pptx) 
 - [Mục 19 · 20 commit cá nhân và cách kiểm tra](docs/Phan-cong-va-Git.md).
 
 | Thành viên | Trình bày | Phần chuyên môn |
