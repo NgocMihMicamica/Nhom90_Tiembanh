@@ -1,0 +1,61 @@
+\subsection{Thứ tự cập nhật và chủ thể giữ dữ liệu}\label{sec:interaction-contract}
+SD1 đến SD4 mô tả các lời gọi đồng bộ. Mũi tên liền là lời gọi hoặc thông báo. Mũi tên nét đứt chỉ dữ liệu trả về. Đường sinh diễn tả đối tượng tham gia theo thời gian. Một ô \code{alt} chọn nhánh theo điều kiện ghi ngay trong khung. Các thông báo như \code{served} mang dữ liệu nghiệp vụ tới bên nghe, còn \code{summary} báo giao diện đọc tổng kết đã tạo.
+
+\begin{table}[H]\centering\small
+\caption{Trạng thái phải có trước khi giao diện nhận sự kiện}\label{tab:beforeevent}
+\begin{tabularx}{\linewidth}{@{}P{2.0cm}Y Y@{}}\toprule
+\textbf{Sự kiện} & \textbf{Trạng thái ở lớp miền hoặc phiên} & \textbf{Bên nhận có thể làm gì}\\\midrule
+\code{baked} & Lò vẫn giữ bánh, trạng thái đã chuyển sang chín. & Hiện tín hiệu chín. Bánh vẫn cần thao tác lấy ra.\\
+\code{retry} & Đĩa trống. Cô Mai giữ ô, đơn được ghim và thời gian chờ đã cộng. & Hiện lời nhắc làm lại và ghi số tiền 0 vào Sổ ca.\\
+\code{served} & Phiên đã giải phóng ô khách, ghi tiền và cập nhật Tim. & Hiện kết quả, âm thanh và bản ghi của lượt giao.\\
+\code{timeout} & Phiên đã trừ Tim, ghi đơn lỗi và giải phóng ô. & Hiện nhắc khách đã rời quầy.\\
+\code{summary} & Phiên đã tạo \code{DaySummary} và mã kết cục. Pha là \allowbreak\code{summary}. & Lưu album nếu có kết cục và hiển thị tổng kết.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+SD2 tách sự kiện \code{retry} khỏi \code{served}. Phương thức \code{evaluate()} của \code{CriticCustomer} trả kết quả chấm. Sau đó \code{BakerySession} cập nhật quầy và tiền. Trong nhánh sửa, đĩa bị dọn và phiên phát \code{retry} trước khi trả về. Vì không đi qua lệnh ghi kết quả chốt, lần giao thiếu topping chưa tăng biến đếm lượt bán. Sổ ca có hai dòng khi lần sửa hoàn hảo, còn sổ ngày chỉ ghi giao dịch chốt.
+
+Trong SD3, \code{DaySummary} được tính trước khi \code{EndingEvaluator} đọc kết quả. Giao diện nhận \code{summary} rồi mới ghi album và mở màn hình tổng kết. Việc chọn Xem kết cục diễn ra ở thao tác tiếp theo. Ở ngày 1 đến 4 đã đạt, cửa hàng là bước riêng, có thể mở rồi bỏ qua nâng cấp. Nút Sang ngày mới chỉ dựng phiên sau khi \code{nextDay()} trả bộ dữ liệu sáng hợp lệ.
+
+\clearpage
+\subsection{Đối chiếu lỗi lưu trữ với thao tác trên menu}\label{sec:storage-cases}
+\code{SaveSystem} lưu giá trị ở hai nơi trong lúc chạy. Bộ nhớ của đối tượng có bản chuỗi gần nhất. Bộ lưu trình duyệt là nơi đặt bản dùng sau khi mở lại trang. Khi ghi thất bại, khóa đó được đánh dấu trong tập \code{pending}, lần đọc kế tiếp ưu tiên bộ nhớ. Một lần ghi thành công bỏ đánh dấu. Khi đọc hoặc giải mã JSON phát sinh lỗi, \code{SaveSystem} thử chuỗi dự phòng của chính phiên đó.
+
+\begin{table}[H]\centering\small
+\caption{Lựa chọn khôi phục theo dữ liệu và vòng đời}
+\begin{tabularx}{\linewidth}{@{}P{3.45cm}Y Y@{}}\toprule
+\textbf{Tình huống} & \textbf{Dữ liệu sử dụng} & \textbf{Thao tác quan sát được}\\\midrule
+Có mốc hợp lệ trên trang chính & Đọc \code{progress}, kiểm miền, xây phiên từ mốc sáng. & Menu cho Tiếp tục. Quầy bắt đầu lại ngày đã lưu.\\
+Mới mở trang, JSON hỏng và kho nhớ tạm trống & \code{progress} trả \code{null}. & Menu ẩn Tiếp tục, người chơi có thể mở lượt mới.\\
+Phiên đã có bản hợp lệ, lần đọc kế ném lỗi & Dùng bộ nhớ dự phòng của chính \code{SaveSystem}. & Có thể tiếp tục trong điều kiện bộ nhớ tạm còn.\\
+Ghi mốc mới gặp lỗi dung lượng & Mốc mới nằm trong bộ nhớ của cửa sổ đang chạy. & Lần ghi tiếp có thể lưu lại khi kho dùng được. Mở trang khác vẫn đọc bản bền vững.\\
+Thua và chọn Thử lại ngày này & Đọc \code{morning} đang ở bộ nhớ giao diện. & Tạo lại ví, Tim, khách và thiết bị theo đầu ngày.\\
+Dùng ca mẫu & \code{SaveSystem} tạo với \code{MemoryStorage} riêng. & Mở ca ngày 4 hoặc 5 không đổi lượt chính.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Khi đã hoàn thành ngày 5, \code{finishRun()} ghi giá trị JSON \code{null} vào khóa tiến trình. Lần đọc sau không đỗ kiểm tra \code{CampaignProgress.valid(data)} và menu ẩn Tiếp tục. Album lưu bằng khóa khác nên kỷ lục vẫn hiện. Nếu thua, giao diện vẫn mở mã kết cục tương ứng trong album và giữ mốc sáng cho lần thử sau.
+
+Các bài G02, GC02 và GC03 kiểm ba tình huống riêng. G02 cho kho trả chuỗi JSON hỏng và dữ liệu nằm ngoài miền. GC02 mô phỏng lỗi đọc sau một lần đọc mốc tốt và lúc chưa có bản nhớ. GC03 gây lỗi ghi rồi thử lưu lại, tạo một đối tượng đọc mới để kiểm tra giá trị đã vào kho. G09 kiểm album giữ kỷ lục sau \code{finishRun()}.
+
+\clearpage
+\subsection{Các pha của một ngày và dữ liệu qua ranh giới}\label{sec:phase}
+Pha \code{intro} giữ lời thoại trước khi mở cửa. Ngày 1 chuyển qua \code{tutorial}, dừng đồng hồ khách và đồng hồ ngày nhưng cho lò hoạt động. Khi đơn đầu tiên hoàn tất, phiên chuyển sang \code{serving}. Các ngày sau vào phục vụ ngay khi đóng lời thoại. Hết thời gian phát sự kiện \code{closing} rồi chuyển \code{last} để phục vụ nốt. Khi quầy trống hoặc Tim bằng 0, phiên chụp tổng kết. \code{shop} chỉ có thể mở từ ngày 1--4 đã đạt.
+
+\begin{table}[H]\centering\small
+\caption{Điều kiện chuyển giữa các pha}
+\begin{tabularx}{\linewidth}{@{}P{2.00cm}Y P{2.15cm}Y@{}}\toprule
+\textbf{Pha cũ} & \textbf{Điều kiện chuyển} & \textbf{Pha mới} & \textbf{Dữ liệu liên quan}\\\midrule
+\code{intro} & Mở cửa ngày 1. & \code{tutorial} & Khởi tạo lượt Bác Hùng.\\
+\code{intro} & Mở cửa ngày 2 đến 5. & \code{serving} & Bắt đầu lịch khách của ngày.\\
+\code{tutorial} & Hoàn thành giao đơn mở hàng. & \code{serving} & Giữ ví và sổ đã cập nhật.\\
+\code{serving} & Hết giờ đón khách. & \code{last} & Giữ khách đang đứng tại quầy.\\
+\code{serving} hoặc \code{last} & Hết Tim hoặc pha cuối và quầy trống. & \code{summary} & Tính lãi, sao và kết cục.\\
+\code{summary} & Đạt ngày 1--4, mở cửa hàng. & \code{shop} & Chỉ mua được mẫu nâng cấp hợp lệ.\\
+\code{shop} & Chọn Sang ngày mới. & \code{intro} & Tạo mốc kế tiếp rồi dựng phiên mới.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Các hộp thoại như Sổ ca và Tạm dừng do giao diện quản lý. Khi hộp thoại đang mở, vòng lặp giao diện không gửi \code{tick} theo thời gian thực vào phiên. Vì vậy mở Sổ ca giữa hai lần giao cho Cô Mai không làm chạy mất thời gian của lượt sửa trong khi đang đọc. Việc này khác pha \code{last}, nơi bước thời gian vẫn chạy để khách đang chờ có thể rời quầy.
+
+Bản lưu buổi sáng cho phép phục hồi trạng thái vừa đủ để bắt đầu một ngày. Giây đã nướng, vị trí từng khách hoặc chiếc bánh hiện tại nằm trong đối tượng phiên. Lưu một phần các đối tượng giữa ngày có thể tạo trạng thái mâu thuẫn, chẳng hạn khách đứng quầy nhưng mất dữ liệu đơn hoặc lò hiện có bánh mà mất thời gian nướng. Các giá trị cần lưu lâu được giữ ở bảng~\ref{tab:dulieu} và mốc mẫu ở chương 5.

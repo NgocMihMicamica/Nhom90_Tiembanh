@@ -1,0 +1,86 @@
+\subsection{Quyền sở hữu dữ liệu tại khay, lò và đĩa}\label{sec:ownership}
+Một chiếc bánh xuất hiện khi người chơi chọn một cốt đã mở. Phiên gọi \code{selectBase(base)} để đặt \code{BaseCake} vào \code{DoughTray}, sau đó yêu cầu \code{DayLedger} thu vốn từ ví. Khi người chơi bấm lò trống, \code{DoughTray.take()} trả chiếc cốt và làm trống khay. \code{Oven.insert()} giữ cùng đối tượng, đặt lại số giây nướng và chuyển cốt từ \code{raw} sang \code{baking}. Hành động chuyển vị trí không tạo thêm cốt và không tính thêm vốn.
+
+Sau khi lấy bánh ra lò, \code{ServingPlate.place(cake)} giữ bánh trên đĩa. Một khách có thể chờ bánh ở quầy, nhưng \code{Customer} chỉ lưu \code{Order}. Vì vậy việc khách rời không lấy theo chiếc bánh vẫn đang ở bếp. Khi nướng hai lò, mỗi lò có đồng hồ và bánh riêng. Nếu đĩa đã có bánh, lớp phiên chặn lấy chiếc thứ hai, và các lò vẫn tiến tới mốc cháy nếu người chơi tiếp tục để thời gian chạy.
+
+\begin{table}[H]\centering\small
+\caption{Điều kiện chuyển vị trí của một chiếc bánh}\label{tab:oven-ownership}
+\begin{tabularx}{\linewidth}{@{}P{3.15cm}Y Y@{}}\toprule
+\textbf{Thao tác} & \textbf{Điều kiện và nơi giữ trước} & \textbf{Nơi giữ sau hoặc phản hồi}\\\midrule
+Chọn cốt & Khay trống, phiên đang chơi và cốt đã mở. & Khay giữ bánh sống. Vốn ghi một lần nếu ví đủ.\\
+Đưa vào lò & Lò trống, khay có cốt hoặc đĩa có bánh sống để nướng lại. & Lò giữ bánh. Vị trí cũ được làm trống.\\
+Mở lò & Có bánh trong lò, đĩa trống. Bước hướng dẫn còn chặn bánh chưa chín. & Đĩa nhận bánh. Lấy sớm ngoài hướng dẫn trả bánh về sống.\\
+Thêm topping & Đĩa giữ bánh chín, topping đã mở và chưa dùng trên bánh. & Đĩa thay tham chiếu bằng lớp bọc mới.\\
+Giao hoặc bỏ & Giao cần khách đúng mã. Bỏ cần bánh ở đĩa, ở khay hoặc bánh cháy trong lò. & Vị trí tương ứng trống. Kết quả giao có thể đổi Tim, còn bỏ bánh giữ nguyên Tim.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\code{Oven}, \code{DoughTray} và \code{ServingPlate} có nhiệm vụ khác nhau dù đều giữ một tham chiếu kiểu bánh. Sự phân chia này cho phép M04 đặt một bánh trên đĩa rồi thử mở lò, trong khi MQ04 có thể kiểm chi phí ngay ở khay trống hay còn cốt. Nếu cả ba vị trí dùng một trường chung, các trường hợp nướng song song và chặn đĩa bận đòi hỏi thêm quy ước phân biệt giữa trạng thái nướng và vị trí.
+
+\clearpage
+\subsection{Nhận diện khách và điều phối hàng đợi}\label{sec:queue-design}
+Mỗi khách được sinh ra với \code{id} mới và \code{slot} từ ô trống đầu tiên. \code{CustomerQueue.admit(guest)} kiểm ô phù hợp và từ chối mã trùng. \code{release(guest)} chỉ dọn ô khi khách tại đó đúng là đối tượng cần đưa ra khỏi quầy. Ô có thể tái sử dụng, còn mã mới được phiên tăng dần. Tách hai giá trị này giúp một nút Giao từ lượt cũ không thể tự động giao cho người mới ngồi đúng ô.
+
+\code{BakerySession.pin(id)} lưu mã khách để hiển thị công thức ở bếp. Khi giao, giao diện gửi mã của nút Giao đã bấm, rồi phiên tìm khách bằng \code{find(id)}. Vì vậy có thể ghim A để xem một công thức, chuyển sang B, rồi giao cho B và giữ A ở đúng vị trí. Nhánh xin sửa ghim lại Cô Mai để người chơi nhìn đúng đơn sau khi đĩa đã trống.
+
+\begin{table}[H]\centering\small
+\caption{Hai định danh tại quầy và thời điểm thay đổi}\label{tab:queue-ident}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}Y Y@{}}\toprule
+\textbf{Giá trị} & \textbf{Nguồn tạo} & \textbf{Tác dụng}\\\midrule
+\code{slot} & \code{CustomerQueue.vacancy} trả vị trí trống trong ba ô. & Xác định nơi hiển thị và nơi trả khách về khi một đơn kết thúc.\\
+\code{id} & \code{BakerySession} tăng khi tạo lượt khách. & Xác định danh tính cho nút ghim và nút giao.\\
+\code{pinned} & Ghim thủ công hoặc khi Cô Mai yêu cầu sửa. & Chiếu một công thức lên bếp. Khi lượt ghim rời quầy, ghim bị xóa.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Thời gian chờ được giữ trong \code{Customer}, giảm bởi \code{tick()} và giới hạn khi \code{giveTime()} cộng lại. Mức chờ cơ sở của khách thường là 34 giây. VIP dùng hệ số $1/1{,}3$, nhà phê bình dùng hệ số $1{,}5$. Trang trí áp dụng hệ số 1,15 cho khách được tạo với nâng cấp đó. \code{fraction} trả tỷ lệ thời gian còn lại so với giới hạn ban đầu, nên thời gian chờ và ngưỡng tip chia sẻ cùng một cách đo.
+
+Khi \code{fraction} đúng 50\%, tip cơ sở bằng 0. Khi đúng 75\%, tip bằng 5 xu. Mức hơn 75\% nhận 10 xu. VIP gọi \code{super.tip()} rồi nhân đôi. Khách lễ hội kế thừa khách thường, gọi tip cơ sở rồi cộng 5 xu khi kết quả là hoàn hảo. M07 và MQ02 kiểm tra hai mặt của hành vi này, gồm mức của từng lớp và đúng điểm biên của khách thường.
+
+\clearpage
+\subsection{Dòng tiền, uy tín và kết quả cuối ngày}\label{sec:money-design}
+\code{Wallet} có hai số được cập nhật bởi \code{earn(amount)}. Số dư tăng để người chơi có thể mua và làm bánh. Tổng thu tích lũy tăng để đánh giá kết cục. \code{spend(amount)} chỉ giảm số dư. \code{DayLedger} theo dõi tiền bánh, tip và vốn của từng ngày. Phép tính cuối ngày có ba đại lượng độc lập.
+
+\[
+\begin{aligned}
+\text{Lãi ngày} &= \text{tiền bánh ngày}+\text{tip ngày}-\text{vốn cốt ngày},\\
+\text{Tổng thu mới} &= \text{tổng thu trước}+\text{tiền bánh}+\text{tip},\\
+\text{Ví cuối} &= \text{ví đầu}+\text{lãi ngày}-\text{tiền nâng cấp}.
+\end{aligned}
+\]
+Trong công thức cuối, tiền nâng cấp tính sau khi chốt ngày. Ở thời điểm màn hình Tổng kết vừa xuất hiện, khoản đó còn bằng 0. Ví có thể tăng 45 xu khi giao đơn hướng dẫn, trong khi lãi của cả lượt làm bánh là 40 vì vốn 5 đã trả lúc lấy cốt.
+
+\begin{table}[H]\centering\small
+\caption{Tác động của từng giao dịch lên số liệu tiệm}
+\begin{tabularx}{\linewidth}{@{}P{3.35cm}Y Y Y@{}}\toprule
+\textbf{Hành động} & \textbf{Ví} & \textbf{Sổ ngày} & \textbf{Tổng thu}\\\midrule
+Lấy cốt khi đủ 5 xu & Giảm 5. & Vốn tăng 5. & Giữ giá trị cũ.\\
+Lấy cốt khi còn 2 xu & Giữ 2. & Vốn của cốt này bằng 0. & Giữ giá trị cũ.\\
+Giao đơn thu 35 + 10 & Tăng 45. & Tiền bánh tăng 35, tip tăng 10. & Tăng 45.\\
+Mua lò cấp 2 sau ngày đạt & Giảm 80. & Tổng kết giữ lãi của ca đã chốt. & Giữ giá trị cũ.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\code{Reputation} thực hiện mọi thay đổi Tim trong khoảng 0 đến 5. Một lần giao bị từ chối có thể giảm 1 Tim, khách hết chờ cũng giảm 1 Tim. \code{DaySummary} đóng băng ảnh chụp sổ tiền và số Tim của thời điểm chốt. \code{CampaignProgress.nextMorning()} tạo bộ giá trị mới, có hiệu lực nâng cấp và cộng tối đa 1 Tim. Nhờ giữ hai bản riêng, số Tim hồi khi qua ngày không đổi sao hay kết cục đã tính cho ngày trước.
+
+\code{EndingAlbum} nhận mã kết cục và tổng thu, thêm mã vào tập kết cục đã mở và cập nhật kỷ lục qua phép lấy lớn nhất. Album dựng từ dữ liệu lưu riêng. \code{CampaignProgress} quản lý một lượt chơi, còn \code{SaveSystem} chịu trách nhiệm lấy và ghi bộ sưu tập của hồ sơ.
+
+\clearpage
+\subsection{Ranh giới mở rộng của ba mẫu thiết kế}\label{sec:extensions}
+Với Decorator, yêu cầu thêm một topping làm thay đổi dữ liệu mở khóa, giá và cách hiển thị. Lớp bọc đã cung cấp chung các thuộc tính \code{base}, \code{state}, \code{price} và \code{toppings}. Nếu thêm một món dữ liệu có giá dương, phép tính giá của mỗi lớp bọc vẫn cộng đúng một phần. Giới hạn bốn loại hiện tại đến từ thực đơn. Quy tắc cần thêm vào nghiệp vụ nếu bài toán sau này cho phép một loại xuất hiện nhiều lần trên cùng bánh.
+
+Với Observer, Sổ ca và giao diện nhận cùng thông báo đồng bộ. Sổ ca chỉ giữ loại khách và trường kết quả cần để xem lại. Giao diện quyết định nội dung thông báo, âm thanh và màn hình cuối ngày. Khi thêm màn thống kê, có thể đăng ký một bộ nhận mới cho \code{served}, với điều kiện bộ nhận chỉ đọc dữ kiện và tự giới hạn chi phí xử lý. \code{SessionEvents.subscribe()} trả về hàm hủy đăng ký. G06 kiểm việc gỡ Sổ ca trong khi bộ nhận khác vẫn nhận kết thúc giờ.
+
+\begin{table}[H]\centering\small
+\caption{Bài kiểm tra khi mở rộng mẫu thiết kế}
+\begin{tabularx}{\linewidth}{@{}P{2.55cm}Y Y@{}}\toprule
+\textbf{Mẫu} & \textbf{Điểm cần xem lại khi mở rộng} & \textbf{Kiểm thử xuất phát}\\\midrule
+Decorator & Tính giá nhiều lớp, giữ cốt và trạng thái, xử lý trùng thành phần. & M05 xem bánh có bốn topping. MQ05 so hai tập hợp sau khi thay một món.\\
+Observer & Duy trì tên sự kiện, dữ liệu \code{guest} và \code{result}, thứ tự cập nhật. & G06 thử đăng ký và hủy. GC07 kiểm thưởng và phạt Tim trong bản ghi.\\
+Adapter & Giữ hợp đồng đọc chuỗi và ghi chuỗi, xử lý lần thất bại, tách ca mẫu. & G03, GC02, GC03 và GC09 kiểm bản dự phòng, phục hồi ghi và các kho tách biệt.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Với Adapter, \code{MemoryStorage} dùng Map nhưng tạo giao diện đọc và ghi tương thích với lưu trữ trình duyệt. \code{SaveSystem} chọn bộ nhớ dự phòng khi lỗi lưu và áp cùng bước kiểm tra miền. Khi cân nhắc một dịch vụ lưu từ xa, cần thiết kế lại đường gọi bất đồng bộ, luật xung đột và sự kiện giao diện. Hợp đồng đồng bộ hiện tại phục vụ tốt tệp chạy cục bộ và không giả định có tài khoản đăng nhập.
+
+\code{FestivalCustomer} minh họa mở rộng bằng kế thừa có phạm vi nhỏ. Lớp dùng lại \code{evaluate(cake)} và thay \code{tip()}. \code{CriticCustomer} minh họa thay đổi cách chấm, vì nhà phê bình phải nhớ lượt sửa và trả kết quả \code{retry}. Cả hai được gọi qua cùng \code{serve(id)}, còn những quy tắc doanh thu và Tim vẫn do phiên điều phối.

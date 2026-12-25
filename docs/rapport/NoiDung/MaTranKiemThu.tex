@@ -1,0 +1,86 @@
+\subsection{Ma trận kiểm thử bổ sung}\label{sec:extra-tests}
+Hai bảng ca cơ sở có tổng cộng 20 ca. Chương này đi vào 15 ca bổ sung theo từng điểm có thể dễ sai khi mở rộng. Mỗi dòng có điều kiện kích hoạt và kết quả được xác nhận trong mã thử. Mã MQ, GC trong bảng này là mã ca tự động hoặc mã việc liên quan. Một việc có thể thay đổi cấu hình, giao diện hoặc minh chứng thủ công mà không tạo ca \code{node:test} mới.
+
+\begin{table}[H]\centering\small
+\caption{Tám ca Quầy bánh bổ sung}\label{tab:m-extra}
+\begin{tabularx}{\linewidth}{@{}P{1.45cm}P{4.0cm}Y@{}}\toprule
+\textbf{Ca} & \textbf{Thiết lập và thao tác} & \textbf{Điều cần đúng}\\\midrule
+MQ02 & Khách thường ở 50\%, 75\% và ngay trên từng ngưỡng. & Đúng 50\% nhận 0, vừa trên nhận 5. Đúng 75\% nhận 5, vừa trên nhận 10 xu.\\
+MQ03 & Nướng ở cấp 2 và 3, bước ngay trước và đúng mốc. & Giữ đang nướng trước ngưỡng, chín tại ngưỡng và cháy sau đủ khoảng chờ.\\
+MQ04 & Chọn cốt hai lần khi vẫn còn cốt trong khay. & Từ chối lần hai, giữ đối tượng cốt cũ và chỉ trừ 5 xu.\\
+MQ05 & Thay dâu bằng kẹo cốm trong đơn bông lan kem dâu. & Độ lệch 1, nhận 60\% giá đơn, tip và thay đổi Tim đều bằng 0.\\
+MQ06 & Giao bánh chín nhưng sai cốt cho Cô Mai lần đầu. & Khách rời, không phát \code{retry}, giảm 1 Tim, không tăng doanh số.\\
+MQ07 & Thử hai mức chờ trước lần xin sửa. & Cộng tối đa 10 giây và không vượt giới hạn kiên nhẫn ban đầu.\\
+MQ08 & Ghim khách A rồi ghim B và giao theo mã B. & B nhận bánh, A còn đúng ô. Mã B không còn ghim được sau giao.\\
+MQ09 & Khách hết chờ khi cốt vẫn ở lò. & Bánh giữ nguyên ở lò, ví không được cộng. Mã khách cũ không nhận giao.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+MQ01 chuyển tip lễ hội vào cấu hình. M07 vẫn kiểm mức tip thông qua hành vi của khách. MQ10 lưu hai ảnh trước và sau khi làm lại đơn Cô Mai. Hai ảnh minh họa luồng thao tác của SD2, trong khi M08 và MQ06 kiểm phán quyết trong mã. Bảng~\ref{tab:m-extra} chỉ đếm các ca bổ sung có đăng ký trong bộ thử.
+
+\clearpage
+\begin{table}[H]\centering\small
+\caption{Bảy ca Tiến trình 5 ngày bổ sung}\label{tab:g-extra}
+\begin{tabularx}{\linewidth}{@{}P{1.45cm}P{4.0cm}Y@{}}\toprule
+\textbf{Ca} & \textbf{Thiết lập và thao tác} & \textbf{Điều cần đúng}\\\midrule
+GC02 & Tạo lỗi đọc trong kho đã biết mốc tốt và trong phiên chưa có bản nhớ. & Kho thứ nhất trả bản hợp lệ trước đó. Phiên trống trả \code{null}.\\
+GC03 & Giả lập lỗi dung lượng khi ghi rồi cho bộ lưu ghi trở lại. & Trước khi phục hồi chỉ đọc bản dự phòng. Sau khi ghi được, đối tượng đọc mới nhận đúng mốc vừa ghi.\\
+GC04 & Sang ngày từ 3 và 5 Tim với cùng mốc mẫu. & Lần lượt nhận 4 và 5 Tim. Tổng thu giữ nguyên.\\
+GC05 & Thử mua trang trí khi thiếu 1 xu, rồi vừa đủ. & Lần thiếu giữ tiền. Lần đủ mua một lần, còn 0 xu và trang trí có trong mốc kế.\\
+GC06 & Đọc album có mã lặp và mã lạ. & Chỉ giữ mã hợp lệ duy nhất, kỷ lục đã lưu vẫn đọc được.\\
+GC07 & Ghi hai lượt giao có kết quả \code{failed} và \code{perfect}. & Bản ghi chứa lần lượt $-1$ và $+1$ Tim.\\
+GC09 & Cấp ba kho riêng cho lượt chính và hai ca mẫu. & Ghi ví và mở album ở ca mẫu nhà phê bình không đổi hai kho còn lại.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+GC01 đưa hệ số ba sao và ngưỡng Tim vào cấu hình. G08 kiểm hai phía của ngưỡng với chỉ tiêu 80 xu. GC08 đưa mức thưởng/phạt Tim vào giao diện. GC10 lưu ảnh và số liệu khi mở lại mốc sáng. Số ca của tệp \code{chien-dich.test.mjs} là 17, gồm 10 ca cơ sở và 7 ca GC. Tệp \code{quay-banh.test.mjs} có 18, gồm 10 ca cơ sở và 8 ca MQ.
+
+\subsubsection*{Đọc kết quả của một lần chạy}
+Bộ thử chạy trực tiếp trên các mô-đun JavaScript qua Node.js 24.22.1. Báo cáo dùng bộ đếm của \code{node:test} cho 35/35 ca đạt. Mỗi ca có nhiều phép xác nhận có thể dừng ở những trạng thái khác nhau. Ví dụ M04 xác nhận có thể nướng lại một bánh sống và xác nhận đĩa bận chặn lấy bánh từ lò kia trong cùng ca. Vì vậy số ca dựa vào mã M, G, MQ và GC, độc lập với số lần gọi \code{assert}.
+
+G10 kiểm kết nối giữa quy tắc quầy, chốt ngày, nâng cấp, lưu mốc và album. Các phép kiểm mô-đun hẹp như MQ03 cho biết chính xác ngưỡng thời gian nào bị lệch. Các bước trên Windows ở mục~\ref{sec:package} kiểm thêm trình khởi chạy và tải tài nguyên mà bộ thử miền không tái hiện.
+
+\clearpage
+\subsection{Số liệu từ một lượt tích hợp năm ngày}\label{sec:fullrun}
+Để đối chiếu các công thức, bảng sau lấy số trực tiếp từ một lượt chạy lại theo thuật toán của G10 ở mốc \reportrevision{}. Mỗi sáng, bộ thử ghi mốc rồi đọc lại để dựng \code{BakerySession}. Lượt chọn khách tại ô có người đầu tiên, ghim công thức, nướng đủ thời gian và giao từng đơn. Cửa hàng ngày 1 mua lò cấp 2 giá 80 xu. Các ngày sau giữ một lò cấp 2.
+
+\begin{table}[H]\centering\small
+\caption{Kết quả ngày từ lượt tích hợp dùng quy trình G10}\label{tab:fullrun}
+\begin{tabular}{@{}rrrrrrrrr@{}}\toprule
+\textbf{Ngày} & \textbf{Đơn} & \textbf{Bán} & \textbf{Tip} & \textbf{Vốn} & \textbf{Lãi} & \textbf{Chỉ tiêu} & \textbf{Tổng thu} & \textbf{Tim}\\\midrule
+1 & 7 & 260 & 70 & 35 & 295 & 80 & 330 & 5\\
+2 & 7 & 360 & 70 & 35 & 395 & 130 & 760 & 5\\
+3 & 8 & 475 & 110 & 40 & 545 & 190 & 1.345 & 5\\
+4 & 9 & 620 & 140 & 45 & 715 & 250 & 2.105 & 5\\
+5 & 10 & 745 & 165 & 50 & 860 & 320 & 3.015 & 5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ở ngày 1, ví tăng từ 30 lên 325 trước cửa hàng vì lãi bằng 295. Sau khi mua lò cấp 2, ví mốc ngày 2 còn 245. Tổng thu tích lũy vẫn giữ 330. Từ đó, các ví cuối ngày kế tiếp lần lượt là 640, 1.185, 1.900 và 2.760 xu. Đây là hai dãy dễ đối chiếu với \code{Wallet.earn}, \code{Wallet.spend} và \code{DayLedger.net}.
+
+Ngày 4 có một lượt Cô Mai hoàn hảo, tiền bánh 70 xu và tip 30 xu. Ngày 5 có một lượt Cô Mai hoàn hảo, tiền bánh 85 xu kèm 30 xu tip. Khách lễ hội của ngày 5 được 15 xu tip sau một đơn 70 xu. Cuối lượt có 3.015 xu tổng thu, đủ Tim và cả hai lượt Cô Mai đạt, nên mã kết cục là \code{true}. Bộ thử gọi \code{unlockEnding} rồi \code{finishRun()}. Kho đọc lại trả album chứa \code{true} và mốc tiến trình \code{null}.
+
+Giá trị trong bảng chỉ mô tả thứ tự thao tác của lần chạy này. Nếu đổi thứ tự, để khách chờ thêm hoặc mắc lỗi topping, tiền thu và số Tim có thể đổi. Các trường hợp như Nhượng quyền để lại đúng 1 Tim được kiểm riêng ở G07. Ngày không đạt hoặc hết Tim được kiểm ở G08.
+
+\clearpage
+\subsection{Quy trình lặp lại phép kiểm tra bằng giao diện}\label{sec:manual-replay}
+\begin{enumerate}
+\item Mở bản Windows trong hồ sơ trình duyệt dùng để thử. Dùng URL gốc để làm đơn hướng dẫn. Chụp Sổ ca sau khi hiện 45 xu, rồi chuyển về quầy để đọc 40 xu lãi và 70 xu trong ví.
+\item Mở \code{/?demo=critic} trên cùng địa chỉ. Giữ ít nhất một ô trống sau khi qua lời thoại để Cô Mai có thể xuất hiện. Nướng và giao chiếc chín đúng cốt thiếu cốm. Kiểm dòng chờ làm lại 0 xu rồi trở lại quầy, nướng thêm một chiếc và sửa đúng.
+\item Từ menu mở \code{/?demo=festival}. Mở ca và xem khách lễ hội có mức tip thêm 5 xu. Lượt chơi mẫu này khởi tạo riêng, nên có thể đóng tab mà không đổi mốc của lần mở ngày 1.
+\item Quay lại địa chỉ gốc và chọn Tiếp tục nếu đã lưu đầu ngày. Kiểm số ngày, ví, số lò và cấp lò. Đơn hướng dẫn sẽ bắt đầu lại từ mốc sáng. Mở Album để xem các kết cục đã ghi ở lượt chính.
+\end{enumerate}
+
+\begin{table}[H]\centering\small
+\caption{Kiểm tra giao diện và phép kiểm tra tương ứng}
+\begin{tabularx}{\linewidth}{@{}P{3.4cm}Y Y@{}}\toprule
+\textbf{Màn hình} & \textbf{Dấu hiệu có thể thấy} & \textbf{Ca kiểm liên quan}\\\midrule
+Quầy ngày 1 & Bác Hùng mở hàng, vùng chín, thông báo giao, ví và lãi. & M01, M03, G06.\\
+Sổ ca ngày 4 & Dòng xin sửa 0 xu và dòng đúng 100 xu. & M08, MQ07, GC07.\\
+Ca mẫu ngày 5 & Khách lễ hội, lò cấp 3 và cấu hình mốc ngày 5. & M07, MQ03, GC09.\\
+Menu và bản lưu & Có thể mở lại mốc ngày 1 sau các tab ca mẫu. & G01, G02, GC09.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Các ảnh ở phụ lục~\ref{sec:appendix-images} ghi lại trạng thái nhìn thấy. Khi trình bày, số tiền trong cửa sổ Sổ ca là tiền nhận cho từng lần giao, còn số lãi trên quầy đã trừ vốn của ca. Nếu thiếu một ảnh, có thể chạy lại quá trình bằng hai URL ca mẫu và thứ tự thao tác trên. Dữ liệu ca mẫu có sẵn trong kho nên không cần thắng bốn ngày mới tái hiện được SD2.

@@ -2,7 +2,7 @@
 \label{chuong:gioithieu}
 
 \subsection{Bối cảnh và bài toán}\label{sec:problem}
-Người chơi tiếp quản tiệm bánh của bà trong một khu phố nhỏ. Chuỗi SweetCorp muốn lấy mặt bằng, còn chủ nhà cho tiệm năm ngày để chứng minh khả năng kinh doanh. Mèo Bơ hướng dẫn người chơi ở ngày đầu, Bác Hùng là khách quen mở hàng, Chef Victor đại diện đối thủ và Cô Mai là nhà phê bình đến ở hai ngày cuối. Kịch bản tạo ra một mục tiêu rõ ràng cho mỗi ngày và một điều kiện dài hạn cho toàn chiến dịch \cite{slides90}.
+Người chơi tiếp quản tiệm bánh của bà trong một khu phố nhỏ. Chuỗi SweetCorp muốn lấy mặt bằng, còn chủ nhà cho tiệm năm ngày để chứng minh khả năng kinh doanh. Mèo Bơ hướng dẫn người chơi ở ngày đầu, Bác Hùng là khách quen mở hàng, Chef Victor đại diện đối thủ và Cô Mai là nhà phê bình đến ở hai ngày cuối. Kịch bản tạo ra một mục tiêu rõ ràng cho mỗi ngày và một điều kiện dài hạn cho toàn bộ Tiến trình 5 ngày \cite{slides90}.
 
 Trong mỗi ngày, người chơi cần xử lý đồng thời thời gian nướng và thời gian khách chờ. Lấy bánh quá sớm cho ra bánh sống, còn để quá lâu làm bánh cháy. Khi nhiều khách có đơn khác nhau, người chơi cần chọn thứ tự phục vụ, theo dõi cốt đang có, giữ chỗ trên đĩa và quyết định có bỏ chiếc bánh làm sai hay không. Chỉ tiêu theo ngày đo phần lãi sau vốn, còn Tim phản ánh mức uy tín. Hai chỉ số này cùng ảnh hưởng đến việc tiệm được mở cửa vào ngày tiếp theo.
 
@@ -15,11 +15,11 @@ Trong mỗi ngày, người chơi cần xử lý đồng thời thời gian nư�
 
 \Needspace{13\baselineskip}
 \subsection{Mục tiêu và phạm vi}
-Mục tiêu của sản phẩm là hoàn thành một chiến dịch chơi đơn, điều khiển bằng chuột trên trình duyệt, từ mở ngày 1 đến khi nhận kết cục. Sản phẩm cần cho phép làm bánh từ các cốt đã mở khóa, trang trí, giao đơn, mua nâng cấp giữa các ngày và tiếp tục từ bản lưu đầu ngày. Các thao tác bắt đầu từ giao diện nhưng được kiểm tra ở lớp nghiệp vụ.
+Mục tiêu của sản phẩm là hoàn thành một lượt chơi đơn qua năm ngày, điều khiển bằng chuột trên trình duyệt, từ mở ngày 1 đến khi nhận kết cục. Sản phẩm cần cho phép làm bánh từ các cốt đã mở khóa, trang trí, giao đơn, mua nâng cấp giữa các ngày và tiếp tục từ bản lưu đầu ngày. Các thao tác bắt đầu từ giao diện nhưng được kiểm tra ở lớp nghiệp vụ.
 
 Mục tiêu của phần thiết kế là truy được mỗi lớp về một yêu cầu cụ thể. Với thao tác giao bánh, nhóm lần lượt xác định dữ liệu của lượt khách, công thức khách gọi, sản phẩm đang ở trên đĩa và quy tắc cập nhật phiên. Sau đó báo cáo dùng sơ đồ lớp để thể hiện quan hệ và sơ đồ tuần tự để xác định thứ tự gọi các phương thức trong ca sử dụng.
 
-Game chạy trong trình duyệt với các mô-đun JavaScript. Tệp phát hành Windows x64 nhúng toàn bộ thư mục web. Bản nộp đối chiếu với mốc tích hợp mã sản phẩm \code{ed5cef2}, kịch bản do Nhóm 90 sửa và bảng yêu cầu dành cho nhóm hai người \cite{slides90,goblinrepo,checklist}.
+Game chạy trong trình duyệt với các mô-đun JavaScript. Tệp phát hành Windows x64 nhúng toàn bộ thư mục web. Bản nộp đối chiếu với mốc tích hợp mã sản phẩm \reportrevision{}, kịch bản do Nhóm 90 sửa và bảng yêu cầu dành cho nhóm hai người \cite{slides90,goblinrepo,checklist}.
 
 \subsection{Phân công Nhóm 90}
 Bảng~\ref{tab:phancong} ghi phần thiết kế và lượt trình bày của từng thành viên \cite{slides90}.
@@ -33,7 +33,7 @@ Bảng~\ref{tab:phancong} ghi phần thiết kế và lượt trình bày của 
   \textbf{Thành viên} & \textbf{MSSV} & \textbf{Nhiệm vụ}\\
   \midrule
   Đặng Thị Hương Giang & 202418889 &
-  Chiến dịch, giao diện, lưu trữ. UC01, UC05, UC06, UC08. SD3--4, Observer, Adapter, G01--G10. Trình bày slide 1--14.\\
+  Tiến trình 5 ngày, giao diện, lưu trữ. UC01, UC05, UC06, UC08. SD3--4, Observer, Adapter, G01--G10. Trình bày slide 1--14.\\
   Đặng Ngọc Minh & 202418947 &
   Quầy bánh, công thức, chấm đơn. UC02, UC03, UC04, UC07. SD1--2, Decorator, M01--M10. Trình bày slide 15--28, demo và kết bài.\\
   \bottomrule
@@ -41,4 +41,8 @@ Bảng~\ref{tab:phancong} ghi phần thiết kế và lượt trình bày của 
 \end{table}
 
 \subsection{Bố cục báo cáo}
-Chương 2 trình bày kịch bản và ca sử dụng. Chương 3 giải thích nguồn gốc các lớp, bội số và quan hệ. Chương 4 mô tả bốn sơ đồ tuần tự và dữ liệu lưu. Chương 5 ghi kết quả kiểm thử và các bước demo. Nhóm dùng ký pháp UML \cite{omg} và mẫu báo cáo LaTeX của HUST \cite{husttemplate}.
+Chương 2 trình bày kịch bản và ca sử dụng. Chương 3 giải thích nguồn gốc các lớp, bội số và quan hệ. Chương 4 mô tả bốn sơ đồ tuần tự và dữ liệu lưu. Chương 5 ghi kết quả kiểm thử, số liệu của một lượt năm ngày và các bước demo. Phụ lục đối chiếu 20 tiêu chí, liên kết Git và ảnh minh chứng. Nhóm dùng ký pháp UML \cite{omg} và mẫu báo cáo LaTeX của HUST \cite{husttemplate}.
+
+\clearpage
+\input{NoiDung/PhamViVaTruyVet}
+\clearpage

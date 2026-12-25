@@ -1,0 +1,38 @@
+\subsection{Ranh giới hệ thống và dữ liệu dùng làm căn cứ}\label{sec:scope}
+Có hai lối chạy trong kho mã. Báo cáo phân tích giao diện ở đầu thư mục \code{dist}, nơi người chơi làm bánh ngọt và đi qua năm ngày. Địa chỉ \code{/classic/} mở bản bánh mì có luật khác. Hai ca mẫu nhà phê bình và lễ hội vẫn dùng đúng lớp của trò chơi chính. Chúng khởi tạo từ các mốc có sẵn để có thể kiểm tra ngày 4 và 5 ngay sau khi mở trang.
+
+Đơn vị nghiệp vụ nhỏ nhất là một lượt khách tại quầy. Một khách có vị trí, thời gian chờ và đơn gắn với mã lượt. Công thức của đơn dùng tên cốt và mã topping từ cấu hình. Khi chấm, kết quả đi vào ví, uy tín và sổ ngày. Mỗi cách tính cần giữ dữ liệu qua một khoảng thời gian khác nhau. Giá cốt và topping giữ nguyên qua lượt. Một bánh trong lò tồn tại đến khi lấy hoặc bỏ. Tổng thu đi qua các ngày. Album thuộc hồ sơ trình duyệt và có thể tồn tại sau một lần chơi mới.
+
+\begin{table}[H]
+\centering\caption{Ranh giới chức năng và nguồn đối chiếu}\label{tab:scope}
+\small
+\begin{tabularx}{\linewidth}{@{}P{3.2cm}Y Y@{}}\toprule
+\textbf{Phần} & \textbf{Điểm vào hoặc dữ liệu} & \textbf{Căn cứ kiểm tra}\\\midrule
+Tiến trình 5 ngày & Menu, Mở cửa, Chơi từ đầu, Tiếp tục, Cửa hàng. & \code{presentation/main.js}, \code{BakerySession}, G01 và G10.\\
+Quầy bánh & Khách, khay, lò, đĩa, bảng topping và thao tác giao. & \code{domain/kitchen.js}, \code{domain/stations.js}, M01--M10.\\
+Hai ca mẫu & \code{/?demo=critic} và \code{/?demo=festival}. & \code{mornings.json}, GC09 và minh chứng khôi phục.\\
+Bản Windows & Một máy chủ cục bộ phục vụ những tệp nhúng. & \code{launcher.go}, bản EXE và hướng dẫn ở mục~\ref{sec:package}.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Mốc \reportrevision{} được cố định theo bản \code{main} đã dùng cho lần đối chiếu. Liên kết đến mốc này mở đúng phiên bản mã trong lúc kiểm thử. Liên kết đến tài liệu mới trên nhánh \code{main} giúp người đọc tải đúng tệp trình chiếu. Sự khác nhau giữa hai đích liên kết có ý nghĩa khi báo cáo và slide tiếp tục được chỉnh sau ngày chạy thử.
+
+\clearpage
+\subsection{Truy vết từ thao tác đến mã và minh chứng}\label{sec:trace}
+Để kiểm tra thiết kế, mỗi yêu cầu được gắn với thao tác quan sát được rồi mới chọn lớp phụ trách. Khi người chơi bấm Giao bánh, thao tác đó phải chỉ đúng lượt khách. Vì vậy báo cáo theo dõi \code{id} từ giao diện đến \code{CustomerQueue.find(id)}. Bánh được so với đúng \code{Order} của lượt khách đó. Khi khách rời quầy, vị trí được dùng lại nhưng mã lượt cũ không trở thành đơn của khách mới. Ví dụ này kiểm chứng được bằng MQ08 và MQ09.
+
+\begin{table}[H]
+\centering\caption{Đối chiếu yêu cầu, trạng thái và minh chứng}\label{tab:trace}
+\small
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}Y Y P{2.55cm}@{}}\toprule
+\textbf{Nghiệp vụ} & \textbf{Trạng thái cần giữ} & \textbf{Điểm chịu trách nhiệm} & \textbf{Kiểm tra}\\\midrule
+Chuẩn bị bánh & Cốt, bánh trong lò, thời lượng nướng và bánh trên đĩa. & \code{DoughTray}, \code{Oven}, \code{ServingPlate}. & SD1, M02--M05.\\
+Giao bánh & Công thức của lượt đang chờ, nhánh phản hồi và số tiền. & \code{Order}, \code{Customer}, \code{DayLedger}. & SD2, M06--M09.\\
+Chốt và đổi ngày & Lãi ngày, uy tín, doanh thu, trang bị và kết cục. & \code{DaySummary}, \code{CampaignProgress}, \code{EndingEvaluator}. & SD3, G04--G10.\\
+Khôi phục & Bộ giá trị đầu ngày đã kiểm tra và album riêng. & \code{SaveSystem}, \code{StoragePort}, \code{EndingAlbum}. & SD4, G01--G03, GC09.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Một thay đổi chỉ ở giao diện có thể nhìn thấy trong lời nhắc hoặc cách hiển thị. Một thay đổi quy tắc cần kiểm tra thêm kết quả trong lớp miền. Chẳng hạn, nhãn \code{+1 Tim} ở Sổ ca là mức thưởng danh nghĩa do kết quả giao bánh trả về. Uy tín thực tế vẫn đạt tối đa 5. Giá trị thưởng và số Tim sau giao nằm ở hai nơi vì Sổ ca giải thích vì sao đơn được chấm như vậy, còn thanh uy tín hiển thị trạng thái hiện tại.
+
+Các chương sau dùng UPGRADES, DAYS và dữ liệu trong \code{mornings.json} làm căn cứ cho số liệu. Khi báo cáo trình bày một phép tính minh họa, điều kiện ban đầu đi cùng kết quả để người đọc có thể dựng lại. Trường hợp đo được từ lượt chạy G10 ở mục~\ref{sec:fullrun} có số liệu riêng, vì số đơn và tip của mỗi người chơi thay đổi theo tốc độ và thứ tự thao tác.

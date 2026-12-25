@@ -7,7 +7,7 @@ Hai nhánh cá nhân đã tích hợp vào `main`. Tại mốc [63f07c9](https:/
 | Đặng Ngọc Minh · 202418947 · [NgocMihMicamica](https://github.com/NgocMihMicamica) | Quầy bánh, UC02/03/04/07, SD1–2, Decorator và M01–M10 | [PR #1](https://github.com/NgocMihMicamica/Ti-m-Goblin/pull/1) từ `minh/quay-banh-muc19` gồm MQ01–MQ09. MQ10 được hợp nhất sau ở [63f07c9](https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/63f07c9b72ceeebee9c3759f409e89ebacf320cd). |
 | Đặng Thị Hương Giang · 202418889 · [giang1804ct-sudo](https://github.com/giang1804ct-sudo) | Tiến trình, lưu trữ, UC01/05/06/08, SD3–4, Observer, Adapter và G01–G10 | [PR #2](https://github.com/NgocMihMicamica/Ti-m-Goblin/pull/2) từ `giang/chien-dich-muc19` gồm GC01–GC10. |
 
-Giang nói slide 1–14. Minh nói slide 15–28 và thực hiện demo ở slide 27. Xem [PowerPoint](Thuyet-trinh-Nhom-90.pptx), [kịch bản bảo vệ](Kich-ban-va-van-dap.docx) và thẻ **Theo dõi mục 19** trong [checklist](Checklist-Nhom-90.xlsx).
+Giang nói slide 1–14. Minh nói slide 15–28 và thực hiện demo ở slide 27. Xem [PowerPoint](Thuyet-trinh-Nhom-90.pptx) và Phụ lục E của [báo cáo học phần](Bao-cao-Nhom-90.pdf).
 
 ## Minh · 10 commit
 

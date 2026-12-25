@@ -4,14 +4,15 @@
     \@coverhead
     \vspace{1em}
     \textbf{\fontsize{14pt}{0pt}\selectfont \@specialization\\}
-    \vspace{5em}
-    \begin{tabular}{ll}
+    \vspace{3.9em}
+    \begin{tabularx}{.92\textwidth}{@{}lY@{}}
       \textbf{Sinh viên thực hiện:} &
         \begin{tabular}[t]{@{}l@{}}\@members\end{tabular}\\[1ex]
       \textbf{Nhóm:} & \reportgroup\\[1ex]
-      \ifx\@advisor\@empty\else\textbf{Giảng viên hướng dẫn:} & \@advisor\\[1ex]\fi
-      \ifx\@classcode\@empty\else\textbf{Mã lớp học:} & \@classcode\\[1ex]\fi
-    \end{tabular}
+      \ifx\@classcode\@empty\else\textbf{Mã lớp học phần:} & \@classcode\\[1ex]\fi
+      \textbf{Giảng viên hướng dẫn:} & \@advisor\\[1ex]
+      \textbf{Đơn vị:} & \@school\\[1ex]
+    \end{tabularx}
     \@coverfoot
 }
 \makeatother

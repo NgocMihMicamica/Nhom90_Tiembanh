@@ -47,7 +47,7 @@ Giao diện ghi mọi kết cục vào album, gọi \code{finishRun()} cho kết
 Giang phụ trách SD3 và SD4. Người chơi chọn Tiếp tục khi có bản đầu ngày. Giao diện đọc qua SaveSystem, kiểm tra miền và dựng lại phiên từ bản hợp lệ. startDay ghi mốc đầu ngày trước khi tạo BakerySession và hiển thị thoại.
 
 \begin{figure}[H]\centering\resizebox{.98\linewidth}{!}{\input{Hinh/SD4}}\caption{SD4, khôi phục đầu ngày qua cổng lưu trữ}\label{fig:sd4}\end{figure}
-Khi đọc hoặc phân tích JSON lỗi, SaveSystem thử bản nhớ tạm của phiên. Menu ẩn nút nếu không có mốc hợp lệ. Ca mẫu dùng MemoryStorage và giữ tiến trình chính ở khóa lưu thật. G01–G03 kiểm tra ba trường hợp khôi phục, dữ liệu sai và lỗi ghi.
+Khi đọc hoặc phân tích JSON lỗi, SaveSystem thử bản nhớ tạm của phiên. Menu ẩn nút nếu không có mốc hợp lệ. Ca mẫu dùng MemoryStorage, độc lập với lượt chơi chính. G01–G03 kiểm tra ba trường hợp khôi phục, dữ liệu sai và lỗi ghi.
 \clearpage
 \subsection{Dữ liệu và khôi phục đầu ngày}\label{sec:storage}
 Dữ liệu của game có bốn vòng đời, từ cấu hình đọc chung đến bộ sưu tập tồn tại qua nhiều lượt. Bản chụp đầu ngày là điểm phục hồi của cả Tiếp tục và Thử lại. Bảng~\ref{tab:dulieu} ghi dữ liệu thuộc từng nhóm.
@@ -73,4 +73,6 @@ Dữ liệu của game có bốn vòng đời, từ cấu hình đọc chung đ�
 \noindent\textbf{Thử lại.} Khi nhận kết cục xấu, nút Thử lại truyền bản đầu ngày \code{morning} của phiên giao diện. Cả hai luồng dùng chung \code{startDay(progress)} để tái tạo quầy, đĩa và lò, sau đó hiện hội thoại trước khi mở cửa. Bước khôi phục dựng lại đúng số và cấp lò từ dữ liệu đã lưu.
 
 \noindent\textbf{Album.} Dịch vụ lưu album dưới khóa riêng, cùng địa chỉ trang và hồ sơ trình duyệt. Khi chốt một lượt hoàn thành, \code{finishRun()} bỏ tiến trình hiện hành, còn danh sách kết cục và kỷ lục tổng thu vẫn có thể đọc lại. G09 kiểm tra trực tiếp hai khóa dữ liệu này.
+\clearpage
+\input{NoiDung/DoiChieuTuongTac}
 \clearpage

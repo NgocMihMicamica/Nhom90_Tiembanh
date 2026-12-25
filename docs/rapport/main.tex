@@ -13,6 +13,8 @@
 \fi
 
 \usepackage{needspace}
+\usepackage{longtable}
+\graphicspath{{Images/}{../minh-chung/}{MinhChung/}}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
 
 \title{Tiệm Bánh Góc Phố}
@@ -24,9 +26,11 @@
 \degreemonth{12}
 \degreeyear{2026}
 \members{Đặng Ngọc Minh (202418947)\\Đặng Thị Hương Giang (202418889)}
-\advisor{} % Điền khi có tên giảng viên được nhóm xác nhận.
-\classcode{} % Mã lớp mở theo thời khóa biểu, điền nếu cần và đã xác nhận.
+\input{MoDau/ThongTinBia}
 \newcommand{\reportgroup}{90}
+% Mốc nhánh main thực tế dùng để đối chiếu mã và làm lại kiểm thử cho ấn bản này.
+\newcommand{\reportcommithash}{8e9218c6fd9b64d0cd51f4e69a1e46bbd5a75f6b}
+\newcommand{\reportrevision}{\href{https://github.com/NgocMihMicamica/Ti-m-Goblin/tree/\reportcommithash}{\code{8e9218c}}}
 
 \newcommand{\code}[1]{\texttt{\fontsize{11pt}{13pt}\selectfont #1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}

@@ -25,9 +25,7 @@ Khay cốt & \#cake giữ cốt sống người chơi vừa chọn cho đến kh
 hold, take.\\
 \code{ServingPlate}
 
-Chiếc đĩa dùng chung & \#cake giữ chiếc vừa ra lò và thay tham chiếu sau mỗi lần phủ topping.
-
-place, cover, clear.\\
+Chiếc đĩa dùng chung & \#cake giữ chiếc vừa ra lò. \code{place(cake)} đặt bánh lên đĩa, \code{cover(cake)} thay bánh trên đĩa bằng đối tượng đã bọc, \code{clear()} trả bánh và làm trống đĩa. \code{BakerySession.decorate(topping)} mới tạo lớp bọc.\\
 \code{CustomerQueue}
 
 Quầy khách & \#slots giữ ba vị trí. Giá trị null đánh dấu một chỗ trống có thể nhận khách mới.
@@ -71,7 +69,7 @@ tip.\\
 
 \clearpage
 \begin{table}[H]\centering
-\caption{Đồng hồ và trạng thái chiến dịch}
+\caption{Đồng hồ và trạng thái của Tiến trình 5 ngày}
 \label{tab:entities2}
 \small
 \begin{tabularx}{\linewidth}{@{}P{4.0cm}Y@{}}\toprule
@@ -83,7 +81,7 @@ tip.\\
 advance.\\
 \code{Wallet}
 
-Ví chiến dịch & \#balance là xu khả dụng. \#revenue chỉ cộng tiền bánh và tip, độc lập với vốn và chi mua lò.
+Ví của lượt chơi & \#balance là xu khả dụng. \#revenue chỉ cộng tiền bánh và tip, độc lập với vốn và chi mua lò.
 
 spend, earn.\\
 \code{Reputation}
@@ -130,10 +128,10 @@ unlock, snapshot.\\
 \clearpage
 
 \subsection{Quan hệ và sơ đồ lớp tổng thể}\label{sec:class}
-Hình chọn 20 trong 26 lớp khai báo ở domain, application và infrastructure. Hình thoi đen nằm ở phía chủ thể sở hữu thành phần. Hình thoi rỗng biểu thị quầy tập hợp những lượt khách đã được tạo riêng. Đầu tam giác rỗng hướng về lớp cha. Các đường ghép nối bổ sung và quan hệ thực thi hợp đồng lưu trữ được phân tích ngay sau hình.
+Hình chọn 20 trong 26 lớp ở \code{domain}, \code{application} và \code{infrastructure}. Màu xanh chỉ nhóm quầy bánh, màu hổ phách chỉ nhóm Tiến trình 5 ngày. Nền tím chỉ lớp điều phối chung. Hình thoi đen nằm ở phía chủ thể sở hữu thành phần. Hình thoi rỗng biểu thị quầy tập hợp những lượt khách đã được tạo riêng. Đầu tam giác rỗng hướng về lớp cha. Các đường ghép nối bổ sung và quan hệ thực thi hợp đồng lưu trữ được phân tích ngay sau hình.
 
 \begin{figure}[H]\centering\resizebox{.98\linewidth}{!}{\input{Hinh/Lop}}\caption{Sơ đồ lớp tổng thể của hai phân hệ}\label{fig:class}\end{figure}
-Mỗi phiên tạo từ một đến hai lò. Khách giữ một giá trị đơn hàng. Phiên dùng một khay cốt, một đĩa và một đồng hồ. Tiến trình sở hữu cả ví và uy tín. Phiên tạo DaySummary từ ảnh chụp sổ ngày, đồng thời chuyển kết quả tới giao diện để SaveSystem cập nhật EndingAlbum. Lò giữ bánh khi nướng rồi trả lại cùng đối tượng, vì bánh tiếp tục tồn tại trên đĩa. Dấu * chỉ phương thức được thừa hưởng. Dấu \# trong ô lớp là cú pháp trường riêng JavaScript.
+Mỗi phiên tạo từ một đến hai lò. Khách giữ một giá trị đơn hàng. Phiên dùng một khay cốt, một đĩa và một đồng hồ. Tiến trình sở hữu cả ví và uy tín. Phiên tạo DaySummary từ ảnh chụp sổ ngày, đồng thời chuyển kết quả tới giao diện để SaveSystem cập nhật EndingAlbum. Lò giữ bánh khi nướng rồi trả lại cùng đối tượng, vì bánh tiếp tục tồn tại trên đĩa. Các quan hệ với đồng hồ, tổng kết và kho lưu được mô tả tiếp ở sơ đồ tương tác. Dấu \# biểu thị trường riêng của JavaScript.
 \clearpage
 
 \subsection{Quan hệ giữa hai phân hệ và các mẫu thiết kế}\label{sec:patterns}
@@ -178,7 +176,9 @@ config/ & story.js chứa lời thoại, thực đơn và bốn kết cục. rul
 \bottomrule\end{tabularx}\end{table}
 Bốn nguyên lý hướng đối tượng thể hiện trong luồng giao đơn. Trạng thái và đồng hồ được đóng gói bằng trường riêng. Order.differences và Customer.evaluate che giấu phép tính. Ba lớp khách thường, VIP và nhà phê bình cùng thừa hưởng Customer. Lớp khách lễ hội mở rộng khách thường. Cùng một lời gọi evaluate sẽ chọn phương thức hoặc luật tip của đúng đối tượng khi chạy.
 
-Mở rộng phần quầy bằng FestivalCustomer chỉ cần thêm cấu hình ngày 5 và ánh xạ hiển thị. M07 kiểm tra cùng công thức qua ba loại khách. Mở rộng phần chiến dịch bằng ShiftJournal chỉ cần đăng ký một hàm nhận. G06 chứng minh tháo bộ nhận ấy vẫn cho phép bộ nhận khác hoạt động. Quy ước mã dùng PascalCase cho lớp, camelCase cho phương thức và dấu \# cho thuộc tính riêng.
+Mở rộng phần quầy bằng FestivalCustomer chỉ cần thêm cấu hình ngày 5 và ánh xạ hiển thị. M07 kiểm tra cùng công thức qua ba loại khách. Mở rộng phần Tiến trình 5 ngày bằng ShiftJournal chỉ cần đăng ký một hàm nhận. G06 chứng minh tháo bộ nhận ấy vẫn cho phép bộ nhận khác hoạt động. Quy ước mã dùng PascalCase cho lớp, camelCase cho phương thức và dấu \# cho thuộc tính riêng.
 \begin{figure}[H]\centering\resizebox{.9\linewidth}{!}{\input{Hinh/TrangThai}}\caption{Vòng đời chiếc bánh ở lò cấp 1}\label{fig:state}\end{figure}
 
+\clearpage
+\input{NoiDung/TrachNhiemVaKetHop}
 \clearpage

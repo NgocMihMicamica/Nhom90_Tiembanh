@@ -1,0 +1,120 @@
+\subsection*{D. Ma trận đối chiếu 20 tiêu chí}\phantomsection\label{sec:appendix-rubric}
+\addcontentsline{toc}{subsection}{D. Ma trận đối chiếu 20 tiêu chí}
+Trình tự đọc đi từ yêu cầu đến mã và kết quả. Các liên kết số trang dẫn tới bảng hoặc mục của bản PDF này. Bảng dùng số thứ tự trong phiếu yêu cầu nhóm hai người. Phần đánh giá chất lượng và chấm điểm thuộc giảng viên.
+
+\begingroup\small
+\begin{longtable}{@{}P{.8cm}P{5.35cm}P{7.7cm}@{}}
+\caption{Từ tiêu chí đến thiết kế, mã và ca thử}\label{tab:rubric}\\
+\toprule\textbf{Số} & \textbf{Yêu cầu đối chiếu} & \textbf{Minh chứng trong báo cáo hoặc kho mã}\\\midrule
+\endfirsthead
+\toprule\textbf{Số} & \textbf{Yêu cầu đối chiếu} & \textbf{Minh chứng trong báo cáo hoặc kho mã}\\\midrule
+\endhead
+1 & Bài toán, tác nhân và ít nhất tám ca sử dụng. & Bối cảnh (tr.~\pageref{sec:problem}), tám ca (tr.~\pageref{sec:use}) và hợp đồng (tr.~\pageref{sec:use-contracts}).\\
+2 & Phân tích ít nhất 15 lớp thực thể, giải thích dữ liệu. & 16 thực thể quầy và Tiến trình 5 ngày (tr.~\pageref{sec:entities}), giải thích thiết bị, khách, ví và album.\\
+3 & Tối thiểu tám quy tắc nghiệp vụ gắn với phương thức. & R01--R10 (tr.~\pageref{sec:rules}) và ngưỡng cấu hình (tr.~\pageref{sec:tuning}).\\
+4 & Tách giao diện và xử lý đúng ranh giới. & Kiến trúc (tr.~\pageref{sec:arch}) và pha chơi (tr.~\pageref{sec:phase}), kiểm mua qua G04.\\
+5 & Sơ đồ lớp tổng thể ít nhất 16 lớp, khớp mã. & Hình~\ref{fig:class}, tr.~\pageref{fig:class}, gồm 20 lớp với thuộc tính và hành vi chọn từ mã.\\
+6 & Kế thừa, thực thi, kết tập, hợp thành, phụ thuộc. & Bảng~\ref{tab:relations}, tr.~\pageref{tab:relations}, đối chiếu bằng các cặp lớp và hợp đồng StoragePort.\\
+7 & Bốn sơ đồ tương tác, mỗi thành viên phụ trách hai. & SD1 và SD2 ở tr.~\pageref{sec:sd1} và \pageref{sec:sd2}. SD3 và SD4 ở tr.~\pageref{sec:sd3} và \pageref{sec:sd4}.\\
+8 & Kiến trúc ít nhất ba tầng, mô-đun khớp chiều gọi. & Bảng~\ref{tab:arch}, tr.~\pageref{sec:arch}, cùng các thư mục presentation, application, domain, infrastructure và config.\\
+9 & Ba mẫu thiết kế phù hợp với bài toán. & Decorator, Observer, Adapter (tr.~\pageref{sec:patterns}).\\
+10 & Chỉ rõ vai trò của lớp trong mỗi mẫu. & Sơ đồ vai trò (tr.~\pageref{sec:patternfig}) và hợp đồng sự kiện (tr.~\pageref{sec:interaction-contract}).\\
+11 & Phối hợp qua đa hình, ủy quyền và khởi tạo. & Tr.~\pageref{sec:phase}, \pageref{sec:patternfig} và \pageref{sec:sd2}, ca M05 và G06.\\
+12 & Đánh giá hiệu quả và thực hành mở rộng. & Tr.~\pageref{sec:extensions}. MQ01 dùng cấu hình tip lễ hội, GC07--GC08 bổ sung Tim vào Sổ ca.\\
+13 & Đóng gói, trừu tượng hóa và xác thực dữ liệu. & Tr.~\pageref{sec:roles} và \pageref{sec:storage-cases}. M10 kiểm đầu vào bếp, G02 kiểm mốc.\\
+14 & Kế thừa và đa hình trong mã chạy. & Tr.~\pageref{sec:queue-design}. M07 so tip thường, VIP và lễ hội trên cùng công thức.\\
+15 & Một trách nhiệm mỗi lớp, hợp đồng gọn. & Tr.~\pageref{sec:ownership} và \pageref{sec:money-design}. Khay, lò, đĩa, ví và sổ có trách nhiệm riêng.\\
+16 & Ghép nối hai phần qua giao diện ổn định. & Tr.~\pageref{sec:extensions} và \pageref{sec:storage-cases}. StoragePort, SessionEvents, G06 và GC09.\\
+17 & Gói một tệp chạy được trên máy khác. & Tr.~\pageref{sec:package}, \code{launcher.go}, tệp EXE Windows x64 và cách chạy.\\
+18 & Ít nhất 20 ca kiểm thử có dữ liệu mẫu. & Tr.~\pageref{sec:tests0} đến \pageref{sec:fullrun}. 35/35 ca, gồm 20 ca cơ sở và 15 ca bổ sung.\\
+19 & Xử lý ngoại lệ, tách cấu hình, Git 10 + 10. & Tr.~\pageref{sec:storage-cases}, \pageref{sec:git-evidence} và \pageref{sec:appendix-shas}. Luật tĩnh dùng chung ở \code{dist/config}.\\
+20 & Báo cáo, README, demo và phân công trình bày. & Bảng~\ref{tab:phancong}, hướng dẫn ở tr.~\pageref{sec:manual-replay}, mã nguồn, tệp EXE và bộ 28 slide.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\noindent\textbf{Cách xem các tiêu chí 17--20.}
+\begin{itemize}
+\item Tiêu chí 17: lấy tệp EXE trong \code{release} và chạy ở một thư mục riêng. Kiểm tra trình duyệt tải được màn hình, phông và hình bánh. Mở ca mẫu ngày 4 để xác nhận đường dẫn và dữ liệu của bản đóng gói.
+\item Tiêu chí 18: chạy \code{npm test} ở thư mục gốc. Đối chiếu 18 ca quầy và 17 ca Tiến trình 5 ngày. M05 kiểm việc bọc topping. G10 kiểm mốc sáng, nâng cấp và album sau toàn bộ năm ngày.
+\item Tiêu chí 19: kiểm \code{saves.js} và các tệp cấu hình. Chọn mỗi tài khoản một commit thay đổi logic và một commit kiểm thử. Từ Phụ lục E có thể đi thẳng vào diff và xem phần nào của báo cáo liên quan.
+\item Tiêu chí 20: trình chiếu 28 slide, bàn giao ở slide 15 và mở bản chạy ở slide 27. Mục~\ref{sec:manual-replay} có điều kiện đầu vào và dấu hiệu cần nhìn thấy cho từng lượt demo.
+\end{itemize}
+
+\clearpage
+\subsection*{E. Mã commit theo thành viên}\phantomsection\label{sec:appendix-shas}
+\addcontentsline{toc}{subsection}{E. Mã commit theo thành viên}
+Mỗi mã ngắn trong hai bảng mở đúng commit trên GitHub. Danh sách ghi các thay đổi theo tài khoản công khai của thành viên. Trạng thái hợp nhất của chuỗi MQ và GC được kiểm trực tiếp với nhánh chính. Nhật ký và ảnh chạy thử liên kết từ bảng minh chứng trong kho.
+
+\begin{table}[H]\centering\small
+\caption*{Mười việc của NgocMihMicamica}
+\begin{tabularx}{\linewidth}{@{}P{1.3cm}Y P{2.35cm}@{}}\toprule
+\textbf{Mã} & \textbf{Thay đổi} & \textbf{Commit}\\\midrule
+MQ01 & Đưa tip thưởng lễ hội vào cấu hình & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/10ab920fe7c1aeb8610a9767543b85778812ff5c}{\code{10ab920f}}\\
+MQ02 & Kiểm tra tip tại ngưỡng kiên nhẫn & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/026a7a9221e80f15624294f137a63dd36735117f}{\code{026a7a92}}\\
+MQ03 & Kiểm tra mốc chín và cháy ở lò cấp 2 và 3 & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/fd0d5a95d050220779484c2eedf8439cce65fa68}{\code{fd0d5a95}}\\
+MQ04 & Kiểm tra lấy cốt hai lần chỉ trừ vốn một lần & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/884c4f45c97fce70f14fd5b989da0ba919b8b0fa}{\code{884c4f45}}\\
+MQ05 & Kiểm tra giao bánh thay sai một topping & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/beaf368ecc1e91d2bac1db2279b78ef11b50dfe8}{\code{beaf368e}}\\
+MQ06 & Kiểm tra Cô Mai nhận sai cốt lần đầu & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/e9f5d82ee73c74a701de2fa568d98d7107301b66}{\code{e9f5d82e}}\\
+MQ07 & Kiểm tra giới hạn thời gian làm lại & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/85fa9ff43c4c19ce1ae89ebef6c213c777fec163}{\code{85fa9ff4}}\\
+MQ08 & Kiểm tra giao đúng khách sau khi đổi ghim & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/64484c8672f8a2baba3b44bae62fe93c1b3ac582}{\code{64484c86}}\\
+MQ09 & Kiểm tra bánh trong lò khi khách rời quầy & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/54332745227d6c10dc8bd967902cbe82fe218260}{\code{54332745}}\\
+MQ10 & Ghi minh chứng hai lượt giao bánh cho Cô Mai & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/f838d41fc11f286dcb21081d1f12e2cdbab308c6}{\code{f838d41f}}\\
+\bottomrule\end{tabularx}\end{table}
+
+\begin{table}[H]\centering\small
+\caption*{Mười việc của giang1804ct-sudo}
+\begin{tabularx}{\linewidth}{@{}P{1.3cm}Y P{2.35cm}@{}}\toprule
+\textbf{Mã} & \textbf{Thay đổi} & \textbf{Commit}\\\midrule
+GC01 & Đưa điều kiện đạt ba sao vào cấu hình & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/863b2c85d97f85e613eef6be7f2bab5be50f47bf}{\code{863b2c85}}\\
+GC02 & Kiểm tra khôi phục bản lưu khi đọc lỗi & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/09ae7f465c3d15d0e1023a3fbf52407dd323498a}{\code{09ae7f46}}\\
+GC03 & Ghi lại tiến trình sau lỗi đầy bộ nhớ & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/98c8f30f65d6632c14336d17af5b55fab3adb614}{\code{98c8f30f}}\\
+GC04 & Kiểm tra hồi Tim khi sang ngày & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/e0300e8466ab3ff507609ecebe14cd8ebfcfd5e9}{\code{e0300e84}}\\
+GC05 & Kiểm tra mua trang trí khi thiếu và vừa đủ xu & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/f26f339705a228ce91dc7befc8e3d3b178cc0689}{\code{f26f3397}}\\
+GC06 & Đọc album có mã trùng hoặc mã lạ & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/57e3361830ded86c2a9415dec062ce4e623189f3}{\code{57e33618}}\\
+GC07 & Ghi mức thưởng phạt Tim vào Sổ ca & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/72a978c7e10407f9d5e78fa677a05568a7804052}{\code{72a978c7}}\\
+GC08 & Hiện Tim thưởng phạt trên từng đơn & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/38c2cdf5252adcad88f07c0535fbb4e47c94fa5d}{\code{38c2cdf5}}\\
+GC09 & Kiểm tra ca chính và hai ca mẫu lưu độc lập & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/1df5a0a1ce4f5b19716abc8c2c9a244b020aa06a}{\code{1df5a0a1}}\\
+GC10 & Ghi minh chứng khôi phục đầu ngày theo SD4 & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/acb29f8b1bd44e5f47cbb238286f5fbcc8ceedf7}{\code{acb29f8b}}\\
+\bottomrule\end{tabularx}\end{table}
+
+\clearpage
+\subsection*{F. Ảnh minh chứng giao bánh và khôi phục}\phantomsection\label{sec:appendix-images}
+\addcontentsline{toc}{subsection}{F. Ảnh minh chứng giao bánh và khôi phục}
+Hai ảnh Sổ ca đến từ \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/blob/main/docs/minh-chung/quay-banh.md}{minh chứng MQ10}, trong lần chạy trình duyệt Edge qua Playwright. Lần đầu khách chờ làm lại và tiệm nhận 0 xu. Lần sau, cửa sổ hiển thị 100 xu gồm giá bánh và tip cùng mức thưởng 1 Tim. Kết quả này đối chiếu với nhánh \code{retry} và \code{perfect} của SD2.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.87\linewidth]{minh-luot-1.png}
+\caption*{MQ10. Sổ ca sau khi giao bánh thiếu kẹo cốm}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.87\linewidth]{minh-luot-2.png}
+\caption*{MQ10. Sổ ca sau khi giao đúng chiếc bánh mới}
+\end{figure}
+
+\clearpage
+Hai ảnh \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/blob/main/docs/minh-chung/luu-tru.md}{GC10} chụp trước và sau khi tải lại, gồm mốc ngày 1 và một lò cấp 1. Sau khi mở lại trang chính, nút Tiếp tục dựng ca từ mốc sáng đã lưu. Các số quan sát được là ngày 1, 30 xu, một lò và cấp lò 1. Dữ liệu quầy đang làm dở được tạo lại theo hướng dẫn.
+
+\begin{figure}[H]\centering
+\begin{minipage}[t]{.47\linewidth}\centering
+\includegraphics[width=\linewidth]{giang-truoc.png}
+\caption*{GC10. Lượt đang chơi trước khi tải lại}
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}\centering
+\includegraphics[width=\linewidth]{giang-sau.png}
+\caption*{GC10. Mốc sáng sau khi chọn Tiếp tục}
+\end{minipage}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption*{Đối chiếu bốn giá trị trước và sau}
+\begin{tabularx}{\linewidth}{@{}Y rr@{}}\toprule
+\textbf{Giá trị} & \textbf{Trước khi tải lại} & \textbf{Sau Tiếp tục}\\\midrule
+Ngày chơi & 1 & 1\\
+Ví (xu) & 30 & 30\\
+Số lò & 1 & 1\\
+Cấp lò & 1 & 1\\\bottomrule
+\end{tabularx}\end{table}
+
+Một mốc sáng giữ thiết bị và uy tín của ngày tương ứng. Ảnh không chứng minh việc lưu các bước làm dở, bởi SD4 phục hồi từ đầu ngày. Để thử tình huống có hai lò cấp 2 và 4 Tim, mở cấu hình ngày 4 hoặc chạy G01.

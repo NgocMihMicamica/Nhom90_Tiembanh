@@ -1,14 +1,18 @@
-\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex,
-  state/.style={draw=black!58,rounded corners=2pt,minimum width=2.63cm,minimum height=.84cm,align=center,fill=blue!4}]
-\node[state] (raw) at (1.45,0) {\texttt{raw}\\Sống};
-\node[state] (baking) at (5.15,0) {\texttt{baking}\\Đang nướng};
-\node[state,fill=green!10] (baked) at (9.0,0) {\texttt{baked}\\Chín};
-\node[state,fill=red!7] (burnt) at (12.80,0) {\texttt{burnt}\\Cháy};
-\node[fill=black,circle,inner sep=1.6pt] (begin) at (.02,.82) {};
-\draw[->] (begin) -| (raw.north);
-\draw[->] (raw.east) -- (baking.west) node[midway,above=12pt,font=\scriptsize]{Cho vào lò};
-\draw[->] (baking.east) -- (baked.west) node[midway,above=12pt,font=\scriptsize]{Đạt 5 giây};
-\draw[->] (baked.east) -- (burnt.west) node[midway,above=12pt,font=\scriptsize]{Đạt 9 giây};
-\draw[->] (baking.south) -- ++(0,-.38) -| node[pos=.30,below,font=\scriptsize]{Lấy ra sớm ngoài hướng dẫn} (raw.south);
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,
+ state/.style={draw=black!57,rounded corners=2pt,minimum width=2.42cm,minimum height=.90cm,align=center,fill=blue!6,font=\small},
+ lbl/.style={fill=white,inner sep=1.4pt,font=\fontsize{8.1pt}{10pt}\selectfont,text=black}]
+\node[state] (raw) at (2.05,0) {\texttt{raw}\\Sống};
+\node[state] (baking) at (6.02,0) {\texttt{baking}\\Đang nướng};
+\node[state,fill=green!12] (baked) at (9.99,0) {\texttt{baked}\\Chín};
+\node[state,fill=red!9] (burnt) at (13.96,0) {\texttt{burnt}\\Cháy};
+\node[fill=black,circle,inner sep=1.9pt] (start) at (.24,0) {};
+\node[circle,draw=black,minimum size=8pt,inner sep=0pt] (end) at (15.90,0) {};
+\node[circle,fill=black,minimum size=3.7pt,inner sep=0pt] at (end.center) {};
+\draw[->] (start) -- (raw);
+\draw[->] (raw.east) -- node[lbl,above=5pt]{Cho vào lò} (baking.west);
+\draw[->] (baking.east) -- node[lbl,above=5pt]{Đạt 5 giây} (baked.west);
+\draw[->] (baked.east) -- node[lbl,above=5pt]{Đạt 9 giây} (burnt.west);
+\draw[->] (burnt) -- (end);
+\draw[->] (baked.north) -- (9.99,1.04) -- node[lbl,above=3pt]{Giao hoặc bỏ bánh} (15.90,1.04) -- (end.north);
+\draw[->] (baking.south) -- (6.02,-1.00) -- node[lbl,below=4pt]{Lấy ra sớm ngoài bước hướng dẫn} (2.05,-1.00) -- (raw.south);
 \end{tikzpicture}
-
