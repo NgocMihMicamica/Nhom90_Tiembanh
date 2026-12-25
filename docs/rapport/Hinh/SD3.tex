@@ -1,27 +1,27 @@
 \input{Hinh/SequenceStyle}
 \begin{tikzpicture}[sequence,x=1.06cm,y=-.85cm]
 \node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (1.66,.48){\texttt{main.js}};
-\draw[life] (1.66,.98)--(1.66,11.13);
+\scoped[on background layer] \draw[life] (1.66,.98)--(1.66,11.13);
 \node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (5.0,.48){\texttt{:BakerySession}};
-\draw[life] (5.0,.98)--(5.0,11.13);
+\scoped[on background layer] \draw[life] (5.0,.98)--(5.0,11.13);
 \node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (8.34,.48){\texttt{:DaySummary}};
-\draw[life] (8.34,.98)--(8.34,11.13);
+\scoped[on background layer] \draw[life] (8.34,.98)--(8.34,11.13);
 \node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (11.68,.48){\texttt{EndingEvaluator}};
-\draw[life] (11.68,.98)--(11.68,11.13);
+\scoped[on background layer] \draw[life] (11.68,.98)--(11.68,11.13);
 \node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (15.02,.48){\texttt{store:SaveSystem}};
-\draw[life] (15.02,.98)--(15.02,11.13);
+\scoped[on background layer] \draw[life] (15.02,.98)--(15.02,11.13);
 \draw[message] (1.66,1.5) -- node[msg]{\texttt{tick(dt) / serve(id)}} (5.0,1.5);
 \draw[message] (5.0,2.03) -- node[msg]{\texttt{new DaySummary(...)}} (8.34,2.03);
 \draw[message] (5.0,2.59) -- node[msg]{\texttt{evaluate(session)}} (11.68,2.59);
 \draw[response] (11.68,3.12) -- node[msg]{Mã kết cục hoặc null} (5.0,3.12);
 \draw[signal] (5.0,3.65) -- node[msg]{summary qua SessionEvents} (1.66,3.65);
-\draw[around] (.13,3.98) rectangle (16.55,11.08);
+\scoped[on background layer] \draw[around] (.13,3.98) rectangle (16.55,11.08);
 \node[tag] at (.13,3.98){alt};
 \node[guard] at (1.05,4.22){[Có kết cục]};
 \draw[message] (1.66,4.83) -- node[msg]{\texttt{unlockEnding(ending, totalEarnedMoney)}} (15.02,4.83);
 \draw[message] (1.66,5.47) -- node[msg]{[Kết cục khác bad] \texttt{finishRun()}} (15.02,5.47);
 \node[guard] at (.38,6.16){Giao diện hiện Tổng kết. Bấm Xem kết cục mới mở màn hình kết thúc.};
-\draw[around,densely dashed] (.13,6.71)--(16.55,6.71);
+\scoped[on background layer] \draw[around,densely dashed] (.13,6.71)--(16.55,6.71);
 \node[guard] at (.38,6.95){[Đạt ngày 1--4, kết cục bằng null]};
 
 \node[guard] at (.38,7.57){Giao diện hiện Tổng kết. Người chơi chọn Cửa hàng, tùy chọn nâng cấp rồi Sang ngày mới.};

@@ -6,6 +6,10 @@
 \begin{tikzpicture}[x=1cm,y=-1cm,
   card/.style={draw=classink!72,rounded corners=1.4pt,minimum width=3.35cm,minimum height=1.38cm,inner sep=1.7pt,align=center,font=\fontsize{8.1pt}{10.5pt}\selectfont},
   wire/.style={draw=classink,line width=.64pt},
+  comp/.style={wire,{Diamond[length=2.3mm]}-},
+  create/.style={wire,densely dashed,-{Stealth[open,length=2mm]}},
+  service/.style={card,draw=classink!68,densely dashed,fill=black!3,minimum height=.65cm},
+  relationtext/.style={fill=white,inner sep=1.3pt,text=classink,font=\fontsize{7.2pt}{9pt}\selectfont},
   mult/.style={fill=white,text=classink,inner sep=1.6pt,font=\sffamily\scriptsize},
   legend/.style={font=\sffamily\fontsize{8.3pt}{10.6pt}\selectfont,text=classink,align=center,inner sep=1pt}]
 \newcommand{\classcard}[7]{%
@@ -26,10 +30,11 @@
 \classcard{regular}{4.25}{6.75}{RegularCustomer}{bakeryfill}{kind, limit}{constructor(data)}
 \classcard{vip}{8.5}{6.75}{VIPCustomer}{bakeryfill}{kind, limit}{tip()}
 \classcard{rep}{12.75}{6.75}{Reputation}{progressfill}{\#hearts}{change(amount)}
-\classcard{clock}{0}{9}{ServiceClock}{progressfill}{\#left, \#elapsed}{advance(seconds)}
+\classcard{clock}{12.75}{9}{ServiceClock}{progressfill}{\#left, \#elapsed}{advance(seconds)}
 \classcard{festival}{4.25}{9}{FestivalCustomer}{bakeryfill}{kind}{tip()}
 \classcard{summary}{8.5}{9}{DaySummary}{progressfill}{net, passed, stars}{constructor(...)}
-\classcard{album}{12.75}{9}{EndingAlbum}{progressfill}{\#unlocked, \#highScore}{unlock(id, score)}
+\classcard{album}{0}{9}{EndingAlbum}{progressfill}{\#unlocked, \#highScore}{unlock(id, score)}
+\node[service] (save) at (0,10.88) {\texttt{SaveSystem}};
 \draw[wire] (wrap.east) -- (cake.west);
 \draw[wire,{Diamond[open,length=2.3mm]}-] (oven.west) -- (cake.east)
  node[mult,above=4.2pt,pos=.48]{0..1};
@@ -50,6 +55,11 @@
 \draw[wire] (critic.north) -- (0,5.63) -- (4.25,5.63);
 \draw[wire] (vip.north) -- (8.5,5.63) -- (4.25,5.63);
 \draw[wire,-{Triangle[open,length=2.35mm]}] (festival.north) -- (regular.south);
-\node[legend] at (6.375,10.1) {Xanh: Quầy bánh\qquad Hổ phách: Tiến trình 5 ngày\qquad Tím: Điều phối};
+\draw[comp] (campaign.east) -- (14.86,2.25) |- (rep.east);
+\draw[comp] ([yshift=-5pt]session.east) -- (15.23,0.176) |- (clock.east);
+\draw[create] ([yshift=7pt]session.east) -- (15.63,-0.246) |- (8.5,10.13)
+ node[relationtext,pos=.84,above=1.2pt]{\guillemotleft create\guillemotright} -- (summary.south);
+\draw[create] (save.north) -- node[relationtext,right=2pt]{\guillemotleft create\guillemotright} (album.south);
+\node[legend] at (9.3,10.88) {Xanh: Quầy bánh\quad Hổ phách: Tiến trình 5 ngày\quad Tím: Điều phối};
 \end{tikzpicture}
 \endgroup

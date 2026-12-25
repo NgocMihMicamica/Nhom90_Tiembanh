@@ -118,9 +118,9 @@
             \includegraphics[width=2.43cm, height=3.94cm]{Images/Logo_Hust.png}
         \end{figure}
         \vspace{1.5cm}
-        {\sffamily \fontsize{21pt}{0pt}\selectfont {\textbf{\MakeUppercase\@degree}}\\}
+        {\rmfamily \fontsize{21pt}{0pt}\selectfont {\textbf{\MakeUppercase\@degree}}\\}
         \vspace{2em}
-        {\sffamily \fontsize{17pt}{0pt}\selectfont {\textbf{\MakeUppercase\@title}}\\}
+        {\rmfamily \fontsize{17pt}{0pt}\selectfont {\textbf{\MakeUppercase\@title}}\\}
 }
 \newcommand{\@coverfoot}{ % Phần cuối chung của hai bìa
         \vfill

@@ -128,6 +128,6 @@ UC02 bấm lấy khi đĩa bận có thể kiểm bằng M04. UC03 thay một to
 
 Các ngưỡng thời gian là số giây mô phỏng. Chỉ tiêu lãi phải so trên sổ ngày sau khi trừ vốn của cả bánh làm sai và bánh đã bỏ, nếu các lần lấy cốt đó bị tính vốn. Tiền mua nâng cấp được ghi vào phép trừ ví. Ví đủ tiền có thể mua lò để tăng khả năng phục vụ ở ngày kế, dù kết quả lãi của ngày trước đã được khóa trong \code{DaySummary}.
 
-Đơn khớp topping kiểm theo tập hợp. Một thiếu và một thừa cùng lúc có độ lệch 1, vì thuật toán lấy số lớn hơn giữa số thiếu và số thừa. Hai thiếu và một thừa có độ lệch 2. Chẳng hạn, đơn bông lan kem dâu giá 50 xu. Bánh đúng cốt có kem và cốm thay cho dâu là trường hợp lệch một. Khách thường trả 30 xu và tip bằng 0. Với Cô Mai, bánh chín đúng cốt nhưng khác topping sẽ mở lượt sửa nếu quyền này còn.
+Đơn khớp topping kiểm theo tập hợp. Một thiếu và một thừa cùng lúc có độ lệch 1, vì thuật toán lấy số lớn hơn giữa số thiếu và số thừa. Hai thiếu và một thừa có độ lệch 2. Chẳng hạn, đơn bông lan kem dâu giá 50 xu. Bánh chín đúng cốt có kem và cốm thay cho dâu có độ lệch $\max(1,1)=1$. Với khách thường, VIP và lễ hội, trường hợp này thu 60\% giá đơn (30 xu), tip bằng 0 và giữ nguyên Tim. Với Cô Mai, bánh chín đúng cốt nhưng khác topping sẽ mở lượt sửa nếu quyền này còn.
 
 Ngày thua nhận 1 sao. Ngày đạt nhận ít nhất 2 sao. Ngày có lợi nhuận từ 130\% chỉ tiêu và ít nhất 4 Tim nhận 3. Với chỉ tiêu 80 xu, có 104 xu lãi và 4 Tim thì đạt 3 sao. Ngày có 103 xu lãi hoặc chỉ còn 3 Tim nhận 2 sao nếu vẫn đạt.

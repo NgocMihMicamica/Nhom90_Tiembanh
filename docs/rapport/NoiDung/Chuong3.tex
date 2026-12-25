@@ -128,10 +128,10 @@ unlock, snapshot.\\
 \clearpage
 
 \subsection{Quan hệ và sơ đồ lớp tổng thể}\label{sec:class}
-Hình chọn 20 trong 26 lớp ở \code{domain}, \code{application} và \code{infrastructure}. Màu xanh chỉ nhóm quầy bánh, màu hổ phách chỉ nhóm Tiến trình 5 ngày. Nền tím chỉ lớp điều phối chung. Hình thoi đen nằm ở phía chủ thể sở hữu thành phần. Hình thoi rỗng biểu thị quầy tập hợp những lượt khách đã được tạo riêng. Đầu tam giác rỗng hướng về lớp cha. Các đường ghép nối bổ sung và quan hệ thực thi hợp đồng lưu trữ được phân tích ngay sau hình.
+Hình trình bày 20 lớp chính và thêm \code{SaveSystem} để chỉ rõ ai tạo \code{EndingAlbum}. Các lớp được chọn từ \code{domain}, \code{application} và \code{infrastructure}. Màu xanh chỉ nhóm quầy bánh, màu hổ phách chỉ nhóm Tiến trình 5 ngày. Nền tím chỉ lớp điều phối chung. Hình thoi đen nằm ở phía chủ thể sở hữu thành phần. Hình thoi rỗng biểu thị quầy tập hợp những lượt khách đã được tạo riêng. Đầu tam giác rỗng hướng về lớp cha. Các đường ghép nối bổ sung và quan hệ thực thi hợp đồng lưu trữ được phân tích ngay sau hình.
 
 \begin{figure}[H]\centering\resizebox{.98\linewidth}{!}{\input{Hinh/Lop}}\caption{Sơ đồ lớp tổng thể của hai phân hệ}\label{fig:class}\end{figure}
-Mỗi phiên tạo từ một đến hai lò. Khách giữ một giá trị đơn hàng. Phiên dùng một khay cốt, một đĩa và một đồng hồ. Tiến trình sở hữu cả ví và uy tín. Phiên tạo DaySummary từ ảnh chụp sổ ngày, đồng thời chuyển kết quả tới giao diện để SaveSystem cập nhật EndingAlbum. Lò giữ bánh khi nướng rồi trả lại cùng đối tượng, vì bánh tiếp tục tồn tại trên đĩa. Các quan hệ với đồng hồ, tổng kết và kho lưu được mô tả tiếp ở sơ đồ tương tác. Dấu \# biểu thị trường riêng của JavaScript.
+Mỗi \code{BakerySession} tạo 1--2 lò, một khay cốt, một đĩa và một \code{ServiceClock}. \code{CampaignProgress} tạo và sở hữu cả \code{Wallet} lẫn \code{Reputation}. Hai mũi tên nét đứt chỉ việc khởi tạo. \code{BakerySession} tạo \code{DaySummary} khi chốt ngày. \code{SaveSystem} dựng \code{EndingAlbum} từ dữ liệu đã lưu khi đọc hoặc cập nhật bộ sưu tập. Dấu \# biểu thị trường riêng của JavaScript.
 \clearpage
 
 \subsection{Quan hệ giữa hai phân hệ và các mẫu thiết kế}\label{sec:patterns}

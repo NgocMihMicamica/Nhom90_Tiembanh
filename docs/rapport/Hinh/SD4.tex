@@ -1,20 +1,20 @@
 \input{Hinh/SequenceStyle}
 \begin{tikzpicture}[sequence,x=1.06cm,y=-.85cm]
 \node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (1.66,.48){\texttt{main.js}};
-\draw[life] (1.66,.98)--(1.66,8.96);
+\scoped[on background layer] \draw[life] (1.66,.98)--(1.66,8.96);
 \node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (5.0,.48){\texttt{store:SaveSystem}};
-\draw[life] (5.0,.98)--(5.0,8.96);
+\scoped[on background layer] \draw[life] (5.0,.98)--(5.0,8.96);
 \node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (8.34,.48){\texttt{StoragePort}};
-\draw[life] (8.34,.98)--(8.34,8.96);
+\scoped[on background layer] \draw[life] (8.34,.98)--(8.34,8.96);
 \node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (11.68,.48){\texttt{CampaignProgress}};
-\draw[life] (11.68,.98)--(11.68,8.96);
+\scoped[on background layer] \draw[life] (11.68,.98)--(11.68,8.96);
 \node[participant,fill=blue!6,text width=3.14cm,font=\fontsize{8pt}{9.5pt}\selectfont] at (15.02,.48){\texttt{:BakerySession}};
-\draw[life] (15.02,.98)--(15.02,8.96);
+\scoped[on background layer] \draw[life] (15.02,.98)--(15.02,8.96);
 \draw[message] (1.66,1.5) -- node[msg]{Tiếp tục đọc \texttt{progress}} (5.0,1.5);
 \draw[message] (5.0,2.04) -- node[msg]{\texttt{getItem(key)}} (8.34,2.04);
 \draw[response] (8.34,2.58) -- node[msg]{Dữ liệu JSON} (5.0,2.58);
 \draw[message] (5.0,3.15) -- node[msg]{\texttt{valid(data)}} (11.68,3.15);
-\draw[around] (.13,3.47) rectangle (16.55,8.86);
+\scoped[on background layer] \draw[around] (.13,3.47) rectangle (16.55,8.86);
 \node[tag] at (.13,3.47){alt};
 \node[guard] at (1.05,3.71){[Mốc hợp lệ, kể cả bản nhớ tạm hợp lệ sau lỗi đọc/giải mã]};
 \draw[response] (5.0,4.43) -- node[msg]{Mốc sáng đã xác thực} (1.66,4.43);
@@ -22,7 +22,7 @@
 \draw[message] (1.66,5.36) -- node[msg,align=center]{\texttt{saveMorning(saved)}} (5.0,5.36);
 \draw[message] (1.66,6.09) -- node[msg]{\texttt{new BakerySession(saved)} dựng lại lò, ví và Tim} (15.02,6.09);
 \draw[message] (1.66,6.80) -- node[msg]{Đăng ký Sổ ca rồi giao diện qua \texttt{subscribe}} (15.02,6.80);
-\draw[around,densely dashed] (.13,7.15)--(16.55,7.15);
+\scoped[on background layer] \draw[around,densely dashed] (.13,7.15)--(16.55,7.15);
 \node[guard] at (.38,7.39){[Không có mốc hợp lệ]};
 \draw[response] (5.0,8.20) -- node[msg]{\texttt{null}. Menu ẩn nút Tiếp tục} (1.66,8.20);
 

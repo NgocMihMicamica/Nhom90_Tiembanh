@@ -1,5 +1,4 @@
-\subsection*{D. Ma trận đối chiếu 20 tiêu chí}\phantomsection\label{sec:appendix-rubric}
-\addcontentsline{toc}{subsection}{D. Ma trận đối chiếu 20 tiêu chí}
+\reportappendix{Ma trận đối chiếu 20 tiêu chí}{sec:appendix-rubric}
 Trình tự đọc đi từ yêu cầu đến mã và kết quả. Các liên kết số trang dẫn tới bảng hoặc mục của bản PDF này. Bảng dùng số thứ tự trong phiếu yêu cầu nhóm hai người. Phần đánh giá chất lượng và chấm điểm thuộc giảng viên.
 
 \begingroup\small
@@ -13,13 +12,13 @@ Trình tự đọc đi từ yêu cầu đến mã và kết quả. Các liên k�
 2 & Phân tích ít nhất 15 lớp thực thể, giải thích dữ liệu. & 16 thực thể quầy và Tiến trình 5 ngày (tr.~\pageref{sec:entities}), giải thích thiết bị, khách, ví và album.\\
 3 & Tối thiểu tám quy tắc nghiệp vụ gắn với phương thức. & R01--R10 (tr.~\pageref{sec:rules}) và ngưỡng cấu hình (tr.~\pageref{sec:tuning}).\\
 4 & Tách giao diện và xử lý đúng ranh giới. & Kiến trúc (tr.~\pageref{sec:arch}) và pha chơi (tr.~\pageref{sec:phase}), kiểm mua qua G04.\\
-5 & Sơ đồ lớp tổng thể ít nhất 16 lớp, khớp mã. & Hình~\ref{fig:class}, tr.~\pageref{fig:class}, gồm 20 lớp với thuộc tính và hành vi chọn từ mã.\\
+5 & Sơ đồ lớp tổng thể ít nhất 16 lớp, khớp mã. & Hình~\ref{fig:class}, tr.~\pageref{fig:class}, 20 lớp chính và tham chiếu \code{SaveSystem}, với thuộc tính và hành vi từ mã.\\
 6 & Kế thừa, thực thi, kết tập, hợp thành, phụ thuộc. & Bảng~\ref{tab:relations}, tr.~\pageref{tab:relations}, đối chiếu bằng các cặp lớp và hợp đồng StoragePort.\\
 7 & Bốn sơ đồ tương tác, mỗi thành viên phụ trách hai. & SD1 và SD2 ở tr.~\pageref{sec:sd1} và \pageref{sec:sd2}. SD3 và SD4 ở tr.~\pageref{sec:sd3} và \pageref{sec:sd4}.\\
 8 & Kiến trúc ít nhất ba tầng, mô-đun khớp chiều gọi. & Bảng~\ref{tab:arch}, tr.~\pageref{sec:arch}, cùng các thư mục presentation, application, domain, infrastructure và config.\\
 9 & Ba mẫu thiết kế phù hợp với bài toán. & Decorator, Observer, Adapter (tr.~\pageref{sec:patterns}).\\
 10 & Chỉ rõ vai trò của lớp trong mỗi mẫu. & Sơ đồ vai trò (tr.~\pageref{sec:patternfig}) và hợp đồng sự kiện (tr.~\pageref{sec:interaction-contract}).\\
-11 & Phối hợp qua đa hình, ủy quyền và khởi tạo. & Tr.~\pageref{sec:phase}, \pageref{sec:patternfig} và \pageref{sec:sd2}, ca M05 và G06.\\
+11 & Phối hợp qua đa hình, ủy quyền và khởi tạo. & Tr.~\pageref{sec:arch}, \pageref{sec:queue-design} và \pageref{sec:extensions}. M05 kiểm tra ủy quyền. M07 và M08 kiểm tra đa hình.\\
 12 & Đánh giá hiệu quả và thực hành mở rộng. & Tr.~\pageref{sec:extensions}. MQ01 dùng cấu hình tip lễ hội, GC07--GC08 bổ sung Tim vào Sổ ca.\\
 13 & Đóng gói, trừu tượng hóa và xác thực dữ liệu. & Tr.~\pageref{sec:roles} và \pageref{sec:storage-cases}. M10 kiểm đầu vào bếp, G02 kiểm mốc.\\
 14 & Kế thừa và đa hình trong mã chạy. & Tr.~\pageref{sec:queue-design}. M07 so tip thường, VIP và lễ hội trên cùng công thức.\\
@@ -42,12 +41,11 @@ Trình tự đọc đi từ yêu cầu đến mã và kết quả. Các liên k�
 \end{itemize}
 
 \clearpage
-\subsection*{E. Mã commit theo thành viên}\phantomsection\label{sec:appendix-shas}
-\addcontentsline{toc}{subsection}{E. Mã commit theo thành viên}
+\reportappendix{Mã commit theo thành viên}{sec:appendix-shas}
 Mỗi mã ngắn trong hai bảng mở đúng commit trên GitHub. Danh sách ghi các thay đổi theo tài khoản công khai của thành viên. Trạng thái hợp nhất của chuỗi MQ và GC được kiểm trực tiếp với nhánh chính. Nhật ký và ảnh chạy thử liên kết từ bảng minh chứng trong kho.
 
 \begin{table}[H]\centering\small
-\caption*{Mười việc của NgocMihMicamica}
+\caption{Mười commit của NgocMihMicamica}\label{tab:app-minh}
 \begin{tabularx}{\linewidth}{@{}P{1.3cm}Y P{2.35cm}@{}}\toprule
 \textbf{Mã} & \textbf{Thay đổi} & \textbf{Commit}\\\midrule
 MQ01 & Đưa tip thưởng lễ hội vào cấu hình & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/10ab920fe7c1aeb8610a9767543b85778812ff5c}{\code{10ab920f}}\\
@@ -63,7 +61,7 @@ MQ10 & Ghi minh chứng hai lượt giao bánh cho Cô Mai & \href{https://githu
 \bottomrule\end{tabularx}\end{table}
 
 \begin{table}[H]\centering\small
-\caption*{Mười việc của giang1804ct-sudo}
+\caption{Mười commit của giang1804ct-sudo}\label{tab:app-giang}
 \begin{tabularx}{\linewidth}{@{}P{1.3cm}Y P{2.35cm}@{}}\toprule
 \textbf{Mã} & \textbf{Thay đổi} & \textbf{Commit}\\\midrule
 GC01 & Đưa điều kiện đạt ba sao vào cấu hình & \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/commit/863b2c85d97f85e613eef6be7f2bab5be50f47bf}{\code{863b2c85}}\\
@@ -79,18 +77,17 @@ GC10 & Ghi minh chứng khôi phục đầu ngày theo SD4 & \href{https://githu
 \bottomrule\end{tabularx}\end{table}
 
 \clearpage
-\subsection*{F. Ảnh minh chứng giao bánh và khôi phục}\phantomsection\label{sec:appendix-images}
-\addcontentsline{toc}{subsection}{F. Ảnh minh chứng giao bánh và khôi phục}
+\reportappendix{Ảnh minh chứng giao bánh và khôi phục}{sec:appendix-images}
 Hai ảnh Sổ ca đến từ \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/blob/main/docs/minh-chung/quay-banh.md}{minh chứng MQ10}, trong lần chạy trình duyệt Edge qua Playwright. Lần đầu khách chờ làm lại và tiệm nhận 0 xu. Lần sau, cửa sổ hiển thị 100 xu gồm giá bánh và tip cùng mức thưởng 1 Tim. Kết quả này đối chiếu với nhánh \code{retry} và \code{perfect} của SD2.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.87\linewidth]{minh-luot-1.png}
-\caption*{MQ10. Sổ ca sau khi giao bánh thiếu kẹo cốm}
+\caption{MQ10. Sổ ca sau khi giao bánh thiếu kẹo cốm}\label{fig:app-mq10-before}
 \end{figure}
 
 \begin{figure}[H]\centering
 \includegraphics[width=.87\linewidth]{minh-luot-2.png}
-\caption*{MQ10. Sổ ca sau khi giao đúng chiếc bánh mới}
+\caption{MQ10. Sổ ca sau khi giao đúng chiếc bánh mới}\label{fig:app-mq10-after}
 \end{figure}
 
 \clearpage
@@ -98,17 +95,17 @@ Hai ảnh \href{https://github.com/NgocMihMicamica/Ti-m-Goblin/blob/main/docs/mi
 
 \begin{figure}[H]\centering
 \begin{minipage}[t]{.47\linewidth}\centering
-\includegraphics[width=\linewidth]{giang-truoc.png}
-\caption*{GC10. Lượt đang chơi trước khi tải lại}
+\includegraphics[trim=0 77bp 0 0,clip,width=\linewidth]{giang-truoc.png}
+\caption[GC10. Lượt đang chơi trước khi tải lại]{GC10. Trước khi tải lại}\label{fig:app-gc10-before}
 \end{minipage}\hfill
 \begin{minipage}[t]{.47\linewidth}\centering
-\includegraphics[width=\linewidth]{giang-sau.png}
-\caption*{GC10. Mốc sáng sau khi chọn Tiếp tục}
+\includegraphics[trim=0 90bp 0 0,clip,width=\linewidth]{giang-sau.png}
+\caption[GC10. Mốc sáng sau khi chọn Tiếp tục]{GC10. Sau khi chọn Tiếp tục}\label{fig:app-gc10-after}
 \end{minipage}
 \end{figure}
 
 \begin{table}[H]\centering\small
-\caption*{Đối chiếu bốn giá trị trước và sau}
+\caption{Đối chiếu bốn giá trị trước và sau khi khôi phục}\label{tab:app-recovery}
 \begin{tabularx}{\linewidth}{@{}Y rr@{}}\toprule
 \textbf{Giá trị} & \textbf{Trước khi tải lại} & \textbf{Sau Tiếp tục}\\\midrule
 Ngày chơi & 1 & 1\\
